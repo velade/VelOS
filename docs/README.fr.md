@@ -40,6 +40,18 @@ Le démarrage est simple et intuitif : l'environnement live ouvre directement l'
 - **Optimisé mono-utilisateur, prêt pour plusieurs comptes**
   Pensé pour un usage quotidien simple, tout en permettant aux nouveaux comptes créés ultérieurement d'hériter du thème et des réglages.
 
+- **Logiciels et correctifs exclusifs**
+  Intègre des composants développés et maintenus sur mesure : `VelLoader` (architecture de gestion du démarrage entièrement repensée & écran Splash de connexion), `Scrcpy Launcher`, thème capsule Material You pour Fcitx5, `vtoyboot-enhanced` (avec support `systemd` initramfs et `--disk`) et correctifs dédiés.
+
+- **Réglages par défaut finement calibrés**
+  Courbes de défilement et retour à double palier de l'Apple Magic Trackpad, transparence du verre dépoli, fichiers de configuration Niri modulaires, raccourcis par défaut et typographie prêts dès le premier démarrage.
+
+- **Scripts profondément personnalisés**
+  Scripts dédiés à la bascule matérielle GPU, à l'héritage des profils utilisateurs et au déploiement multi-modes.
+
+- **Services système dédiés**
+  Propulsé par des services exclusifs comme `velos-gpu-detect.service` (bascule automatique des pilotes NVIDIA/libres en mode Portable), `velos-user-init.service` et `velos-first-login.service`.
+
 ---
 
 ## Aperçu du bureau et des fonctionnalités
@@ -106,24 +118,35 @@ Le démarrage est simple et intuitif : l'environnement live ouvre directement l'
 
 ## Philosophie et public visé
 
-- **Modernité et confort avant tout** : pensé pour être intuitif, élégant et agréable au quotidien.
+- **Modernité, esthétique et simplicité avant tout** : pensé pour être moderne, esthétique et agréable au quotidien.
 - **Approche pragmatique** : `AUR`, `multilib` et des logiciels propriétaires pratiques (Google Chrome, pilotes) sont activés par défaut.
 - **Moins adapté si** : vous exigez exclusivement des logiciels 100 % libres (FOSS), refusez `AUR`/`multilib` ou préférez tout assembler manuellement depuis zéro.
 
 ---
 
+## Installateur graphique natif
+
+VelOS intègre son propre installateur graphique offrant une expérience fluide et cohérente dès le démarrage :
+
+- **Fidèle à l'identité visuelle de VelOS** : reprend le langage Material You, les courbes arrondies et l'interface en 9 langues du bureau.
+- **Architecture unifiée 4-en-1** : réunit l'**installation locale**, la **pré-installation OEM (OOBE)**, l'**installation portable (`VelOS Portable`)** et la **création de clé d'installation bootable**.
+- **Gestionnaire de partitions & installation en parallèle** : partitionnement GPT automatique ou manuel (Dual-Boot avec calcul d'espace réservé) ; l'installation de base démarre en arrière-plan dès la validation du disque pendant que vous configurez la région et le compte.
+
+---
+
 ## Étapes d'installation
 
-1. **Créer une clé USB bootable et démarrer** → Ouvre directement l'installateur graphique.
-2. **Choisir langue, fuseau horaire et disque** → Partitionnement GPT automatique ou manuel (Dual-Boot).
-3. **Créer votre compte** → Nom d'utilisateur et mot de passe.
-4. **Installation automatique** → Redémarrez pour profiter de votre bureau VelOS.
+1. **Créer une clé USB bootable et démarrer** → Ouvre l'installateur graphique (vérification réseau et choix de la langue).
+2. **Choisir le mode d'installation** → Disque interne, pré-installation OEM (OOBE), `VelOS Portable` ou image `.vhd.vtoy`.
+3. **Configurer le disque et l'amorçage** → Partitionnement automatique ou manuel et chargeur UEFI ; le système de base s'installe aussitôt en arrière-plan.
+4. **Régler région, langue et compte utilisateur** → Fuseau horaire, locale et compte administrateur (ignoré en mode OEM pour OOBE au premier démarrage).
+5. **Terminer et redémarrer** → Une fois la configuration achevée, redémarrez sur votre nouveau bureau VelOS.
 
 ---
 
 ## Créateur VelOS Portable & Clé d'installation (`VelOS-Desktop-Installer`)
 
-Plus besoin de chercher Rufus, balenaEtcher ou des commandes complexes : lancez directement le **Créateur VelOS Portable & Clé d'installation** (`out/VelOS-Desktop-Installer-*.zip`) sous **Windows ou Linux** :
+Plus besoin de chercher Rufus, balenaEtcher ou des commandes complexes : lancez directement le **Créateur VelOS Portable & Clé d'installation** (`VelOS-Desktop-Installer-*.zip`) sous **Windows ou Linux** :
 
 <p align="center">
   <img src="assets/vdi-fr.png" width="85%" alt="Créateur VelOS Portable & Clé d'installation" />

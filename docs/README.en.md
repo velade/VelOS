@@ -40,6 +40,18 @@ Booting into VelOS is simple and intuitive: there are no tedious pre-install ste
 - **Optimized for Single-User Desktops, Ready for More**
   Streamlined by default for single-user daily workflows, while still inheriting themes and desktop settings for any additional accounts created later (user switching can be enabled in DMS Settings).
 
+- **Exclusive Software & Patches**
+  Includes custom-built and maintained components such as `VelLoader` (completely refactored startup management architecture & seamless login Splash), the graphical `Scrcpy Launcher`, bespoke Material You Fcitx5 capsule theme, `vtoyboot-enhanced` (with `systemd` initramfs and `--disk` support), and tailored desktop patches.
+
+- **Carefully Tuned Defaults**
+  From Apple Magic Trackpad scroll curves and dual-stage force-click feedback to frosted-glass blur depth, modular Niri config files, default shortcuts, and typography—ready out of the box.
+
+- **Deeply Customized Scripts**
+  Ships with dedicated automation scripts for cross-hardware GPU switching, user profile generalization/inheritance, and multi-mode system deployment.
+
+- **Dedicated System Services**
+  Powered by custom services like `velos-gpu-detect.service` (seamless NVIDIA/open-source driver switching across PCs in Portable mode), `velos-user-init.service`, and `velos-first-login.service`.
+
 ---
 
 ## Desktop & Feature Preview
@@ -106,7 +118,7 @@ Booting into VelOS is simple and intuitive: there are no tedious pre-install ste
 
 ## Core Design Philosophy
 
-- **Modernity, Aesthetics & Usability First**: Every visual layer, animation curve, and default setting is designed to feel intuitive and enjoyable.
+- **Modernity, Aesthetics & Usability First**: Every visual layer, animation curve, and default setting is designed around modernity, aesthetics, and ease of use.
 - **Pragmatic, Not Dogmatic**: VelOS prioritizes practical everyday usability—including helpful commercial software, hardware drivers, and cross-device tools—over rigid minimalism.
 - **Smooth Experience Over Excessive Lockdown**: A personal desktop is not a hardened enterprise server; system integration and everyday convenience come first.
 
@@ -123,18 +135,29 @@ VelOS focuses on **real-world desktop usability**, enabling community repositori
 
 ---
 
+## Native Graphical Installer
+
+VelOS features a custom-built graphical installer that delivers a cohesive, intuitive experience from the first boot:
+
+- **Seamless VelOS Design Language**: Shares the exact Material You aesthetics, rounded hierarchy, and 9-language localization of the desktop itself.
+- **First-of-Its-Kind 4-in-1 Unified Architecture**: Combines **Local Drive Installation**, **OEM Pre-install (OOBE)**, **Portable Installation (`VelOS Portable`)**, and **Bootable Installer USB Creation** in a single unified toolset.
+- **Built-in Partition Manager & Parallel Acceleration**: Supports automatic GPT partitioning or manual dual-boot layouts (with built-in partition management and reserve-space calculation). Once disk & bootloader are confirmed, base packages begin installing in the background while you configure region and account settings.
+
+---
+
 ## Installation Overview
 
-1. **Create a Bootable USB & Boot** → Opens straight into the graphical installer.
-2. **Choose Language, Timezone & Disk** → Supports one-click automatic GPT partitioning or manual dual-boot layout.
-3. **Create Your Account** → Set username and password.
-4. **Automatic Installation** → Reboot into your ready-to-use VelOS desktop.
+1. **Create a Bootable USB & Boot** → Opens straight into the graphical installer (network check & language selection).
+2. **Choose Installation Mode** → Local Drive, OEM Pre-install (OOBE), `VelOS Portable`, or `.vhd.vtoy` image.
+3. **Configure Disk & Bootloader** → Choose automatic or manual partitioning and UEFI bootloader; base system installation starts in the background as soon as you proceed.
+4. **Set Region, Language & User Account** → Configure timezone, locale, and administrator credentials (skipped in OEM mode for first-boot OOBE).
+5. **Finish & Reboot** → Once system configuration completes, reboot into your ready-to-use VelOS desktop.
 
 ---
 
 ## VelOS Portable & Installer Creator (`VelOS-Desktop-Installer`)
 
-No need to hunt for Rufus, balenaEtcher, or CLI disk-writing commands. Run **VelOS Portable & Installer Creator** (`out/VelOS-Desktop-Installer-*.zip`) directly on your existing **Windows or Linux** desktop:
+No need to hunt for Rufus, balenaEtcher, or CLI disk-writing commands. Run **VelOS Portable & Installer Creator** (`VelOS-Desktop-Installer-*.zip`) directly on your existing **Windows or Linux** desktop:
 
 <p align="center">
   <img src="assets/vdi-en.png" width="85%" alt="VelOS Portable & Installer Creator UI" />
