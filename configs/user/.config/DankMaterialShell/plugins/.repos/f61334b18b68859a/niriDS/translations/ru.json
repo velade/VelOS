@@ -1,0 +1,89 @@
+{
+  "Apply: Extend Displays": {
+    "Apply: Extend Displays": ""
+  },
+  "Apply: External Only": {
+    "Apply: External Only": ""
+  },
+  "Apply: Internal Only": {
+    "Apply: Internal Only": ""
+  },
+  "Apply: Mirror Displays": {
+    "Apply: Mirror Displays": ""
+  },
+  "Close Modal": {
+    "Close Modal": ""
+  },
+  "Display Behavior": {
+    "Display Behavior": ""
+  },
+  "Display Selector": {
+    "Display Selector": ""
+  },
+  "Do Nothing": {
+    "Do Nothing": "Ничего не делать"
+  },
+  "Enable safety fallback": {
+    "Enable safety fallback": "Включить резервный вариант безопасности"
+  },
+  "Extended": {
+    "Extended": "Расширенный"
+  },
+  "External Only": {
+    "External Only": "Только внешний"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": ""
+  },
+  "Internal Only": {
+    "Internal Only": "Только внутренний"
+  },
+  "Manual Control": {
+    "Manual Control": "Ручное управление"
+  },
+  "Manual Control toggles are session-only; use DMS Settings → Displays for persistent settings.": {
+    "Manual Control toggles are session-only; use DMS Settings → Displays for persistent settings.": ""
+  },
+  "Mirror": {
+    "Mirror": "Зеркало"
+  },
+  "Modal Background Opacity": {
+    "Modal Background Opacity": ""
+  },
+  "Niri Binding Configuration": {
+    "Niri Binding Configuration": ""
+  },
+  "No displays detected...": {
+    "No displays detected...": "Дисплеи не обнаружены..."
+  },
+  "Open Modal": {
+    "Open Modal": ""
+  },
+  "Open the display selector from the Control Center or configured keybindings.": {
+    "Open the display selector from the Control Center or configured keybindings.": ""
+  },
+  "Preferred internal display": {
+    "Preferred internal display": "Предпочтительный внутренний дисплей"
+  },
+  "Project": {
+    "Project": "Проект"
+  },
+  "Re-enable laptop screen when all external monitors disconnect.": {
+    "Re-enable laptop screen when all external monitors disconnect.": ""
+  },
+  "Show Menu": {
+    "Show Menu": "Показать меню"
+  },
+  "Toggle Modal": {
+    "Toggle Modal": ""
+  },
+  "When monitor is connected": {
+    "When monitor is connected": "Когда монитор подключен"
+  },
+  "e.g. eDP-1. Empty = auto-detect.": {
+    "e.g. eDP-1. Empty = auto-detect.": ""
+  }
+}

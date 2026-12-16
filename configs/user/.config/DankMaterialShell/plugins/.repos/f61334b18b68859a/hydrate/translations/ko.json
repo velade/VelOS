@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "행동"
+  },
+  "Daily Target": {
+    "Daily Target": "일일 목표"
+  },
+  "Display Mode": {
+    "Display Mode": "디스플레이 모드"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "전체(기록됨/목표)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "술을 마시라고 상기시키기 위해 아이콘이 얼마나 자주 이동하는지입니다."
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "수분 공급 목표"
+  },
+  "Icon Only": {
+    "Icon Only": "아이콘만"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "기록된 것만"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "백분율"
+  },
+  "Progress Bar": {
+    "Progress Bar": "진행률 표시줄"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "알림 간격"
+  },
+  "Reset Progress": {
+    "Reset Progress": "진행 상황 재설정"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "텍스트 + 바"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "분"
+  },
+  "ml": {
+    "ml": "밀리리터"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "Active": {
+    "Active": ""
+  },
+  "All Keyboards (Auto)": {
+    "All Keyboards (Auto)": ""
+  },
+  "Bundled mechanical keyboard sound packs.": {
+    "Bundled mechanical keyboard sound packs.": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Default Pack": {
+    "Default Pack": ""
+  },
+  "Device & Sounds": {
+    "Device & Sounds": ""
+  },
+  "Disable typing sounds": {
+    "Disable typing sounds": ""
+  },
+  "Disabled": {
+    "Disabled": ""
+  },
+  "Enable Typing Sounds": {
+    "Enable Typing Sounds": ""
+  },
+  "Enable typing sounds": {
+    "Enable typing sounds": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": ""
+  },
+  "Input Group": {
+    "Input Group": ""
+  },
+  "Keyboard Device": {
+    "Keyboard Device": ""
+  },
+  "Missing tool: %1": {
+    "Missing tool: %1": ""
+  },
+  "Mouse Click Sounds": {
+    "Mouse Click Sounds": ""
+  },
+  "Mouse Interaction": {
+    "Mouse Interaction": ""
+  },
+  "Playback": {
+    "Playback": ""
+  },
+  "Sound Pack": {
+    "Sound Pack": ""
+  },
+  "Sound Volume": {
+    "Sound Volume": ""
+  },
+  "Test Sound": {
+    "Test Sound": ""
+  },
+  "Toggle typing sounds": {
+    "Toggle typing sounds": ""
+  },
+  "Typing Sounds": {
+    "Typing Sounds": ""
+  },
+  "User not in 'input' group (run: sudo usermod -aG input $USER)": {
+    "User not in 'input' group (run: sudo usermod -aG input $USER)": ""
+  },
+  "Volume": {
+    "Volume": ""
+  },
+  "Your user must belong to the input group to read keyboard events without root.": {
+    "Your user must belong to the input group to read keyboard events without root.": ""
+  }
+}

@@ -1,0 +1,344 @@
+__build_info:
+  rime_version: 1.17.0
+  timestamps:
+    default: 1774018450
+    default.custom: 1793965681
+    jpnin1.custom: 0
+    jpnin1.schema: 1793961174
+    key_bindings: 1774018450
+    key_bindings.custom: 0
+    punctuation: 1774018450
+    punctuation.custom: 0
+convert_japan_filter:
+  tags:
+    - abc
+editor:
+  bindings:
+    "Shift+Return": commit_raw_input
+engine:
+  filters:
+    - "lua_filter@convert_japan_filter"
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+key_binder:
+  bindings:
+    - {accept: "Control+p", send: Up, when: composing}
+    - {accept: "Control+n", send: Down, when: composing}
+    - {accept: "Control+b", send: Left, when: composing}
+    - {accept: "Control+f", send: Right, when: composing}
+    - {accept: "Control+a", send: Home, when: composing}
+    - {accept: "Control+e", send: End, when: composing}
+    - {accept: "Control+d", send: Delete, when: composing}
+    - {accept: "Control+k", send: "Shift+Delete", when: composing}
+    - {accept: "Control+h", send: BackSpace, when: composing}
+    - {accept: "Control+g", send: Escape, when: composing}
+    - {accept: "Control+bracketleft", send: Escape, when: composing}
+    - {accept: "Control+y", send: Page_Up, when: composing}
+    - {accept: "Alt+v", send: Page_Up, when: composing}
+    - {accept: "Control+v", send: Page_Down, when: composing}
+    - {accept: minus, send: Page_Up, when: has_menu}
+    - {accept: equal, send: Page_Down, when: has_menu}
+    - {accept: comma, send: Page_Up, when: paging}
+    - {accept: period, send: Page_Down, when: has_menu}
+    - {accept: "Control+Shift+1", select: .next, when: always}
+    - {accept: "Control+Shift+2", toggle: ascii_mode, when: always}
+    - {accept: "Control+Shift+3", toggle: full_shape, when: always}
+    - {accept: "Control+Shift+4", toggle: simplification, when: always}
+    - {accept: "Control+Shift+5", toggle: extended_charset, when: always}
+    - {accept: "Control+Shift+exclam", select: .next, when: always}
+    - {accept: "Control+Shift+at", toggle: ascii_mode, when: always}
+    - {accept: "Control+Shift+numbersign", toggle: full_shape, when: always}
+    - {accept: "Control+Shift+dollar", toggle: simplification, when: always}
+    - {accept: "Control+Shift+percent", toggle: extended_charset, when: always}
+    - {accept: comma, send: comma, when: has_menu}
+    - {accept: comma, send: comma, when: paging}
+    - {accept: period, send: period, when: has_menu}
+    - {accept: period, send: period, when: paging}
+    - {accept: minus, send: minus, when: has_menu}
+    - {accept: minus, send: minus, when: paging}
+    - {accept: equal, send: equal, when: has_menu}
+    - {accept: equal, send: equal, when: paging}
+    - {accept: Up, send: KP_Left, when: composing}
+    - {accept: Up, send: Up, when: paging}
+    - {accept: Right, send: "Shift+Right", when: composing}
+    - {accept: "Shift+Right", send: Right, when: composing}
+    - {accept: "Shift+Left", send: KP_Left, when: composing}
+    - {accept: Left, send: Page_Up, when: paging}
+    - {accept: Right, send: Page_Down, when: paging}
+    - {accept: "Shift+Down", send: Page_Down, when: has_menu}
+    - {accept: "Shift+Up", send: Page_Up, when: paging}
+    - {accept: "Shift+Tab", send: Page_Up, when: paging}
+    - {accept: "Shift+space", send: Page_Down, when: has_menu}
+    - {accept: Tab, send: "Shift+Left", when: paging}
+    - {accept: Return, send: space, when: has_menu}
+    - {accept: KP_Enter, send: space, when: has_menu}
+  import_preset: default
+menu:
+  alternative_select_keys: 1234567890
+  page_size: 5
+punctuator:
+  full_shape:
+    " ": {commit: "　"}
+    "!": {commit: "！"}
+    "\"": {pair: ["“", "”"]}
+    "#": ["＃", "⌘"]
+    "$": ["￥", "$", "€", "£", "¥", "¢", "¤"]
+    "%": ["％", "°", "℃"]
+    "&": "＆"
+    "'": {pair: ["‘", "’"]}
+    "(": "（"
+    ")": "）"
+    "*": ["＊", "·", "・", "×", "※", "❂"]
+    "+": "＋"
+    ":": ["：", "；"]
+    "<": {commit: "，"}
+    "=": "＝"
+    ">": {commit: "。"}
+    "?": ["？", "／", "÷"]
+    "@": ["＠", "☯"]
+    "[": ["「", "【", "《", "〔", "［"]
+    "\\": ["、", "＼"]
+    "]": ["」", "】", "》", "〕", "］"]
+    "^": {commit: "……"}
+    _: ["——", "－"]
+    "`": "｀"
+    "{": ["『", "〖", "〈", "｛"]
+    "|": ["·", "｜", "§", "¦"]
+    "}": ["』", "〗", "〉", "｝"]
+    "~": "～"
+  half_shape:
+    "!": {commit: "！"}
+    "\"": {pair: ["“", "”"]}
+    "#": {commit: "＃"}
+    "$": {commit: "＄"}
+    "%": {commit: "％"}
+    "&": {commit: "＆"}
+    "'": {pair: ["‘", "’"]}
+    "(": {commit: "（"}
+    ")": {commit: "）"}
+    "*": {commit: "＊"}
+    "+": {commit: "＋"}
+    ",": ["、", "､"]
+    .: ["。", "｡"]
+    ":": {commit: "："}
+    ";": {commit: "；"}
+    "<": {commit: "＜"}
+    "=": {commit: "＝"}
+    ">": {commit: "＞"}
+    "?": {commit: "？"}
+    "@": {commit: "＠"}
+    "[": {commit: "「"}
+    "\\": {commit: "￥"}
+    "]": {commit: "」"}
+    "^": {commit: "＾"}
+    _: {commit: "＿"}
+    "`": ["｀"]
+    "{": {commit: "『"}
+    "|": {commit: "｜"}
+    "}": {commit: "』"}
+    "~": {commit: "〜"}
+recognizer:
+  patterns:
+    email: "^[a-z][-_.0-9a-z]*@.*$"
+    uppercase: "[A-Z].*$"
+    url: "^(https?:|ftp:|mailto:|file:).*$"
+schema:
+  author:
+    - "『洋蔥』"
+  dependencies:
+    - cangjie5
+  description: |
+    日語
+
+  name: "❃日語 in 1❃"
+  schema_id: jpnin1
+  version: 202606
+selector:
+  bindings:
+    ISO_Left_Tab: previous_candidate
+    "Shift+Tab": previous_candidate
+    Tab: next_candidate
+speller:
+  algebra:
+    - "derive/cchi(?=.*;)/qchi/"
+    - "derive/sshi(?=.*;)/qshi/"
+    - "derive/ffu(?=.*;)/qfu/"
+    - "derive/ttsu(?=.*;)/qtsu/"
+    - "derive/jji(?=.*;)/qji/"
+    - "derive/kky(?=[auo].*;)/qky/"
+    - "derive/ggy(?=[auo].*;)/qgy/"
+    - "derive/ssh(?=[auo].*;)/qsh/"
+    - "derive/jj(?=[auo].*;)/qj/"
+    - "derive/ddy(?=[auo].*;)/qdy/"
+    - "derive/cch(?=[auo].*;)/qch/"
+    - "derive/(`)nny(?=[auo].*;)/q$1ny/"
+    - "derive/hhy(?=[auo].*;)/qhy/"
+    - "derive/bby(?=[auo].*;)/qby/"
+    - "derive/ppy(?=[auo].*;)/qpy/"
+    - "derive/mmy(?=[auo].*;)/qmy/"
+    - "derive/rry(?=[auo].*;)/qry/"
+    - "derive/kk(?=[auoie].*;)/qk/"
+    - "derive/ss(?=[auoe].*;)/qs/"
+    - "derive/tt(?=[aoe].*;)/qt/"
+    - "derive/hh(?=[aoie].*;)/qh/"
+    - "derive/ff(?=[u].*;)/qf/"
+    - "derive/mm(?=[auoie].*;)/qm/"
+    - "derive/yy(?=[auoie].*;)/qy/"
+    - "derive/rr(?=[auoie].*;)/qr/"
+    - "derive/gg(?=[auoie].*;)/qg/"
+    - "derive/zz(?=[auoie].*;)/qz/"
+    - "derive/dd(?=[auoie].*;)/qd/"
+    - "derive/bb(?=[auoie].*;)/qb/"
+    - "derive/pp(?=[auoie].*;)/qp/"
+    - "derive/ky(?=[auo].*;)/kixy/"
+    - "derive/gy(?=[auo].*;)/gixy/"
+    - "derive/sh(?=[auo].*;)/shixy/"
+    - "derive/j(?=[auo].*;)/jixy/"
+    - "derive/dy(?=[auo].*;)/dixy/"
+    - "derive/ch(?=[auo].*;)/chixy/"
+    - "derive/`ny(?=[auoie].*;)/nixy/"
+    - "derive/hy(?=[auoie].*;)/hixy/"
+    - "derive/by(?=[auoe].*;)/bixy/"
+    - "derive/py(?=[auoie].*;)/pixy/"
+    - "derive/my(?=[auoie].*;)/mixy/"
+    - "derive/ry(?=[auoie].*;)/rixy/"
+    - "derive/(?<=[hbpmr])y(?=[ie].*;)/ix/"
+    - "derive/ty(?=[auoie].*;)/chix/"
+    - "derive/th(?=[ie].*;)/tex/"
+    - "derive/tw(?=[auoie].*;)/tox/"
+    - "derive/dh(?=[ie].*;)/dex/"
+    - "derive/dh(?=[auo].*;)/dexy/"
+    - "derive/by(?=[auo].*;)/bixy/"
+    - "derive/hy(?=[auo].*;)/hixy/"
+    - "derive/ny(?=[auo].*;)/nixy/"
+    - "derive/gy(?=[auo].*;)/gixy/"
+    - "derive/dy(?=[auo].*;)/dixy/"
+    - "derive/dy(?=[ie].*;)/dix/"
+    - "derive/j(?=[auo].*;)/jixy/"
+    - "derive/j(?=[e].*;)/jix/"
+    - "derive/f(?=[aoe].*;)/fux/"
+    - "derive/ts(?=[oeia].*;)/tsux/"
+    - "derive/sy(?=i.*;)/shix/"
+    - "derive/gw(?=[auoei].*;)/gux/"
+    - "derive/dw(?=[auoei].*;)/dox/"
+    - "derive/wh(?=[auoei].*;)/ux/"
+    - "derive/cchi/tti/"
+    - "derive/sshi/ssi/"
+    - "derive/ffu/hhu/"
+    - "derive/ttsu/ttu/"
+    - "derive/jji/zzi/"
+    - "derive/ssh(?=[auo])/ssy/"
+    - "derive/cch(?=[auo])/ccy/"
+    - "derive/cch(?=[auo])/tty/"
+    - "derive/jj(?=[auo])/zzy/"
+    - "derive/jj(?=[auo])/jjy/"
+    - "derive/ddy(?=[auo])/zzy/"
+    - "derive/ddy(?=[auo])/jj/"
+    - "derive/c([,.;])chi/t$1ti/"
+    - "derive/f([,.;])fu/h$1hu/"
+    - "derive/j([,.;])ji/z$1zi/"
+    - "derive/c([,.;])ch(?=[auo])/t$1ty/"
+    - "derive/j([,.;])j(?=[auo])/z$1zy/"
+    - "derive/d([,.;])dy(?=[auo])/z$1zy/"
+    - "derive/d([,.;])dy(?=[auo])/j$1j/"
+    - "derive/(?<!s)shi/si/"
+    - "derive/(?<!c|,|;)chi/ti/"
+    - "derive/(?<!t)tsu/tu/"
+    - "derive/(?<!f|,|;)fu/hu/"
+    - "derive/(?<!j|,|;)ji/zi/"
+    - "derive/(?<!s)sh(?=[auo])/sy/"
+    - "derive/(?<!c)ch(?=[auo])/cy/"
+    - "derive/(?<!c|,|;)ch(?=[auo])/ty/"
+    - "derive/(?<!j|,|;)j(?=[auo])/zy/"
+    - "derive/(?<!j)j(?=[auo])/jy/"
+    - "derive/(?<!d|,|;)dy(?=[auo])/zy/"
+    - "derive/(?<!d|,|;)dy(?=[auo])/j/"
+    - "derive/ttye/cche/"
+    - "derive/ttye/ccye/"
+    - "derive/(?<!t)tye/che/"
+    - "derive/(?<!t)tye/cye/"
+    - "derive|-(?=.*;)|ev|"
+    - "derive|^-$|ev,|"
+    - "derive|^-$|ev\\.|"
+    - "derive|^--$|eev,|"
+    - "derive|^--$|eev\\.|"
+    - "derive|^[/]$|av,|"
+    - "derive|^[/]$|av\\.|"
+    - "derive|^,,$|sv,|"
+    - "derive|^,,$|sv\\.|"
+    - "derive|^,,$|,,,|"
+    - "xform|^,,$|,,.|"
+    - "derive|^,;$|vv,|"
+    - "derive|^,;$|vv\\.|"
+    - "derive|^[.];$|ov,|"
+    - "derive|^([.]);$|ov$1|"
+    - "derive|^(xx)[.]$|$1,|"
+    - "derive|^xx(?=[.,])|shime|"
+    - "derive|^xx(?=[.])|kigou|"
+    - "derive/q(?![yw][aeiou][,.])/xtu/"
+    - "derive/xtu/ltu/"
+    - "derive/xtu/xtsu/"
+    - "derive/xtu/ltsu/"
+    - "derive/xy/ly/"
+    - "derive/xwa/lwa/"
+    - "derive/x([aeiou])/l$1/"
+    - "derive/xke/lke/"
+    - "derive/xke(?=[.])/ke/"
+    - "derive/xke(?=[.])/ga/"
+    - "derive/xka/lka/"
+    - "derive/xka(?=[.])/ka/"
+    - "derive/^noma(?=[.])/dou/"
+    - "derive/^dou(?=[.])/onaji/"
+    - "derive/^dou(?=[.])/onazi/"
+    - "derive/^dou(?=[.])/odoriji/"
+    - "derive/^dou(?=[.])/odorizi/"
+    - "derive/^dou(?=[.])/kigou/"
+    - "xform/^dvyu(?=[,.])/dyu/"
+    - "xform/`//"
+    - "xform/^([ksptgchmyrwdbzf])[,.]/$1/"
+    - "xform/;(?=[ksptgchmyrwdbzf])//"
+    - "derive/(?<=[a-z-])[,.;]$//"
+    - "abbrev/^([kstnhmyrwgzdbpjlfxv])[naiueo][,.]$/$1/"
+    - "abbrev/^(c)h[aiueo][,.]$/$1/"
+    - "abbrev/^([kstnhmyrwgzdbpjlfcxvq][kstnhmyrwgzdbpjlfc]y?)[aiueo][,.]$/$1/"
+    - "xform/(?<=\\w)(,,)$/$1@/"
+    - "xform/(?<=\\w)([.][.])$/$1@/"
+    - "xform/^([,.]);$/$1@/"
+    - "xform/^(-;)$/$1@/"
+    - "abbrev/@$//"
+    - "derive/^\\|$/ /"
+  alphabet: "abcdefghijklmnopqrstuvwxyz,-.;/"
+  delimiter: " '"
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: ["日文", "英文"]
+  - name: full_shape
+    reset: 0
+    states: ["半形", "全形"]
+translator:
+  comment_format:
+    - "xform/ /  /"
+  dictionary: jpnin1.extended
+  disable_user_dict_for_patterns:
+    - "^-{1,2}$"
+  enable_completion: false
+  enable_user_dict: true
+  preedit_format:
+    - "xform/ /  /"

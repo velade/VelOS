@@ -1,0 +1,62 @@
+{
+  "Copy or paste a selected kaomoji instantly.": {
+    "Copy or paste a selected kaomoji instantly.": ""
+  },
+  "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": {
+    "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": "Вставте вибрані каомоджі безпосередньо в активне вікно (Enter, щоб вставити, Shift + Enter, щоб скопіювати)."
+  },
+  "Enable History": {
+    "Enable History": "Увімкнути історію"
+  },
+  "Filter kaomoji by category or keyword, such as kj cat.": {
+    "Filter kaomoji by category or keyword, such as kj cat.": ""
+  },
+  "History Size": {
+    "History Size": "Розмір історії"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Launcher": {
+    "Launcher": ""
+  },
+  "Launcher Trigger": {
+    "Launcher Trigger": "Тригер запуску"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Paste on Select": {
+    "Paste on Select": "Вставити на Select"
+  },
+  "Pin Kaomoji": {
+    "Pin Kaomoji": "Закріпити Kaomoji"
+  },
+  "Pin, unpin, or remove an entry from history.": {
+    "Pin, unpin, or remove an entry from history.": ""
+  },
+  "Remove from History": {
+    "Remove from History": "Видалити з історії"
+  },
+  "Result Limit": {
+    "Result Limit": "Межа результату"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search": {
+    "Search": ""
+  },
+  "Show recent items when search is empty.": {
+    "Show recent items when search is empty.": ""
+  },
+  "Trigger Key": {
+    "Trigger Key": ""
+  },
+  "Type the trigger key (default: kj) in the DMS search bar.": {
+    "Type the trigger key (default: kj) in the DMS search bar.": ""
+  },
+  "Unpin Kaomoji": {
+    "Unpin Kaomoji": "Відкріпити Kaomoji"
+  }
+}

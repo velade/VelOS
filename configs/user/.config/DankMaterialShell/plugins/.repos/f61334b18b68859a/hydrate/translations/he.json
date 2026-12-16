@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "הִתְנַהֲגוּת"
+  },
+  "Daily Target": {
+    "Daily Target": "יעד יומי"
+  },
+  "Display Mode": {
+    "Display Mode": "מצב תצוגה"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "מלא (נרשם / יעד)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "באיזו תדירות הסמל עובר כדי להזכיר לך לשתות."
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "יעדי הידרציה"
+  },
+  "Icon Only": {
+    "Icon Only": "סמל בלבד"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "נרשם בלבד"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "אֲחוּזִים"
+  },
+  "Progress Bar": {
+    "Progress Bar": "סרגל התקדמות"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "מרווח תזכורות"
+  },
+  "Reset Progress": {
+    "Reset Progress": "אפס התקדמות"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "טקסט + סרגל"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "דקה"
+  },
+  "ml": {
+    "ml": "ml"
+  }
+}

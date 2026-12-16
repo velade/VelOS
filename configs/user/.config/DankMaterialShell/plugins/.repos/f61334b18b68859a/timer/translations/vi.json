@@ -1,0 +1,176 @@
+{
+  "1h 5m 10s": {
+    "1h 5m 10s": "1h 5t 10s"
+  },
+  "5m 10s": {
+    "5m 10s": "5 phút 10 giây"
+  },
+  "All files": {
+    "All files": ""
+  },
+  "Audio files": {
+    "Audio files": ""
+  },
+  "Automatically Do Not Disturb": {
+    "Automatically Do Not Disturb": ""
+  },
+  "Behavior": {
+    "Behavior": "Hành vi"
+  },
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
+  },
+  "Custom": {
+    "Custom": ""
+  },
+  "Custom Actions": {
+    "Custom Actions": "Hành động tùy chỉnh"
+  },
+  "Custom Command": {
+    "Custom Command": ""
+  },
+  "Custom Sound Path": {
+    "Custom Sound Path": "Đường dẫn âm thanh tùy chỉnh"
+  },
+  "Custom shell command...": {
+    "Custom shell command...": ""
+  },
+  "Display": {
+    "Display": "Trưng bày"
+  },
+  "Display Content": {
+    "Display Content": "Hiển thị nội dung"
+  },
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
+  },
+  "Hibernate": {
+    "Hibernate": "Ngủ đông"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Icon Only": {
+    "Icon Only": "Chỉ biểu tượng"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Lock": {
+    "Lock": ""
+  },
+  "Lock Screen": {
+    "Lock Screen": "Màn hình khóa"
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
+  },
+  "None": {
+    "None": "Không có"
+  },
+  "Notification Body": {
+    "Notification Body": "Nội dung thông báo"
+  },
+  "Notification Title": {
+    "Notification Title": "Tiêu đề thông báo"
+  },
+  "Notifications": {
+    "Notifications": "Thông báo"
+  },
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
+  },
+  "Power Off": {
+    "Power Off": "Tắt nguồn"
+  },
+  "Presets": {
+    "Presets": "cài đặt trước"
+  },
+  "Progress Bar": {
+    "Progress Bar": "Thanh tiến trình"
+  },
+  "Pulse Dot ✦": {
+    "Pulse Dot ✦": "Chấm xung ✦"
+  },
+  "Quick Presets": {
+    "Quick Presets": ""
+  },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
+  "Reset to Ready": {
+    "Reset to Ready": "Đặt lại về trạng thái sẵn sàng"
+  },
+  "Right-Click Quick Start": {
+    "Right-Click Quick Start": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Run Custom Shell Command": {
+    "Run Custom Shell Command": "Chạy lệnh Shell tùy chỉnh"
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Select a preset or enter minutes": {
+    "Select a preset or enter minutes": "Chọn cài đặt trước hoặc nhập phút"
+  },
+  "Set": {
+    "Set": "Bộ"
+  },
+  "Show 'When Done' Section": {
+    "Show 'When Done' Section": ""
+  },
+  "Show Desktop Notification": {
+    "Show Desktop Notification": "Hiển thị thông báo trên màn hình"
+  },
+  "Show Icon": {
+    "Show Icon": "Hiển thị biểu tượng"
+  },
+  "Show Ready Placeholder": {
+    "Show Ready Placeholder": "Hiển thị phần giữ chỗ sẵn sàng"
+  },
+  "Shutdown": {
+    "Shutdown": ""
+  },
+  "Sleep": {
+    "Sleep": ""
+  },
+  "Sound": {
+    "Sound": "Âm thanh"
+  },
+  "Stay at Finished": {
+    "Stay at Finished": "Ở lại Đã hoàn thành"
+  },
+  "Suspend": {
+    "Suspend": ""
+  },
+  "Timeout!": {
+    "Timeout!": "Hết giờ!"
+  },
+  "Timer": {
+    "Timer": "hẹn giờ"
+  },
+  "Trigger System Action": {
+    "Trigger System Action": "Hành động của hệ thống kích hoạt"
+  },
+  "Use System Notification Sound": {
+    "Use System Notification Sound": "Sử dụng âm thanh thông báo hệ thống"
+  },
+  "Use system's critical notification sound if no path is set.": {
+    "Use system's critical notification sound if no path is set.": "Sử dụng âm thanh thông báo quan trọng của hệ thống nếu không có đường dẫn nào được đặt."
+  },
+  "When Done": {
+    "When Done": "Khi hoàn tất"
+  },
+  "When Finished": {
+    "When Finished": "Khi hoàn thành"
+  }
+}

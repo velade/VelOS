@@ -1,0 +1,166 @@
+<p align="center">
+  <img src="assets/VelOS_Logo_Text.svg" width="240" alt="VelOS Logo" />
+</p>
+
+<p align="center">
+  <a href="../README.md">繁體中文</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <b>Deutsch</b> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.ru.md">Русский</a>
+</p>
+
+**VelOS** ist ein modernes Desktop-Betriebssystem für den Alltag – selbst ohne jegliche Linux-Terminal-Erfahrung lässt es sich mühelos installieren und sofort produktiv nutzen.
+
+Der Einstieg ist einfach und intuitiv: Nach dem Start öffnet sich direkt der grafische Installationsassistent. Wählen Sie Sprache, Zeitzone, Datenträger und Benutzerkonto – alles Weitere erledigt VelOS automatisch.
+
+---
+
+## Warum VelOS?
+
+- **Sofort einsatzbereit, ganz ohne Terminal**
+  Vom Installer über den Anmeldebildschirm bis zum Desktop bietet VelOS eine durchgängige grafische Oberfläche inklusive Eingabemethoden und abgestimmter Schriftarten.
+
+- **Bei jeder Installation topaktuell**
+  Statt veralteter Abbilder lädt VelOS bei der Installation direkt den neuesten Kernel und aktuelle Pakete – große Updates direkt nach der Einrichtung entfallen.
+
+- **Automatische Hardware-Erkennung**
+  CPU und GPU (Intel, AMD und NVIDIA) werden automatisch erkannt und mit den passenden Treibern sowie Grafikbeschleunigung eingerichtet.
+
+- **Moderner Desktop & flüssige Bedienung**
+  Material-You-Design, geschmeidige Animationen, durchdachte Tastenkürzel und nützliche Desktop-Werkzeuge sorgen für ein stimmiges Gesamtbild.
+
+- **Wichtige Apps & Gerätevernetzung integriert**
+  Browser, grafischer App Store, AppImage-Manager sowie Werkzeuge für Maus-/Tastaturfreigabe und Smartphone-Spiegelung sind direkt vorinstalliert.
+
+- **Für Einzelbenutzer optimiert, bereit für weitere Konten**
+  Standardmäßig auf einen Hauptbenutzer abgestimmt; zusätzliche Konten übernehmen beim ersten Login automatisch das Desktop-Design.
+
+---
+
+## Desktop- & Funktionsvorschau
+
+### Abgestimmte Milchglas-Optik & horizontales Endlos-Scrolling
+> Fein abgestimmte Transparenz- und Unschärfeeffekte kombiniert mit einem großzügigen horizontalen Arbeitsbereich – ohne überlappende oder gequetschte Fenster.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/5.png" alt="Milchglas-Desktop" /><br/>
+      <sub><b>Milchglas-Optik & dynamische Wallpaper-Farben</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/4.png" alt="Horizontales Endlos-Scrolling" /><br/>
+      <sub><b>Endloser horizontaler Arbeitsbereich</b></sub>
+    </td>
+  </tr>
+</table>
+
+### Durchdachte Shortcuts & nahtloser Login-Übergang
+> Browser, Terminal, Dateimanager und KI-Assistent starten per Tastenkürzel; ein eigener Splash-Screen überbrückt den kurzen Ladevorgang nach der Anmeldung.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/2.png" alt="Standard-Shortcuts" /><br/>
+      <sub><b>Wichtige Funktionen auf einen Tastendruck</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/9.png" alt="Autostart-Manager & Splash" /><br/>
+      <sub><b>Grafische Autostart-Verwaltung & sanfter Übergang</b></sub>
+    </td>
+  </tr>
+</table>
+
+### Grafischer App Store & nahtlose Geräte-Verbindung
+> Software bequem per Mausklick installieren und dank TwinDesk und Scrcpy Launcher mühelos zwischen PC und Smartphone wechseln.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/6.png" alt="Grafischer App Store" /><br/>
+      <sub><b>Apps installieren wie am Smartphone</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/3.png" alt="TwinDesk Geräte-Sync" /><br/>
+      <sub><b>Integriertes TwinDesk für mehrere Geräte</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/7.png" alt="Smartphone-Spiegelung" /><br/>
+      <sub><b>Smartphone-Spiegelung mit minimaler Latenz</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/8.png" alt="Kapsel-Eingabemethode" /><br/>
+      <sub><b>Exklusives Material-You-Kapsel-Theme (Apple-Schriftstil)</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Design-Philosophie & Zielgruppe
+
+- **Modernität & Bedienkomfort zuerst**: Ästhetik, flüssige Animationen und direkte Nutzbarkeit stehen im Mittelpunkt.
+- **Pragmatisch statt dogmatisch**: `AUR`, `multilib` sowie nützliche proprietäre Software (z. B. Google Chrome und Hardware-Treiber) sind standardmäßig aktiviert.
+- **Nicht geeignet, wenn**: Sie ausschließlich reine FOSS-Pakete zulassen, auf `AUR`/`multilib` verzichten möchten oder jedes Systemteil manuell von Grund auf bauen wollen.
+
+---
+
+## Installationsablauf im Überblick
+
+1. **Bootfähigen USB-Stick erstellen & starten** → Öffnet direkt den grafischen Installer.
+2. **Sprache, Zeitzone & Datenträger wählen** → Automatische GPT-Partitionierung oder manuelles Dual-Boot.
+3. **Benutzerkonto anlegen** → Benutzername und Passwort festlegen.
+4. **Automatische Installation** → Neustarten und loslegen.
+
+---
+
+## VelOS Portable- & Installer-Ersteller (`VelOS-Desktop-Installer`)
+
+Kein Rufus, balenaEtcher oder Terminal-Befehl nötig: Starten Sie den **VelOS Portable- & Installer-Ersteller** (`out/VelOS-Desktop-Installer-*.zip`) direkt unter **Windows oder Linux**:
+
+<p align="center">
+  <img src="assets/vdi-de.png" width="85%" alt="VelOS Portable- & Installer-Ersteller" />
+</p>
+
+### Installations-USB erstellen (Empfohlen)
+Der **schnellste und einfachste** Weg zu Ihrem VelOS-Installationsstick:
+- **Ohne VM & ohne Zusatztools**: Funktioniert ohne QEMU oder Drittanbieter-Flash-Tools.
+- **Automatische Ventoy- & Theme-Einrichtung**: Lädt aktuelles Ventoy, richtet das VelOS-Boot-Theme ein, kopiert die ISO nach `/ventoy/Images/ISO/VelOS.iso` und erzeugt ein mehrsprachiges Boot-Menü.
+- **Schutz vor Fehlauswahl**: Zeigt nur externe USB-Laufwerke an (interne Festplatten werden ausgeschlossen) und fragt vor dem Formatieren nach.
+- **Sofort einsatzbereit**: Vom fertigen USB-Stick booten, um den vollständigen nativen VelOS-Installer zu starten.
+
+### Erweiterte Portable-Modi
+- **Portable-USB erstellen (`VelOS Portable`)**: Installiert ein vollständiges VelOS Portable direkt auf einen schnellen USB-Stick (lädt QEMU bei Bedarf nach Rückfrage temporär herunter).
+- **`.vhd.vtoy`-Image erstellen**: Erzeugt ein virtuelles Laufwerksabbild fester Größe in einem beliebigen Ordner zum späteren Kopieren auf einen Ventoy-Stick.
+
+---
+
+## Selbst bauen & testen
+
+### Projektstruktur
+
+```text
+VelOS_ISO/
+├── configs/           # Standard-System-/Desktop-Themes & Vorlagen
+├── docs/              # Mehrsprachige Dokumentation & Bilder
+├── installer/         # Grafischer Installer & Backend-Module
+├── iso-builder/       # archiso-Profil & ISO-Build-Skripte
+├── optional-assets/   # Optionales hochauflösendes Wallpaper-Paket
+├── packages/          # Paketlisten (Basis, Desktop, Bootloader, Treiber, AUR)
+├── scripts/           # Wartungs-, Sync-, Repo- & QEMU-Testskripte
+└── tools/             # Eigenständige Tools inkl. VelOS-Desktop-Installer
+```
+
+### Kurzanleitung
+- **Voraussetzungen**: `archiso`, `rsync`, `jq`, `python`, `curl` (sowie `pacman-contrib`, `yay` für `local-repo/`; `qemu-desktop`, `edk2-ovmf`, KVM für VM-Tests).
+- **Konfiguration synchronisieren** (nur auf einem unmodifizierten VelOS ausführen): `./scripts/sync-from-host.sh`
+- **Lokales Test-Repo aktualisieren**: `./scripts/build-test-repo.sh` (`--clean` für kompletten Neuaufbau)
+- **QEMU-Volltest**: `./scripts/test-vm.sh` (Optionen: `--no-config-sync`, `--no-repo-update`, `--no-clean`, `--keep-disk`, `--no-build`, `--windowed`, `--boot`, `--with-usb`, `--usb-size <SIZE>`, `--boot-usb`)
+- **Release-ISO bauen**: `sudo ./iso-builder/build-iso.sh --release`

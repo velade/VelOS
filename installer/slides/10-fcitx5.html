@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .capsule-layout {
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+    }
+    .capsule-layout p.lead { max-width: 660px; }
+    .capsule-showcase {
+      width: 100%;
+      max-width: 680px;
+      padding: 18px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ede9f7 0%, #e7eefb 100%);
+      border: 1px solid rgba(107, 78, 155, 0.18);
+      box-shadow: 0 10px 24px rgba(107, 78, 155, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .capsule-showcase img {
+      max-width: 100%;
+      max-height: 150px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .capsule-cards {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .capsule-cards .info-card { margin-top: 0; text-align: left; background: #f0ebf8; }
+  </style>
+</head>
+<body>
+  <div class="slide capsule-layout">
+    <div>
+      <p class="eyebrow" style="color: #6b4e9b;">CUSTOM INPUT THEME</p>
+      <h1 data-i18n="s10_title">獨家訂製 Material You 膠囊輸入法</h1>
+      <p class="lead" data-i18n="s10_lead">
+        將 Fcitx5 候選字視窗重新打磨為圓潤輕盈的膠囊造型，與系統 Material You 風格一脈相承，每一次打字都是視覺享受。
+      </p>
+    </div>
+    <div class="capsule-showcase">
+      <img src="assets/8.png" alt="Material You Fcitx5 膠囊主題" />
+    </div>
+    <div class="capsule-cards">
+      <div class="info-card">
+        <b style="color: #6b4e9b;" data-i18n="s10_c1_t">注音與繁簡即裝即用</b>
+        <span data-i18n="s10_c1_d">內建 Rime 注音與常用中文方案，無需額外調整環境變數。</span>
+      </div>
+      <div class="info-card">
+        <b style="color: #6b4e9b;" data-i18n="s10_c2_t">預設蘋果風格字體排版</b>
+        <span data-i18n="s10_c2_d">預設採用蘋果系統字體搭配完整預裝字庫，候選字與介面文字皆清晰圓潤。</span>
+      </div>
+    </div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+</html>

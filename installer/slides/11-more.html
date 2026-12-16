@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .bento-wrap {
+      gap: 14px;
+      padding: 10px 16px;
+    }
+    .bento-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+    .bento-card {
+      border-radius: 14px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .bento-card b { font-size: 15px; margin-bottom: 6px; display: block; }
+    .bento-card p { font-size: 13.5px; line-height: 1.55; color: #3f4450; }
+    .c1 { background: #ebedf7; }
+    .c1 b { color: #3b5ba9; }
+    .c2 { background: #e9f2e7; }
+    .c2 b { color: #2e6b27; }
+    .c3 { background: #f0ebf8; }
+    .c3 b { color: #6b4e9b; }
+    .c4 { background: #f6eaeb; }
+    .c4 b { color: #9c4146; }
+  </style>
+</head>
+<body>
+  <div class="slide bento-wrap">
+    <div>
+      <p class="eyebrow" style="color: #3b5ba9;">CRAFTED DETAILS</p>
+      <h1 data-i18n="s11_title" style="margin-bottom: 4px;">更多隱藏在細節裡的用心打磨</h1>
+      <p class="lead" data-i18n="s11_lead">從觸控板微調到模組化結構，處處兼顧日常手感與進階彈性。</p>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-card c1">
+        <b data-i18n="s11_c1_t">Apple Magic Trackpad 手感精調</b>
+        <p data-i18n="s11_c1_d">專為巧控板調校滑動曲線與雙段壓感回饋，在 Linux 上幾乎 100% 還原 macOS 的跟手與清脆按壓體驗。</p>
+      </div>
+      <div class="bento-card c2">
+        <b data-i18n="s11_c2_t">更自由的獨立螢幕圓角控件</b>
+        <p data-i18n="s11_c2_d">預設使用 Dux Shell 內建螢幕圓角，另附帶具經典圓角與科技感切角選擇及自訂配色的獨立版控件，可隨時切換開啟。</p>
+      </div>
+      <div class="bento-card c3">
+        <b data-i18n="s11_c3_t">完全模組化 Niri 配置框架</b>
+        <p data-i18n="s11_c3_d">將快速鍵、視窗規則、啟動項與外觀拆分為獨立模組，清晰易讀，方便日後按需擴充客製。</p>
+      </div>
+      <div class="bento-card c4">
+        <b data-i18n="s11_c4_t">更多定制系統模組與進度日誌</b>
+        <p data-i18n="s11_c4_d">包含電源調優、專屬開機動畫與新帳號配置繼承支援；安裝中隨時點擊右上角「顯示詳細日誌」查看進度。</p>
+      </div>
+    </div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+</html>

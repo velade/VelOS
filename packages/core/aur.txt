@@ -1,0 +1,44 @@
+# Dux / DMS 桌面核心生態
+dux-greeter-bin
+dux-shell-git
+dux-files-bin
+dux-calendar-bin
+dux-mail
+dux-search-bin
+dux-edit-bin
+dux-icons
+dux-gop
+libastal-idle-notify-git
+libastal-workspace-git
+layer-shell-qt5
+qt6ct-kde
+qt5-quickcontrols
+
+# 專屬字體、游標與主題
+ttf-lxgw-neo-xihei-code
+ttf-lxgw-neo-xihei-plus
+ttf-lxgw-neo-xihei-screen
+fonts-apple
+bibata-cursor-theme
+bibata-material-cursor-theme-bin
+catppuccin-cursors-mocha
+catppuccin-gtk-theme-mocha
+chromeos-gtk-theme-git
+adapta-gtk-theme-colorpack
+kvantum-theme-catppuccin-git
+
+# 系統核心輔助與韌體
+mkinitcpio-numlock
+pacman-fix-permissions
+arch-update-cli
+chkufsd-bin
+aic94xx-firmware
+ast-firmware
+upd72020x-fw
+
+# 預裝日常工具
+google-chrome
+scrcpy-launcher
+pamac-all
+twindesk-fullkvm-bin
+linux-trackpad-driver-git

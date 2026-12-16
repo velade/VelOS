@@ -1,0 +1,5 @@
+// ----------------------
+// 啟動項 (Startup)
+// ----------------------
+// 加載器（Loader）:啟動項已由VelLoader接管
+spawn-at-startup "sh" "-c" "exec quickshell -p ~/.config/niri/scripts/VelLoader.qml"

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .scrcpy-layout {
+      flex-direction: row;
+      align-items: center;
+      gap: 22px;
+    }
+    .text-col { flex: 0.95; min-width: 0; }
+    .media-col { flex: 1.25; height: 100%; }
+    .stats {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: #e9f2e7;
+      text-align: center;
+    }
+    .stat b { display: block; font-size: 14px; color: #2e6b27; }
+    .stat span { font-size: 12px; color: #4e5c4d; }
+  </style>
+</head>
+<body>
+  <div class="slide scrcpy-layout">
+    <div class="text-col">
+      <p class="eyebrow" style="color: #2e6b27;">PHONE MIRRORING</p>
+      <h1 data-i18n="s09_title">超低延遲手機投屏，大螢幕直接操控</h1>
+      <p class="lead" data-i18n-html="s09_lead">
+        內建高效率的 <b>Scrcpy</b> 引擎，並搭配原創開發的圖形化 <b>Scrcpy Launcher</b>，把複雜的命令列參數化繁為簡，插上手機或無線連線就能流暢操控。
+      </p>
+      <div class="stats">
+        <div class="stat" data-i18n-html="s09_s1"><b>極低延遲</b><span>高幀率即時同步</span></div>
+        <div class="stat" data-i18n-html="s09_s2"><b>圖形啟動器</b><span>滑鼠點選即連線</span></div>
+        <div class="stat" data-i18n-html="s09_s3"><b>雙向操作</b><span>電腦鍵鼠直接打字</span></div>
+      </div>
+    </div>
+    <div class="media-col">
+      <div class="media-frame">
+        <img class="tilt-right" src="assets/7.png" alt="Scrcpy Launcher 手機投屏" />
+      </div>
+    </div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+</html>

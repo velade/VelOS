@@ -1,0 +1,24 @@
+patch:
+  # 1. 清空/重置自訂選字標籤
+  menu/select_labels: ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+  
+  # 2. 將選字按鍵恢復為純數字鍵（非英文字母）
+  key_binder/select_first_character: true
+  "menu/page_size": 9
+  schema/name: "注音"
+  key_binder/bindings:
+    - { accept: Left, send: Up, when: has_menu }
+    - { accept: Right, send: Down, when: has_menu }
+    - { accept: Up, send: Page_Up, when: paging }
+    - { accept: Down, send: Page_Down, when: has_menu }
+    # 屏蔽注音需要的按鍵被修改
+    - {accept: comma, send: comma, when: has_menu}
+    - {accept: comma, send: comma, when: paging}
+    - {accept: period, send: period, when: has_menu}
+    - {accept: period, send: period, when: paging}
+    - {accept: minus, send: minus, when: has_menu}
+    - {accept: minus, send: minus, when: paging}
+    - {accept: equal, send: equal, when: has_menu}
+    - {accept: equal, send: equal, when: paging}
+    # 恢復只刪一個注音
+    - {accept: BackSpace, send: BackSpace, when: has_menu}

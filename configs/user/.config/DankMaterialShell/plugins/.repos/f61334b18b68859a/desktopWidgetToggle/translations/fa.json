@@ -1,0 +1,140 @@
+{
+  "%1 active groups": {
+    "%1 active groups": ""
+  },
+  "0 = never.": {
+    "0 = never.": ""
+  },
+  "1 active group": {
+    "1 active group": ""
+  },
+  "Allow All": {
+    "Allow All": ""
+  },
+  "Allow multiple groups if they don't share widgets.": {
+    "Allow multiple groups if they don't share widgets.": ""
+  },
+  "Auto-dismiss Overlay": {
+    "Auto-dismiss Overlay": ""
+  },
+  "Bar Display Mode": {
+    "Bar Display Mode": ""
+  },
+  "Behavior": {
+    "Behavior": ""
+  },
+  "Block Overlap": {
+    "Block Overlap": ""
+  },
+  "Click Through": {
+    "Click Through": ""
+  },
+  "Click a group button on the bar to show its widgets above all windows.": {
+    "Click a group button on the bar to show its widgets above all windows.": ""
+  },
+  "Click the group button again to return widgets to the desktop background.": {
+    "Click the group button again to return widgets to the desktop background.": ""
+  },
+  "Click through": {
+    "Click through": ""
+  },
+  "Delete": {
+    "Delete": ""
+  },
+  "Deselect All": {
+    "Deselect All": ""
+  },
+  "Desktop Widgets": {
+    "Desktop Widgets": ""
+  },
+  "Group": {
+    "Group": ""
+  },
+  "Group Behavior": {
+    "Group Behavior": ""
+  },
+  "Group Name": {
+    "Group Name": ""
+  },
+  "Hide inactive": {
+    "Hide inactive": ""
+  },
+  "Hide when inactive": {
+    "Hide when inactive": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Command": {
+    "IPC Command": ""
+  },
+  "Icon": {
+    "Icon": ""
+  },
+  "Individual Widget Behavior": {
+    "Individual Widget Behavior": ""
+  },
+  "Minimal Popout": {
+    "Minimal Popout": ""
+  },
+  "No active groups": {
+    "No active groups": ""
+  },
+  "No desktop widgets found.": {
+    "No desktop widgets found.": ""
+  },
+  "No restrictions, multiple groups can be active.": {
+    "No restrictions, multiple groups can be active.": ""
+  },
+  "Only one group can be active at a time.": {
+    "Only one group can be active at a time.": ""
+  },
+  "Overlay": {
+    "Overlay": ""
+  },
+  "Overview": {
+    "Overview": ""
+  },
+  "Overview Only": {
+    "Overview Only": ""
+  },
+  "Restore Layer": {
+    "Restore Layer": ""
+  },
+  "Select All": {
+    "Select All": ""
+  },
+  "Select Widgets": {
+    "Select Widgets": ""
+  },
+  "Show All Groups": {
+    "Show All Groups": ""
+  },
+  "Show Overlay": {
+    "Show Overlay": ""
+  },
+  "Show on Overlay": {
+    "Show on Overlay": ""
+  },
+  "Show on Overview": {
+    "Show on Overview": ""
+  },
+  "Show on Overview Only": {
+    "Show on Overview Only": ""
+  },
+  "Single Active Group": {
+    "Single Active Group": ""
+  },
+  "Toggle Mode": {
+    "Toggle Mode": ""
+  },
+  "Widget Groups": {
+    "Widget Groups": ""
+  },
+  "Widgets": {
+    "Widgets": ""
+  },
+  "e.g. Work Widgets": {
+    "e.g. Work Widgets": ""
+  }
+}

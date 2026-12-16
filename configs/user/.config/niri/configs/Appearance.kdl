@@ -1,0 +1,257 @@
+// ----------------------
+// 視覺外觀 (Appearance)
+// ----------------------
+
+// ------------
+// 佈局定義（layout）
+// ------------
+layout {
+    // 這裡對應 Hyprland 的 gaps
+    gaps 12
+    background-color "#000000"
+
+    // 窗口居中邏輯
+    center-focused-column "on-overflow"
+    always-center-single-column
+
+    // 默認列寬 (佔屏幕 60%)
+    default-column-width { proportion 0.6; }
+
+    // --- 修復後的核心樣式配置 ---
+
+    // 1. 焦點環 (Focus Ring) - 這是 Niri 用來表示"選中狀態"的主要指示器
+    // 我們把它設為你的漸變色
+    focus-ring {
+        width 3
+        // 激活時：賽博朋克漸變
+        active-gradient from="#33ccff" to="#00ff99" angle=45 relative-to="workspace-view"
+        // 未激活時：完全透明 (隱藏)
+        inactive-color "#59595900"
+    }
+
+    // 2. 邊框 (Border) - 這是窗口的基礎邊框
+    // 我們把它設為稍微細一點，或者與 focus-ring 配合
+    border {
+        width 0
+    }
+
+    // 3. 陰影 (Shadow)
+    shadow {
+        on
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#00000077"
+    }
+    
+    tab-indicator {
+        // off
+        on
+        hide-when-single-tab
+        place-within-column
+        gap 0
+        width 4
+        length total-proportion=1.0
+        position "right"
+        gaps-between-tabs 2
+        corner-radius 8
+        active-color "red"
+        inactive-color "gray"
+        urgent-color "blue"
+    }
+}
+
+// ------------
+// 動畫 (Animations)
+// ------------
+animations {
+    // Niri 的物理動畫引擎，這裡調得稍微有彈性一點，接近你的 'bounce' bezier
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 250
+        curve "ease-out-expo"
+    }
+
+    window-close {
+        duration-ms 200
+        curve "ease-out-quad"
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+}
+
+// ------------
+// 模糊效果（Blur Effect）
+// ------------
+blur {
+    passes 4
+    offset 5.0
+    saturation 1.8
+    noise 0.02
+}
+
+// ------------
+// 游標設定（Cursor）
+// ------------
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 24
+
+    hide-when-typing
+}
+
+// ------------
+// 偏好禁用客戶端裝飾
+// ------------
+prefer-no-csd
+
+// ------------
+// 窗口規則 (Window Rules)
+// ------------
+//模糊效果規則
+window-rule {
+    opacity 0.8
+}
+window-rule {
+    background-effect { 
+        blur true 
+        xray false
+    }
+    popups {
+        opacity 0.8
+        geometry-corner-radius 15
+
+        background-effect {
+            xray false
+            blur true
+            noise 0.00
+        }
+    }
+}
+
+// 影音播放器、串流畫中畫、各類觀影/看圖免透明規則
+window-rule {
+    // 各類原生獨立播放器
+    match app-id=r#"(?i)(mpv|vlc|clapper|celluloid|haruna|smplayer|totem|kodi)"#
+
+    // 獨立畫中畫窗口 (Chrome、Firefox、Edge 等)
+    match title=r#"(?i)(picture[- ]in[- ]picture|子母畫面|畫中畫)"#
+
+    // Chrome / Chromium 瀏覽器打開的各類視頻網站
+    // 匹配 YouTube, B站, 抖音, 鬥魚, 虎牙, 愛奇藝, 騰訊, 優酷, Netflix, Twitch, 動畫瘋等
+    match app-id=r#"(?i)(google-chrome|chrome|chromium)"# title=r#"(?i)(youtube|嗶哩嗶哩|哔哩哔哩|bilibili|douyin|抖音|douyu|斗鱼|huya|虎牙|iqiyi|爱奇艺|愛奇藝|youku|优酷|優酷|netflix|twitch|動畫瘋|动画疯|Photopea)"#
+
+    // 常見流媒體客戶端與看圖軟件
+    match app-id=r#"(?i)(spotify|netease-cloud-music|yesplaymusic|qqmusic)"#
+    match app-id=r#"(?i)(imv|swayimg|feh|loupe|eog|viewnior)"#
+
+    // 直播與視頻錄製工具
+    match app-id=r#"(?i)(obs|com\.obsproject\.Studio)"#
+
+    // 排除YouTube Music
+    exclude app-id=r#"(?i)(google-chrome|chrome|chromium)"# title=r#"(?i)(youtube music)"#
+
+    // 規則生效屬性：完全不透明
+    opacity 1.0
+    background-effect {
+        blur false
+    }
+}
+
+// TWinDesk popup
+window-rule {
+    match app-id=r#"(?i)(twindesk)"# is-floating=true
+    opacity 1.0
+    draw-border-with-background false
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+    shadow {
+        off
+    }
+    background-effect {
+        blur false
+    }
+}
+
+// 禁用默認最大化
+window-rule {
+    open-maximized-to-edges false
+}
+
+// 浮動規則
+window-rule {
+    match app-id=r#"^org\.pulseaudio\.pavucontrol$"#
+    match app-id=r#"^[uU]launcher$"#
+    match title=r#"^(開啟|儲存|另存為...|選擇|Select|Open|Save)$"#
+    match title=r#"^(重新命名)"#
+    match app-id=r#"^xdg-desktop-portal-gtk$"#
+    match title=r#"(Picture-in-Picture|子母畫面)"#
+    match app-id="^flameshot$"
+    
+    open-floating true
+}
+
+window-rule {
+    match is-floating=false
+    tiled-state true
+}
+
+// 圓角處理
+window-rule {
+    clip-to-geometry true
+    geometry-corner-radius 15
+}
+
+// 分屏規則
+window-rule {
+    match app-id="chrome"
+    match app-id="firefox"
+    match app-id="edge"
+    match app-id="codium"
+    default-column-width { proportion 0.7; }
+}
+window-rule {
+    match app-id="kitty"
+    match app-id="thunar"
+    match app-id="dolphin"
+    match app-id="nautilus"
+    match app-id="dev.duxlabs.files"
+    match app-id="chrome-gemini.google.com__-Default"
+    match app-id="wechat"
+    match app-id="celluloid"
+    default-column-width { proportion 0.4999; }
+}
+window-rule {
+    match app-id="chrome-music.youtube.com__-Default"
+    default-column-width { proportion 0.25; }
+}
+window-rule {
+    match app-id=r#"(?i)(twindesk)"# is-floating=false
+    exclude app-id=r#"(?i)(twindesk)"# title="TwinDesk"
+    default-column-width { proportion 0.24; }
+}
+
+// ------------
+// 層規則 (Layer Rulers)
+// ------------
+layer-rule {
+    popups {
+        opacity 0.8
+        geometry-corner-radius 15
+
+        background-effect {
+            xray false
+            blur true
+            noise 0.00
+        }
+    }
+}

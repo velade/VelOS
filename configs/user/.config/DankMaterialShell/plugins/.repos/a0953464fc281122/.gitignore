@@ -1,0 +1,13 @@
+core/bin/
+core/coverage.out
+*.db
+*.db-wal
+*.db-shm
+.claude/
+.serena/
+.headroom/
+
+# graphify (generated knowledge graph)
+graphify-out/
+
+core/dmail

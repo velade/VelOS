@@ -1,0 +1,59 @@
+// ----------------------
+// 輸入設定 (Input)
+// ----------------------
+
+// ------------
+// 設備定義（Devices）
+// ------------
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+        accel-speed 0.2
+        
+    }
+
+    mouse {
+        accel-speed 0.0
+    }
+
+    // 焦點跟隨滑鼠 (和 Hyprland 一樣)
+    // warp-mouse-to-focus
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+// ------------
+// 手勢設定（Gestures）
+// ------------
+gestures {
+    dnd-edge-view-scroll {
+        trigger-width 30
+        delay-ms 100
+        max-speed 1500
+    }
+
+    dnd-edge-workspace-switch {
+        trigger-height 50
+        delay-ms 100
+        max-speed 1500
+    }
+
+    hot-corners {
+        // off
+        top-left
+    }
+}
+
+// ------------
+// 筆記本合起時鎖定螢幕
+// ------------
+switch-events {
+    lid-close { spawn "dms" "ipc" "call" "lock" "lock"; }
+}

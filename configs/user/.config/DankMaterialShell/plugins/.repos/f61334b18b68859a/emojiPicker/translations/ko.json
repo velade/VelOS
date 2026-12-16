@@ -1,0 +1,233 @@
+{
+  "Activities": {
+    "Activities": "활동"
+  },
+  "All Languages": {
+    "All Languages": ""
+  },
+  "Animals & Nature": {
+    "Animals & Nature": "동물과 자연"
+  },
+  "Appearance": {
+    "Appearance": "모습"
+  },
+  "Auto": {
+    "Auto": "자동"
+  },
+  "Auto (UI / System)": {
+    "Auto (UI / System)": ""
+  },
+  "Clear All": {
+    "Clear All": "모두 지우기"
+  },
+  "Clear History": {
+    "Clear History": "기록 지우기"
+  },
+  "Clear Recent History": {
+    "Clear Recent History": "최근 기록 지우기"
+  },
+  "Clear Search": {
+    "Clear Search": ""
+  },
+  "Close Picker": {
+    "Close Picker": "선택도구 닫기"
+  },
+  "Comfortable (560 px)": {
+    "Comfortable (560 px)": "편안함(560px)"
+  },
+  "Compact (500 px)": {
+    "Compact (500 px)": "컴팩트(500px)"
+  },
+  "Confirm Queue": {
+    "Confirm Queue": ""
+  },
+  "Copied %1 to clipboard": {
+    "Copied %1 to clipboard": "%1을(를)클립보드에 복사했습니다"
+  },
+  "Copy": {
+    "Copy": "복사"
+  },
+  "Copy Confirmation": {
+    "Copy Confirmation": "복사 확인"
+  },
+  "Copy and paste the selected emoji, or press Ctrl+Enter.": {
+    "Copy and paste the selected emoji, or press Ctrl+Enter.": ""
+  },
+  "Copy the selected emoji when the queue is empty.": {
+    "Copy the selected emoji when the queue is empty.": ""
+  },
+  "Copy to clipboard": {
+    "Copy to clipboard": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Dark": {
+    "Dark": ""
+  },
+  "Default": {
+    "Default": ""
+  },
+  "Default Action": {
+    "Default Action": ""
+  },
+  "Default Category": {
+    "Default Category": "기본 카테고리"
+  },
+  "Discard the queue, or close the picker when the queue is empty.": {
+    "Discard the queue, or close the picker when the queue is empty.": ""
+  },
+  "Emoji catalog and inspiration.": {
+    "Emoji catalog and inspiration.": ""
+  },
+  "Emoji metadata.": {
+    "Emoji metadata.": ""
+  },
+  "Emojis Per Row": {
+    "Emojis Per Row": ""
+  },
+  "English is always searchable. Auto also loads your current UI or system language.": {
+    "English is always searchable. Auto also loads your current UI or system language.": ""
+  },
+  "English only": {
+    "English only": ""
+  },
+  "Escape": {
+    "Escape": ""
+  },
+  "Failed to copy emoji": {
+    "Failed to copy emoji": "이모티콘을 복사하지 못했습니다."
+  },
+  "Feedback": {
+    "Feedback": "피드백"
+  },
+  "Flags": {
+    "Flags": "플래그"
+  },
+  "Focus Grid": {
+    "Focus Grid": ""
+  },
+  "Food & Drink": {
+    "Food & Drink": "음식 및 음료"
+  },
+  "Grid Navigation": {
+    "Grid Navigation": ""
+  },
+  "Hold Shift while clicking or pressing Enter to add emojis to the queue.": {
+    "Hold Shift while clicking or pressing Enter to add emojis to the queue.": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": "IPC 명령"
+  },
+  "Large (620 px)": {
+    "Large (620 px)": "대형(620px)"
+  },
+  "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": {
+    "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": ""
+  },
+  "Left-click / Enter": {
+    "Left-click / Enter": ""
+  },
+  "Light": {
+    "Light": ""
+  },
+  "Medium": {
+    "Medium": ""
+  },
+  "Medium-Dark": {
+    "Medium-Dark": ""
+  },
+  "Medium-Light": {
+    "Medium-Light": ""
+  },
+  "Multilingual emoji search annotations (Unicode-3.0).": {
+    "Multilingual emoji search annotations (Unicode-3.0).": ""
+  },
+  "No emoji found": {
+    "No emoji found": "이모티콘을 찾을 수 없습니다."
+  },
+  "Objects": {
+    "Objects": "사물"
+  },
+  "Open Picker": {
+    "Open Picker": "선택기 열기"
+  },
+  "Paste": {
+    "Paste": "반죽"
+  },
+  "Paste at cursor": {
+    "Paste at cursor": ""
+  },
+  "Picker": {
+    "Picker": ""
+  },
+  "Picker Size": {
+    "Picker Size": "피커 크기"
+  },
+  "Press Backspace or Delete in the grid with an empty queue to reset search.": {
+    "Press Backspace or Delete in the grid with an empty queue to reset search.": ""
+  },
+  "Press Backspace to remove the last queued emoji.": {
+    "Press Backspace to remove the last queued emoji.": ""
+  },
+  "Press Down or Tab to move from the search box to the first emoji.": {
+    "Press Down or Tab to move from the search box to the first emoji.": ""
+  },
+  "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": {
+    "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": ""
+  },
+  "Queue Emojis": {
+    "Queue Emojis": ""
+  },
+  "Recent History": {
+    "Recent History": "최근 역사"
+  },
+  "Recent History Size": {
+    "Recent History Size": "최근 기록 크기"
+  },
+  "Recent emoji history cleared": {
+    "Recent emoji history cleared": "최근 이모티콘 기록이 삭제되었습니다."
+  },
+  "Recently Used": {
+    "Recently Used": "최근 사용됨"
+  },
+  "Remove Queued": {
+    "Remove Queued": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search Language": {
+    "Search Language": ""
+  },
+  "Search emoji": {
+    "Search emoji": "이모티콘 검색"
+  },
+  "Search in %1": {
+    "Search in %1": ""
+  },
+  "Search results": {
+    "Search results": "검색결과"
+  },
+  "Skin Tone": {
+    "Skin Tone": ""
+  },
+  "Smileys & People": {
+    "Smileys & People": "스마일리와 사람"
+  },
+  "Symbols": {
+    "Symbols": "기호"
+  },
+  "Toggle Picker": {
+    "Toggle Picker": "토글 선택기"
+  },
+  "Travel & Places": {
+    "Travel & Places": "여행 및 장소"
+  },
+  "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": {
+    "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": ""
+  }
+}

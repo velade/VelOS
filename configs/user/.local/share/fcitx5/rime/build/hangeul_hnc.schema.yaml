@@ -1,0 +1,249 @@
+__build_info:
+  rime_version: 1.17.0
+  timestamps:
+    default: 1774018450
+    default.custom: 1793965681
+    hangeul_hnc.custom: 0
+    hangeul_hnc.schema: 1793961174
+    key_bindings: 1774018450
+    key_bindings.custom: 0
+    punctuation: 1774018450
+    punctuation.custom: 0
+editor:
+  bindings:
+    KP_Enter: confirm
+    Return: confirm
+    "Shift+Return": commit_raw_input
+engine:
+  filters:
+    - "lua_filter@kr_hnc_1m_filter"
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - reverse_lookup_translator
+    - script_translator
+key_binder:
+  bindings:
+    - {accept: "Control+p", send: Up, when: composing}
+    - {accept: "Control+n", send: Down, when: composing}
+    - {accept: "Control+b", send: Left, when: composing}
+    - {accept: "Control+f", send: Right, when: composing}
+    - {accept: "Control+a", send: Home, when: composing}
+    - {accept: "Control+e", send: End, when: composing}
+    - {accept: "Control+d", send: Delete, when: composing}
+    - {accept: "Control+k", send: "Shift+Delete", when: composing}
+    - {accept: "Control+h", send: BackSpace, when: composing}
+    - {accept: "Control+g", send: Escape, when: composing}
+    - {accept: "Control+bracketleft", send: Escape, when: composing}
+    - {accept: "Control+y", send: Page_Up, when: composing}
+    - {accept: "Alt+v", send: Page_Up, when: composing}
+    - {accept: "Control+v", send: Page_Down, when: composing}
+    - {accept: minus, send: Page_Up, when: has_menu}
+    - {accept: equal, send: Page_Down, when: has_menu}
+    - {accept: comma, send: Page_Up, when: paging}
+    - {accept: period, send: Page_Down, when: has_menu}
+    - {accept: "Control+Shift+1", select: .next, when: always}
+    - {accept: "Control+Shift+2", toggle: ascii_mode, when: always}
+    - {accept: "Control+Shift+3", toggle: full_shape, when: always}
+    - {accept: "Control+Shift+4", toggle: simplification, when: always}
+    - {accept: "Control+Shift+5", toggle: extended_charset, when: always}
+    - {accept: "Control+Shift+exclam", select: .next, when: always}
+    - {accept: "Control+Shift+at", toggle: ascii_mode, when: always}
+    - {accept: "Control+Shift+numbersign", toggle: full_shape, when: always}
+    - {accept: "Control+Shift+dollar", toggle: simplification, when: always}
+    - {accept: "Control+Shift+percent", toggle: extended_charset, when: always}
+    - {accept: comma, send: comma, when: has_menu}
+    - {accept: comma, send: comma, when: paging}
+    - {accept: period, send: period, when: has_menu}
+    - {accept: period, send: period, when: paging}
+    - {accept: minus, send: minus, when: has_menu}
+    - {accept: minus, send: minus, when: paging}
+    - {accept: equal, send: equal, when: has_menu}
+    - {accept: equal, send: equal, when: paging}
+    - {accept: Up, send: KP_Left, when: composing}
+    - {accept: Up, send: Up, when: paging}
+    - {accept: Right, send: "Shift+Right", when: composing}
+    - {accept: "Shift+Right", send: Right, when: composing}
+    - {accept: "Shift+Left", send: KP_Left, when: composing}
+    - {accept: Left, send: Page_Up, when: paging}
+    - {accept: Right, send: Page_Down, when: paging}
+    - {accept: Tab, send: "Shift+Left", when: paging}
+    - {accept: "Shift+space", send: Page_Down, when: has_menu}
+    - {accept: "Shift+Tab", send: Page_Up, when: paging}
+    - {accept: space, send: Return, when: paging}
+    - {accept: "Control+Shift+5", toggle: kr_1m, when: always}
+    - {accept: "Control+Shift+percent", toggle: kr_1m, when: always}
+    - {accept: "Control+semicolon", unset_option: kr_1m, when: always}
+    - {accept: "Control+Shift+semicolon", set_option: kr_1m, when: always}
+    - {accept: "Control+Shift+colon", set_option: kr_1m, when: always}
+  import_preset: default
+kr_hnc_1m_filter:
+  tags:
+    - abc
+menu:
+  alternative_select_keys: 1234567890
+  page_size: 10
+punctuator:
+  full_shape:
+    "!": {commit: "！"}
+    "\"": {commit: "＂"}
+    "#": {commit: "＃"}
+    "$": {commit: "＄"}
+    "%": {commit: "％"}
+    "&": {commit: "＆"}
+    "'": {commit: "＇"}
+    "(": {commit: "（"}
+    ")": {commit: "）"}
+    "*": {commit: "＊"}
+    "+": {commit: "＋"}
+    ",": {commit: "，"}
+    "-": {commit: "－"}
+    .: {commit: "．"}
+    "/": {commit: "／"}
+    ":": {commit: "："}
+    ";": {commit: "；"}
+    "<": {commit: "＜"}
+    "=": ["＝"]
+    ">": {commit: "＞"}
+    "?": {commit: "？"}
+    "@": {commit: "＠"}
+    "[": {commit: "［"}
+    "\\": {commit: "＼"}
+    "]": {commit: "］"}
+    "^": {commit: "＾"}
+    _: {commit: "＿"}
+    "`": {commit: "￦"}
+    "{": {commit: "｛"}
+    "|": {commit: "｜"}
+    "}": {commit: "｝"}
+    "~": {commit: "～"}
+  half_shape:
+    " ": " "
+    "!": {commit: "!"}
+    "\"": {commit: "\""}
+    "#": {commit: "#"}
+    "$": {commit: "$"}
+    "%": {commit: "%"}
+    "&": {commit: "&"}
+    "'": {commit: "'"}
+    "(": {commit: "("}
+    ")": {commit: ")"}
+    "*": {commit: "*"}
+    "+": {commit: "+"}
+    ",": {commit: ","}
+    "-": {commit: "-"}
+    .: {commit: .}
+    "/": {commit: "/"}
+    ":": {commit: ":"}
+    ";": {commit: ";"}
+    "<": {commit: "<"}
+    "=": ["="]
+    ">": {commit: ">"}
+    "?": {commit: "?"}
+    "@": {commit: "@"}
+    "[": {commit: "["}
+    "\\": {commit: "\\"}
+    "]": {commit: "]"}
+    "^": {commit: "^"}
+    _: {commit: _}
+    "`": {commit: "₩"}
+    "{": {commit: "{"}
+    "|": {commit: "|"}
+    "}": {commit: "}"}
+    "~": {commit: "~"}
+  use_space: true
+recognizer:
+  patterns:
+    email: "^[A-Za-z][-_.0-9A-Za-z]*@.*$"
+    reverse_lookup: "=[a-z]*'?$"
+    url: "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$"
+reverse_lookup:
+  comment_format:
+    - "xlit|abcdefghijklmnopqrstuvwxyz;|ABCDEFGHIJKLMNOPQRSTUVWXYZV|"
+    - "xform/V/‹ᴠ›/"
+  dictionary: cangjie5
+  enable_completion: false
+  enable_user_dict: true
+  preedit_format:
+    - "xlit|abcdefghijklmnopqrstuvwxyz|日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜符|"
+  prefix: "="
+  suffix: "'"
+  tips: "〔漢字反查〕"
+schema:
+  author:
+    - "『洋蔥』"
+  dependencies:
+    - cangjie5
+  description: |
+    韓文HNC
+
+  name: "❃韓語HNC❃"
+  schema_id: hangeul_hnc
+  version: 202606
+selector:
+  bindings:
+    ISO_Left_Tab: previous_candidate
+    "Shift+Tab": previous_candidate
+    Tab: next_candidate
+speller:
+  algebra:
+    - "derive/^\\|$/ /"
+    - "derive/^l/r/"
+    - "derive/(.+)l/$1r/"
+    - "derive/^x/ng/"
+    - "derive/(.+)x/$1ng/"
+    - "derive/i/y/"
+    - "derive/y([aueo])/i$1/"
+    - "derive/^p/f/"
+    - "derive/p$/f/"
+    - "derive|(?<=\\w)([@])$|/|"
+    - "derive|(?<=\\w)[/]$|q|"
+    - "derive|(?<=\\w)[/][/]$|qq|"
+    - "derive|(?<=\\w);$|v|"
+    - "xform|(?<=\\w)([/][/]?)$|$1@|"
+    - "abbrev/@$//"
+  alphabet: "abcdefghijklmnopqrstuvwxyz;/"
+  delimiter: "'"
+  initials: abcdefghijklmnoprstuwxyz
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: ["韓文", "英文"]
+  - name: full_shape
+    reset: 0
+    states: ["半形", "全形"]
+  - name: ascii_punct
+    reset: 0
+    states: ["。，", "．，"]
+  - name: kr_1m
+    reset: 1
+    states: ["展開", "單選"]
+translator:
+  dictionary: hangeul_hnc.extended
+  disable_user_dict_for_patterns:
+    - "^[a-z]+[/]?[/abcdefghijklmnopqrstuwxyz]$"
+  enable_completion: false
+  enable_user_dict: true
+  preedit_format:
+    - "xlit|abcdefghijklmnopqrstuvwxyz|ABCDEFGHIJKLMNOPQRSTUVWXYZ|"
+    - "xform/QQ/‹ʜᴊ›/"
+    - "xform|(?<=\\w)[/][/]|‹ʜᴊ›|"
+    - "xform/Q/‹ʜᴄᴊ›/"
+    - "xform|(?<=\\w)[/]|‹ʜᴄᴊ›|"
+    - "xform/V/‹漢›/"
+    - "xform/(?<=\\w);/‹漢›/"
+    - "xform/'/ /"

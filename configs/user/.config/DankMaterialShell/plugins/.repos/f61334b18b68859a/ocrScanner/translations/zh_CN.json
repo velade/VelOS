@@ -1,0 +1,68 @@
+{
+  "Auto-copy to Clipboard": {
+    "Auto-copy to Clipboard": "自动复制到剪贴板"
+  },
+  "Behavior": {
+    "Behavior": "行为"
+  },
+  "Clear Image & Text": {
+    "Clear Image & Text": ""
+  },
+  "Copy Text": {
+    "Copy Text": "复制文本"
+  },
+  "Drag an image onto the pill to extract its text.": {
+    "Drag an image onto the pill to extract its text.": ""
+  },
+  "Drop Image": {
+    "Drop Image": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Install the required packages:": {
+    "Install the required packages:": "安装所需的软件包："
+  },
+  "Installation": {
+    "Installation": "安装"
+  },
+  "Keep results when closed": {
+    "Keep results when closed": "关闭时保留结果"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "No image scanned yet": {
+    "No image scanned yet": "尚未扫描图像"
+  },
+  "Perform a quick scan or open recent results.": {
+    "Perform a quick scan or open recent results.": ""
+  },
+  "Recognition Languages": {
+    "Recognition Languages": "识别语言"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Save Text": {
+    "Save Text": "保存文本"
+  },
+  "Scan Clipboard": {
+    "Scan Clipboard": "扫描剪贴板"
+  },
+  "Screenshot": {
+    "Screenshot": ""
+  },
+  "Select File": {
+    "Select File": "选择文件"
+  },
+  "Show popout on right-click": {
+    "Show popout on right-click": "右键单击时显示弹出窗口"
+  },
+  "Start a new screen scan from the pill.": {
+    "Start a new screen scan from the pill.": ""
+  },
+  "Text will appear here...": {
+    "Text will appear here...": "文字将出现在此处..."
+  }
+}

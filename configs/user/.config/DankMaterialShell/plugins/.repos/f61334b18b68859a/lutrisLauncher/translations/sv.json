@@ -1,0 +1,68 @@
+{
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
+  },
+  "Can't hide favorites": {
+    "Can't hide favorites": "Kan inte dölja favoriter"
+  },
+  "Clear Filters": {
+    "Clear Filters": "Rensa filter"
+  },
+  "Close": {
+    "Close": "Nära"
+  },
+  "DD / MM / YYYY": {
+    "DD / MM / YYYY": "DD / MM / ÅÅÅÅ"
+  },
+  "Display Options": {
+    "Display Options": "Visningsalternativ"
+  },
+  "Hide": {
+    "Hide": "Dölja"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Last Played Format": {
+    "Last Played Format": "Senast spelade format"
+  },
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "MM / DD / YYYY": {
+    "MM / DD / YYYY": "MM / DD / ÅÅÅÅ"
+  },
+  "No matches for '": {
+    "No matches for '": "Inga matchningar för '"
+  },
+  "Plays:": {
+    "Plays:": "Spelar:"
+  },
+  "Relative time": {
+    "Relative time": "Relativ tid"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Synchronizing with Lutris...": {
+    "Synchronizing with Lutris...": "Synkroniserar med Lutris..."
+  },
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
+  },
+  "Unhide": {
+    "Unhide": "Visa upp"
+  },
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
+  },
+  "YYYY - MM - DD": {
+    "YYYY - MM - DD": "ÅÅÅÅ - MM - DD"
+  },
+  "Your library is empty": {
+    "Your library is empty": "Ditt bibliotek är tomt"
+  }
+}

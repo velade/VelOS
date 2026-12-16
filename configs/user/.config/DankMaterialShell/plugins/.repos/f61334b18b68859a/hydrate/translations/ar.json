@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "سلوك"
+  },
+  "Daily Target": {
+    "Daily Target": "الهدف اليومي"
+  },
+  "Display Mode": {
+    "Display Mode": "وضع العرض"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "كامل (تسجيل / هدف)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "عدد المرات التي يتغير فيها الرمز لتذكيرك بالشرب."
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "أهداف الترطيب"
+  },
+  "Icon Only": {
+    "Icon Only": "أيقونة فقط"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "مسجل فقط"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "نسبة مئوية"
+  },
+  "Progress Bar": {
+    "Progress Bar": "شريط التقدم"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "الفاصل الزمني للتذكير"
+  },
+  "Reset Progress": {
+    "Reset Progress": "إعادة تعيين التقدم"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "نص + شريط"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "دقيقة"
+  },
+  "ml": {
+    "ml": "مل"
+  }
+}

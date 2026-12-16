@@ -1,0 +1,82 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "archUpdates": {
+      "repo": "https://github.com/hbouttev/dms-arch-updates",
+      "commit": "ccb440a4696855b9d0b7f2a03554a295c3e5197c"
+    },
+    "calculator": {
+      "repo": "https://github.com/rochacbruno/DankCalculator",
+      "commit": "de63b2a40b823d6c08fb17dcf772251cf697e1e6"
+    },
+    "dankActions": {
+      "repo": "https://github.com/AvengeMedia/dms-plugins",
+      "path": "DankActions",
+      "commit": "f53b2813b9a782b0e2df4444357fb488136733ba"
+    },
+    "dankBatteryAlerts": {
+      "repo": "https://github.com/AvengeMedia/dms-plugins",
+      "path": "DankBatteryAlerts",
+      "commit": "f53b2813b9a782b0e2df4444357fb488136733ba"
+    },
+    "dankGifSearch": {
+      "repo": "https://github.com/AvengeMedia/dms-plugins",
+      "path": "DankGifSearch",
+      "commit": "f53b2813b9a782b0e2df4444357fb488136733ba"
+    },
+    "dankKDEConnect": {
+      "repo": "https://github.com/duxlabs-dev/dux-plugins",
+      "path": "DankKDEConnect",
+      "commit": "12097b6b8ba28807c163aee7443f4de87ea57eff"
+    },
+    "dankStickerSearch": {
+      "repo": "https://github.com/AvengeMedia/dms-plugins",
+      "path": "DankStickerSearch",
+      "commit": "f53b2813b9a782b0e2df4444357fb488136733ba"
+    },
+    "dankmailUnread": {
+      "repo": "https://github.com/arqueon/dux-mail",
+      "path": "dms-plugin",
+      "commit": "6528c4da2a8b72363e7b74290e5abc1bdf57355c"
+    },
+    "deviceBatteries": {
+      "repo": "https://github.com/joshii-h/dms-device-batteries",
+      "commit": "0c5110eaecff56255b36a38bb6f1fb568cd66f14"
+    },
+    "dmsThemeSync": {
+      "repo": "https://github.com/arqueon/dms-theme-sync",
+      "commit": "381949b66781368d0f58d1cfe2631972a7821f82"
+    },
+    "emojiPicker": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "emojiPicker",
+      "commit": "a592f689f53844134db373d077972fa5f76a3356"
+    },
+    "neteaseLyrics": {
+      "repo": "https://github.com/mijiaoqvq/dms-netease-lyrics",
+      "commit": "54cccc7f0b91e3f12a8372c1c059021d61578dad"
+    },
+    "niriDS": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "niriDS",
+      "commit": "a592f689f53844134db373d077972fa5f76a3356"
+    },
+    "orbitBluetooth": {
+      "repo": "https://github.com/lung595/orbitBluetooth",
+      "commit": "47d80565541ef040a4ea80d932d8eab22111b373"
+    },
+    "screenCaptureToolbar": {
+      "repo": "https://github.com/JDKamalakar/DMS-ScreenCapture_Toolbar",
+      "commit": "3218832e1ad8e617e4e94b18af3f38c313b2d379"
+    },
+    "systemMonitor": {
+      "repo": "https://github.com/chr314/dms-system-monitor",
+      "commit": "c7cb5fbbd393ff8c1d76bf73633abd9fe9859236"
+    },
+    "virtualKeyboard": {
+      "repo": "https://github.com/sitolam/dms-plugins",
+      "path": "plugins/virtualkeyboard",
+      "commit": "605dbd5f4fad8dc3a8becb19e219ec32000ce4b9"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+# === 基礎 Live 啟動與核心 ===
+base
+linux
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+syslinux
+grub
+efibootmgr
+systemd-resolvconf
+zsh
+zsh-completions
+
+# === 網路連線工具 ===
+networkmanager
+iwd
+wpa_supplicant
+dhcpcd
+openssh
+git
+curl
+wget
+rsync
+jq
+
+# === 磁碟分區與檔案系統工具 ===
+parted
+gptfdisk
+btrfs-progs
+dosfstools
+exfatprogs
+pciutils
+arch-install-scripts
+
+# === 極簡 Wayland 圖形環境與 QML 運行時 ===
+cage
+seatd
+xorg-xwayland
+mesa
+vulkan-intel
+vulkan-radeon
+qt6-base
+qt6-declarative
+qt6-svg
+qt6-wayland
+qt6-webengine
+pyside6
+noto-fonts
+noto-fonts-cjk
+lvm2
+thin-provisioning-tools

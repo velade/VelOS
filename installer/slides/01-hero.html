@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .hero {
+      align-items: center;
+      text-align: center;
+      padding: 14px 28px;
+      background: radial-gradient(circle at 50% 24%, rgba(59, 91, 169, 0.10), transparent 62%);
+    }
+    .logo-wrap {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(59, 91, 169, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      padding: 14px;
+    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .hero h1 { font-size: 29px; margin-bottom: 10px; }
+    .hero p.lead { max-width: 620px; font-size: 15.5px; }
+    .hero .pill-row { justify-content: center; margin-top: 16px; gap: 10px; }
+    .hero .pill { padding: 6px 14px; background: #dfe6f9; color: #203b7a; }
+    .sub-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #5a6070;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(59, 91, 169, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide hero">
+    <div class="logo-wrap">
+      <img src="assets/VelOS_Logo.svg" alt="VelOS Logo" />
+    </div>
+    <p class="eyebrow" style="color: #3b5ba9;">WELCOME TO VELOS</p>
+    <h1 data-i18n="s01_title">為直覺、美感與日常體驗而生</h1>
+    <p class="lead" data-i18n-html="s01_lead">
+      <b>VelOS</b> 以「現代、美觀、易用」為最高原則——不被傳統教條束縛，也不讓繁瑣限制阻礙日常體驗。從絲滑磨砂玻璃桌面、橫向無限滾動視窗，到圖形化軟體商店與跨裝置互聯，安裝當下即時取得最新系統，裝好就能直接享受。
+    </p>
+    <div class="pill-row">
+      <span class="pill" data-i18n="s01_p1">絲滑動畫與磨砂玻璃美學</span>
+      <span class="pill" data-i18n="s01_p2">無限橫向滾動工作區</span>
+      <span class="pill" data-i18n="s01_p3">視覺化應用商店</span>
+      <span class="pill" data-i18n="s01_p4">跨裝置協作 &amp; 觸控板精調</span>
+    </div>
+    <div class="sub-note" data-i18n="s01_note">自動偵測 Intel / AMD / NVIDIA 硬體 • 單一用戶體驗極致優化</div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "Auto-copy to Clipboard": {
+    "Auto-copy to Clipboard": "Автоматично копиране в клипборда"
+  },
+  "Behavior": {
+    "Behavior": "Поведение"
+  },
+  "Clear Image & Text": {
+    "Clear Image & Text": ""
+  },
+  "Copy Text": {
+    "Copy Text": "Копиране на текст"
+  },
+  "Drag an image onto the pill to extract its text.": {
+    "Drag an image onto the pill to extract its text.": ""
+  },
+  "Drop Image": {
+    "Drop Image": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Install the required packages:": {
+    "Install the required packages:": "Инсталирайте необходимите пакети:"
+  },
+  "Installation": {
+    "Installation": "Монтаж"
+  },
+  "Keep results when closed": {
+    "Keep results when closed": "Запазете резултатите, когато са затворени"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "No image scanned yet": {
+    "No image scanned yet": "Все още няма сканирано изображение"
+  },
+  "Perform a quick scan or open recent results.": {
+    "Perform a quick scan or open recent results.": ""
+  },
+  "Recognition Languages": {
+    "Recognition Languages": "Езици за разпознаване"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Save Text": {
+    "Save Text": "Запазване на текст"
+  },
+  "Scan Clipboard": {
+    "Scan Clipboard": "Сканиране на клипборда"
+  },
+  "Screenshot": {
+    "Screenshot": ""
+  },
+  "Select File": {
+    "Select File": "Изберете Файл"
+  },
+  "Show popout on right-click": {
+    "Show popout on right-click": "Показване на изскачащ прозорец при щракване с десен бутон"
+  },
+  "Start a new screen scan from the pill.": {
+    "Start a new screen scan from the pill.": ""
+  },
+  "Text will appear here...": {
+    "Text will appear here...": "Тук ще се появи текст..."
+  }
+}

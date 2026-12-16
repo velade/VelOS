@@ -1,0 +1,4 @@
+[templates.fcitx5_velmaterial]
+input_path = "~/.config/matugen/fcitx5-velmaterial/colors.json.tpl"
+output_path = "~/.cache/fcitx5-velmaterial-colors.json"
+post_hook = "python3 ~/.config/matugen/fcitx5-velmaterial/build.py"

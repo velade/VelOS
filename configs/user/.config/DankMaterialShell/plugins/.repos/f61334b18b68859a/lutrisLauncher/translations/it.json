@@ -1,0 +1,68 @@
+{
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
+  },
+  "Can't hide favorites": {
+    "Can't hide favorites": "Impossibile nascondere i preferiti"
+  },
+  "Clear Filters": {
+    "Clear Filters": "Cancella filtri"
+  },
+  "Close": {
+    "Close": "Vicino"
+  },
+  "DD / MM / YYYY": {
+    "DD / MM / YYYY": "GG/MM/AAAA"
+  },
+  "Display Options": {
+    "Display Options": "Opzioni di visualizzazione"
+  },
+  "Hide": {
+    "Hide": "Nascondere"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Last Played Format": {
+    "Last Played Format": "Ultimo formato riprodotto"
+  },
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "MM / DD / YYYY": {
+    "MM / DD / YYYY": "MM/GG/AAAA"
+  },
+  "No matches for '": {
+    "No matches for '": "Nessuna corrispondenza per \""
+  },
+  "Plays:": {
+    "Plays:": "Riproduce:"
+  },
+  "Relative time": {
+    "Relative time": "Tempo relativo"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Synchronizing with Lutris...": {
+    "Synchronizing with Lutris...": "Sincronizzazione con Lutris..."
+  },
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
+  },
+  "Unhide": {
+    "Unhide": "Scopri"
+  },
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
+  },
+  "YYYY - MM - DD": {
+    "YYYY - MM - DD": "AAAA - MM - GG"
+  },
+  "Your library is empty": {
+    "Your library is empty": "La tua libreria è vuota"
+  }
+}

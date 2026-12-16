@@ -1,0 +1,68 @@
+{
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
+  },
+  "Can't hide favorites": {
+    "Can't hide favorites": "Неможливо приховати вибране"
+  },
+  "Clear Filters": {
+    "Clear Filters": "Очистити фільтри"
+  },
+  "Close": {
+    "Close": "Закрити"
+  },
+  "DD / MM / YYYY": {
+    "DD / MM / YYYY": "ДД / ММ / РРРР"
+  },
+  "Display Options": {
+    "Display Options": "Параметри відображення"
+  },
+  "Hide": {
+    "Hide": "Сховати"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Last Played Format": {
+    "Last Played Format": "Формат останнього відтворення"
+  },
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "MM / DD / YYYY": {
+    "MM / DD / YYYY": "ММ/ДД/РРРР"
+  },
+  "No matches for '": {
+    "No matches for '": "Немає збігів для \""
+  },
+  "Plays:": {
+    "Plays:": "П'єси:"
+  },
+  "Relative time": {
+    "Relative time": "Відносний час"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Synchronizing with Lutris...": {
+    "Synchronizing with Lutris...": "Синхронізація з Lutris..."
+  },
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
+  },
+  "Unhide": {
+    "Unhide": "Показати"
+  },
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
+  },
+  "YYYY - MM - DD": {
+    "YYYY - MM - DD": "РРРР - ММ - ДД"
+  },
+  "Your library is empty": {
+    "Your library is empty": "Ваша бібліотека порожня"
+  }
+}

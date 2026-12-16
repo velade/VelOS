@@ -1,0 +1,62 @@
+{
+  "Copy or paste a selected kaomoji instantly.": {
+    "Copy or paste a selected kaomoji instantly.": ""
+  },
+  "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": {
+    "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": "直接將選定的顏文字貼到活動視窗中（Enter 進行貼上，Shift + Enter 進行複製）。"
+  },
+  "Enable History": {
+    "Enable History": "啟用歷史記錄"
+  },
+  "Filter kaomoji by category or keyword, such as kj cat.": {
+    "Filter kaomoji by category or keyword, such as kj cat.": ""
+  },
+  "History Size": {
+    "History Size": "歷史規模"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Launcher": {
+    "Launcher": ""
+  },
+  "Launcher Trigger": {
+    "Launcher Trigger": "發射器觸發器"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Paste on Select": {
+    "Paste on Select": "選取時貼上"
+  },
+  "Pin Kaomoji": {
+    "Pin Kaomoji": "釘選顏文字"
+  },
+  "Pin, unpin, or remove an entry from history.": {
+    "Pin, unpin, or remove an entry from history.": ""
+  },
+  "Remove from History": {
+    "Remove from History": "從歷史記錄中移除"
+  },
+  "Result Limit": {
+    "Result Limit": "結果數量上限"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search": {
+    "Search": ""
+  },
+  "Show recent items when search is empty.": {
+    "Show recent items when search is empty.": ""
+  },
+  "Trigger Key": {
+    "Trigger Key": ""
+  },
+  "Type the trigger key (default: kj) in the DMS search bar.": {
+    "Type the trigger key (default: kj) in the DMS search bar.": ""
+  },
+  "Unpin Kaomoji": {
+    "Unpin Kaomoji": "取消固定顏文字"
+  }
+}

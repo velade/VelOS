@@ -1,0 +1,12 @@
+[Unit]
+Description=VelOS First-Login Keybinds Guide
+After=dms.service
+PartOf=graphical-session.target
+ConditionPathExists=!%h/.velos-keybinds-shown
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'sleep 2 && dms ipc call keybinds toggle niri && touch "$HOME/.velos-keybinds-shown"'
+
+[Install]
+WantedBy=dms.service

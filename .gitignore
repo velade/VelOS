@@ -1,0 +1,9 @@
+out/
+local-repo/
+.build-work/
+.build-aur/
+.build-portable-app/
+.vm-test/
+iso-builder/profile/airootfs/opt/velos-installer/
+__pycache__/
+*.qmlc

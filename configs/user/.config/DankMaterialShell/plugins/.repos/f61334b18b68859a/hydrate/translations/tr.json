@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "Davranış"
+  },
+  "Daily Target": {
+    "Daily Target": "Günlük Hedef"
+  },
+  "Display Mode": {
+    "Display Mode": "Ekran Modu"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "Tam (Kayıtlı / Hedef)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "Simgenin size içmenizi hatırlatmak için ne sıklıkta değiştiği."
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "Hidrasyon Hedefleri"
+  },
+  "Icon Only": {
+    "Icon Only": "Yalnızca Simge"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "Yalnızca Günlüğe Kaydedildi"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "Yüzde"
+  },
+  "Progress Bar": {
+    "Progress Bar": "İlerleme Çubuğu"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "Hatırlatma Aralığı"
+  },
+  "Reset Progress": {
+    "Reset Progress": "İlerlemeyi Sıfırla"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "Metin + Çubuk"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "dk."
+  },
+  "ml": {
+    "ml": "ml"
+  }
+}

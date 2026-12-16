@@ -1,0 +1,37 @@
+input {
+    keyboard {
+        numlock
+    }
+    touchpad {
+        tap
+        accel-speed 0.0
+        click-method "clickfinger"
+        natural-scroll
+        dwt
+        middle-emulation
+        drag-lock
+    }
+    mouse {
+        accel-speed 0.0
+    }
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+cursor {
+    xcursor-theme "Bibata-Material-Peach"
+    xcursor-size 24
+    hide-when-typing
+}
+
+output "HDMI-A-1" {
+    off
+    scale 1
+    position x=0 y=0
+}
+
+output "DP-3" {
+    mode "3840x2160@59.997"
+    scale 1.25
+    position x=1280 y=0
+}
+

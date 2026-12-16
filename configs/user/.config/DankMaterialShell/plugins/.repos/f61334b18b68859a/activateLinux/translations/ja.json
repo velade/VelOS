@@ -1,0 +1,32 @@
+{
+  "Activate Linux": {
+    "Activate Linux": "Linux のライセンス認証"
+  },
+  "Appearance": {
+    "Appearance": "外観"
+  },
+  "Customization": {
+    "Customization": "カスタマイズ"
+  },
+  "Customize Text": {
+    "Customize Text": "テキストのカスタマイズ"
+  },
+  "First Line": {
+    "First Line": "1 行目"
+  },
+  "First Line Font Size": {
+    "First Line Font Size": "1 行目のフォントサイズ"
+  },
+  "Go to Settings to activate Linux.": {
+    "Go to Settings to activate Linux.": "設定を開いて Linux のライセンス認証を行ってください。"
+  },
+  "Opacity": {
+    "Opacity": "不透明度"
+  },
+  "Second Line": {
+    "Second Line": "2 行目"
+  },
+  "Second Line Font Size": {
+    "Second Line Font Size": "2 行目のフォントサイズ"
+  }
+}

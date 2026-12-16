@@ -1,0 +1,3 @@
+[it/mijorus/gearlever]
+fetch-updates-in-background=true
+appimages-default-folder='/home/__VELOS_USER__/Applications/ManagedAppimages'

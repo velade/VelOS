@@ -1,0 +1,68 @@
+{
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
+  },
+  "Can't hide favorites": {
+    "Can't hide favorites": "お気に入りを非表示にできない"
+  },
+  "Clear Filters": {
+    "Clear Filters": "フィルターをクリアする"
+  },
+  "Close": {
+    "Close": "近い"
+  },
+  "DD / MM / YYYY": {
+    "DD / MM / YYYY": "DD / MM / YYYY"
+  },
+  "Display Options": {
+    "Display Options": "表示オプション"
+  },
+  "Hide": {
+    "Hide": "隠れる"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Last Played Format": {
+    "Last Played Format": "最後にプレイしたフォーマット"
+  },
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "MM / DD / YYYY": {
+    "MM / DD / YYYY": "YYYY/MM/DD"
+  },
+  "No matches for '": {
+    "No matches for '": "「」に一致するものはありません"
+  },
+  "Plays:": {
+    "Plays:": "プレイ:"
+  },
+  "Relative time": {
+    "Relative time": "相対時間"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Synchronizing with Lutris...": {
+    "Synchronizing with Lutris...": "ルトリスと同期…"
+  },
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
+  },
+  "Unhide": {
+    "Unhide": "再表示"
+  },
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
+  },
+  "YYYY - MM - DD": {
+    "YYYY - MM - DD": "YYYY - MM - DD"
+  },
+  "Your library is empty": {
+    "Your library is empty": "あなたのライブラリは空です"
+  }
+}

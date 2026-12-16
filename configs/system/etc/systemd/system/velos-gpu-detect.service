@@ -1,0 +1,13 @@
+[Unit]
+Description=VelOS Portable Dynamic NVIDIA GPU Driver Detector
+After=local-fs.target
+Before=greetd.service display-manager.service
+
+[Service]
+Type=oneshot
+StandardOutput=journal+console
+StandardError=journal+console
+ExecStart=/usr/local/bin/velos-gpu-detect
+
+[Install]
+WantedBy=multi-user.target

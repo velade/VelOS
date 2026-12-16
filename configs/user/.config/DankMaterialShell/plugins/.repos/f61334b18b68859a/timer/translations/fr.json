@@ -1,0 +1,176 @@
+{
+  "1h 5m 10s": {
+    "1h 5m 10s": "1h 5min 10s"
+  },
+  "5m 10s": {
+    "5m 10s": "5 min 10 s"
+  },
+  "All files": {
+    "All files": ""
+  },
+  "Audio files": {
+    "Audio files": ""
+  },
+  "Automatically Do Not Disturb": {
+    "Automatically Do Not Disturb": ""
+  },
+  "Behavior": {
+    "Behavior": "Comportement"
+  },
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
+  },
+  "Custom": {
+    "Custom": ""
+  },
+  "Custom Actions": {
+    "Custom Actions": "Actions personnalisées"
+  },
+  "Custom Command": {
+    "Custom Command": ""
+  },
+  "Custom Sound Path": {
+    "Custom Sound Path": "Chemin sonore personnalisé"
+  },
+  "Custom shell command...": {
+    "Custom shell command...": ""
+  },
+  "Display": {
+    "Display": "Afficher"
+  },
+  "Display Content": {
+    "Display Content": "Afficher le contenu"
+  },
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
+  },
+  "Hibernate": {
+    "Hibernate": "Hiberner"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Icon Only": {
+    "Icon Only": "Icône uniquement"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Lock": {
+    "Lock": ""
+  },
+  "Lock Screen": {
+    "Lock Screen": "Écran de verrouillage"
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
+  },
+  "None": {
+    "None": "Aucun"
+  },
+  "Notification Body": {
+    "Notification Body": "Corps de notification"
+  },
+  "Notification Title": {
+    "Notification Title": "Titre de la notification"
+  },
+  "Notifications": {
+    "Notifications": "Notifications"
+  },
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
+  },
+  "Power Off": {
+    "Power Off": "Mise hors tension"
+  },
+  "Presets": {
+    "Presets": "Préréglages"
+  },
+  "Progress Bar": {
+    "Progress Bar": "Barre de progression"
+  },
+  "Pulse Dot ✦": {
+    "Pulse Dot ✦": "Point d'impulsion ✦"
+  },
+  "Quick Presets": {
+    "Quick Presets": ""
+  },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
+  "Reset to Ready": {
+    "Reset to Ready": "Réinitialiser sur Prêt"
+  },
+  "Right-Click Quick Start": {
+    "Right-Click Quick Start": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Run Custom Shell Command": {
+    "Run Custom Shell Command": "Exécuter une commande Shell personnalisée"
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Select a preset or enter minutes": {
+    "Select a preset or enter minutes": "Sélectionnez un préréglage ou entrez les minutes"
+  },
+  "Set": {
+    "Set": "Ensemble"
+  },
+  "Show 'When Done' Section": {
+    "Show 'When Done' Section": ""
+  },
+  "Show Desktop Notification": {
+    "Show Desktop Notification": "Afficher la notification sur le bureau"
+  },
+  "Show Icon": {
+    "Show Icon": "Afficher l'icône"
+  },
+  "Show Ready Placeholder": {
+    "Show Ready Placeholder": "Afficher l'espace réservé prêt"
+  },
+  "Shutdown": {
+    "Shutdown": ""
+  },
+  "Sleep": {
+    "Sleep": ""
+  },
+  "Sound": {
+    "Sound": "Son"
+  },
+  "Stay at Finished": {
+    "Stay at Finished": "Rester à Terminé"
+  },
+  "Suspend": {
+    "Suspend": "Suspendre"
+  },
+  "Timeout!": {
+    "Timeout!": "Temps mort!"
+  },
+  "Timer": {
+    "Timer": "Minuteur"
+  },
+  "Trigger System Action": {
+    "Trigger System Action": "Action du système de déclenchement"
+  },
+  "Use System Notification Sound": {
+    "Use System Notification Sound": "Utiliser le son des notifications système"
+  },
+  "Use system's critical notification sound if no path is set.": {
+    "Use system's critical notification sound if no path is set.": "Utilisez le son de notification critique du système si aucun chemin n'est défini."
+  },
+  "When Done": {
+    "When Done": "Une fois terminé"
+  },
+  "When Finished": {
+    "When Finished": "Une fois terminé"
+  }
+}

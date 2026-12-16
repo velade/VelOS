@@ -1,0 +1,200 @@
+__build_info:
+  rime_version: 1.17.0
+  timestamps:
+    default: 1774018450
+    default.custom: 1793965681
+    key_bindings: 1774018450
+    key_bindings.custom: 0
+    latinin1.custom: 0
+    latinin1.schema: 1793961174
+    punctuation: 1774018450
+    punctuation.custom: 0
+back_mark:
+  comment_format:
+    - "xform/^/  /"
+    - "xform/@/ /"
+  opencc_config: back_mark.json
+  option_name: back_mark
+  show_in_comment: true
+  tags:
+    - abc
+  tips: char
+editor:
+  bindings:
+    "Shift+Return": commit_raw_input
+engine:
+  filters:
+    - "simplifier@back_mark"
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+key_binder:
+  bindings:
+    - {accept: "Control+p", send: Up, when: composing}
+    - {accept: "Control+n", send: Down, when: composing}
+    - {accept: "Control+b", send: Left, when: composing}
+    - {accept: "Control+f", send: Right, when: composing}
+    - {accept: "Control+a", send: Home, when: composing}
+    - {accept: "Control+e", send: End, when: composing}
+    - {accept: "Control+d", send: Delete, when: composing}
+    - {accept: "Control+k", send: "Shift+Delete", when: composing}
+    - {accept: "Control+h", send: BackSpace, when: composing}
+    - {accept: "Control+g", send: Escape, when: composing}
+    - {accept: "Control+bracketleft", send: Escape, when: composing}
+    - {accept: "Control+y", send: Page_Up, when: composing}
+    - {accept: "Alt+v", send: Page_Up, when: composing}
+    - {accept: "Control+v", send: Page_Down, when: composing}
+    - {accept: minus, send: Page_Up, when: has_menu}
+    - {accept: equal, send: Page_Down, when: has_menu}
+    - {accept: comma, send: Page_Up, when: paging}
+    - {accept: period, send: Page_Down, when: has_menu}
+    - {accept: "Control+Shift+1", select: .next, when: always}
+    - {accept: "Control+Shift+2", toggle: ascii_mode, when: always}
+    - {accept: "Control+Shift+3", toggle: full_shape, when: always}
+    - {accept: "Control+Shift+4", toggle: simplification, when: always}
+    - {accept: "Control+Shift+5", toggle: extended_charset, when: always}
+    - {accept: "Control+Shift+exclam", select: .next, when: always}
+    - {accept: "Control+Shift+at", toggle: ascii_mode, when: always}
+    - {accept: "Control+Shift+numbersign", toggle: full_shape, when: always}
+    - {accept: "Control+Shift+dollar", toggle: simplification, when: always}
+    - {accept: "Control+Shift+percent", toggle: extended_charset, when: always}
+    - {accept: comma, send: comma, when: has_menu}
+    - {accept: comma, send: comma, when: paging}
+    - {accept: period, send: period, when: has_menu}
+    - {accept: period, send: period, when: paging}
+    - {accept: minus, send: minus, when: has_menu}
+    - {accept: minus, send: minus, when: paging}
+    - {accept: equal, send: equal, when: has_menu}
+    - {accept: equal, send: equal, when: paging}
+    - {accept: Left, send: Page_Up, when: paging}
+    - {accept: Right, send: Page_Down, when: paging}
+    - {accept: "Shift+Tab", send: Page_Up, when: paging}
+    - {accept: "Shift+space", send: Page_Down, when: has_menu}
+    - {accept: Tab, send: "Shift+Left", when: paging}
+    - {accept: Return, send: space, when: has_menu}
+    - {accept: KP_Enter, send: space, when: has_menu}
+  import_preset: default
+menu:
+  alternative_select_keys: 1234567890
+  page_size: 5
+punctuator:
+  full_shape:
+    " ": {commit: "　"}
+    "!": {commit: "！"}
+    "\"": {commit: "＂"}
+    "#": {commit: "＃"}
+    "$": {commit: "＄"}
+    "%": {commit: "％"}
+    "&": {commit: "＆"}
+    "'": {commit: "＇"}
+    "(": {commit: "（"}
+    ")": {commit: "）"}
+    "*": {commit: "＊"}
+    "+": {commit: "＋"}
+    "/": ["／"]
+    ":": {commit: "："}
+    ";": [";"]
+    "<": {commit: "＜"}
+    "=": {commit: "＝"}
+    ">": {commit: "＞"}
+    "?": {commit: "？"}
+    "@": {commit: "＠"}
+    "[": {commit: "［"}
+    "\\\\": {commit: "＼"}
+    "]": {commit: "］"}
+    "^": {commit: "＾"}
+    _: {commit: "＿"}
+    "`": {commit: "｀"}
+    "{": {commit: "｛"}
+    "|": {commit: "｜"}
+    "}": {commit: "｝"}
+    "~": {commit: "～"}
+  half_shape:
+    "!": {commit: "!"}
+    "\"": {commit: "\""}
+    "#": {commit: "#"}
+    "$": {commit: "$"}
+    "%": {commit: "%"}
+    "&": {commit: "&"}
+    "'": {commit: "'"}
+    "(": {commit: "("}
+    ")": {commit: ")"}
+    "*": {commit: "*"}
+    "+": {commit: "+"}
+    "/": ["/"]
+    ":": {commit: ":"}
+    ";": [";"]
+    "<": {commit: "<"}
+    "=": {commit: "="}
+    ">": {commit: ">"}
+    "?": {commit: "?"}
+    "@": {commit: "@"}
+    "[": {commit: "["}
+    "\\\\": {commit: "\\"}
+    "]": {commit: "]"}
+    "^": {commit: "^"}
+    _: {commit: _}
+    "`": {commit: "`"}
+    "{": {commit: "{"}
+    "|": {commit: "|"}
+    "}": {commit: "}"}
+    "~": {commit: "~"}
+recognizer:
+  patterns:
+    email: "^[A-Za-z][-_.0-9A-Za-z]*@.*$"
+    uppercase: "[A-Z][-_+.'0-9A-Za-z]*$"
+    url: "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$|^[a-z]+[.].+$"
+schema:
+  author:
+    - "『洋蔥』"
+  description: |
+    拉丁字母
+
+  name: "❃拉丁 in 1❃"
+  schema_id: latinin1
+  version: 202606
+selector:
+  bindings:
+    ISO_Left_Tab: previous_candidate
+    "Shift+Tab": previous_candidate
+    Tab: next_candidate
+speller:
+  algebra:
+    - "derive|^([a-z]+)[;/]$|$1|"
+    - "derive/^\\|$/ /"
+    - "abbrev/@$//"
+  alphabet: "abcdefghijklmnopqrstuvwxyz,.-;/"
+  delimiter: " "
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: ["西文", "英文"]
+  - name: full_shape
+    reset: 0
+    states: ["半形", "全形"]
+  - name: back_mark
+    reset: 1
+    states: ["無", "註"]
+translator:
+  dictionary: latinin1.extended
+  disable_user_dict_for_patterns:
+    - "^[a-z]$"
+  enable_completion: false
+  enable_user_dict: true
+  preedit_format:
+    - "xform/\\|/ /"

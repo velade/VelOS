@@ -1,0 +1,11 @@
+[Unit]
+Description=VelOS First-Login User Configuration Initializer
+ConditionPathExists=!%h/.velos-initialized
+Before=graphical-session-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/velos-user-init
+
+[Install]
+WantedBy=default.target

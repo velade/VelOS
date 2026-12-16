@@ -1,0 +1,161 @@
+{
+  "Bar Display": {
+    "Bar Display": "Affichage des barres"
+  },
+  "Behavior": {
+    "Behavior": "Comportement"
+  },
+  "City": {
+    "City": "Ville"
+  },
+  "City + IP": {
+    "City + IP": "Ville + IP"
+  },
+  "Click any IP address in the popout to copy it to the clipboard.": {
+    "Click any IP address in the popout to copy it to the clipboard.": ""
+  },
+  "Copied to clipboard": {
+    "Copied to clipboard": ""
+  },
+  "Copy Address": {
+    "Copy Address": ""
+  },
+  "Copy IPv4": {
+    "Copy IPv4": ""
+  },
+  "Copy IPv6": {
+    "Copy IPv6": ""
+  },
+  "Country": {
+    "Country": "Pays"
+  },
+  "Country + City": {
+    "Country + City": "Pays + Ville"
+  },
+  "Country + IP": {
+    "Country + IP": "Pays + adresse IP"
+  },
+  "Default to Privacy Mode": {
+    "Default to Privacy Mode": "Par défaut en mode confidentialité"
+  },
+  "Disable Privacy Mode": {
+    "Disable Privacy Mode": ""
+  },
+  "Display Content": {
+    "Display Content": ""
+  },
+  "Enable Privacy Mode": {
+    "Enable Privacy Mode": ""
+  },
+  "Gateway": {
+    "Gateway": "Porte"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IP Address": {
+    "IP Address": "Adresse IP"
+  },
+  "IP Change Notifications": {
+    "IP Change Notifications": ""
+  },
+  "IPv4": {
+    "IPv4": ""
+  },
+  "IPv6": {
+    "IPv6": ""
+  },
+  "ISP": {
+    "ISP": "FAI"
+  },
+  "Icon Only": {
+    "Icon Only": "Icône uniquement"
+  },
+  "Interface": {
+    "Interface": "Interface"
+  },
+  "Latency": {
+    "Latency": "Latence"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Local IP": {
+    "Local IP": "IP locale"
+  },
+  "Local Network": {
+    "Local Network": "Réseau local"
+  },
+  "Location": {
+    "Location": "Emplacement"
+  },
+  "Manually force an IP and location refresh.": {
+    "Manually force an IP and location refresh.": ""
+  },
+  "Middle-click the pill or click the eye icon in the popout to hide IP details.": {
+    "Middle-click the pill or click the eye icon in the popout to hide IP details.": ""
+  },
+  "Notify when public IP or ISP changes.": {
+    "Notify when public IP or ISP changes.": ""
+  },
+  "Open the IP details popout from the bar pill.": {
+    "Open the IP details popout from the bar pill.": ""
+  },
+  "Popout Content": {
+    "Popout Content": ""
+  },
+  "Privacy Mode": {
+    "Privacy Mode": ""
+  },
+  "Public Connection": {
+    "Public Connection": "Connexion publique"
+  },
+  "Refresh Interval": {
+    "Refresh Interval": "Intervalle d'actualisation"
+  },
+  "Refresh Network Info": {
+    "Refresh Network Info": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Show IPv4": {
+    "Show IPv4": ""
+  },
+  "Show IPv6": {
+    "Show IPv6": ""
+  },
+  "Show ISP": {
+    "Show ISP": "Afficher le FAI"
+  },
+  "Show Latency": {
+    "Show Latency": "Afficher la latence"
+  },
+  "Show Local Gateway": {
+    "Show Local Gateway": "Afficher la passerelle locale"
+  },
+  "Show Local IP": {
+    "Show Local IP": "Afficher l'adresse IP locale"
+  },
+  "Show Local IP in Bar": {
+    "Show Local IP in Bar": ""
+  },
+  "Show Local Interface": {
+    "Show Local Interface": "Afficher l'interface locale"
+  },
+  "Show Location": {
+    "Show Location": "Afficher l'emplacement"
+  },
+  "Show Public IP in Bar": {
+    "Show Public IP in Bar": ""
+  },
+  "Use Country Flag as Icon": {
+    "Use Country Flag as Icon": "Utiliser le drapeau du pays comme icône"
+  },
+  "VPN:": {
+    "VPN:": ""
+  },
+  "min": {
+    "min": "min"
+  }
+}

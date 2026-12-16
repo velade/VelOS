@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .glass-stage {
+      position: relative;
+      flex-direction: row;
+      align-items: center;
+      gap: 18px;
+      padding: 8px 14px;
+    }
+    .glass-photo {
+      flex: 1.3;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 0;
+      padding: 20px 24px 28px 24px;
+    }
+    .glass-photo img {
+      max-width: calc(100% - 8px);
+      max-height: calc(100% - 8px);
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(107, 78, 155, 0.18);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      transform: rotate(1.4deg);
+      display: block;
+    }
+    .glass-overlay {
+      flex: 0.9;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(107, 78, 155, 0.16);
+      box-shadow: 0 12px 30px rgba(107, 78, 155, 0.12);
+    }
+    .glass-overlay h1 { font-size: 22px; margin-bottom: 8px; }
+    .glass-overlay p.lead { font-size: 14px; color: #2d3340; }
+  </style>
+</head>
+<body>
+  <div class="slide glass-stage">
+    <div class="glass-overlay">
+      <p class="eyebrow" style="color: #6b4e9b;">FROSTED GLASS</p>
+      <h1 data-i18n="s05_title">精心調校的磨砂玻璃視覺層次</h1>
+      <p class="lead" data-i18n="s05_lead">
+        針對透明度、背景模糊半徑與邊框高光逐一微調，讓頂部狀態列、啟動器與系統面板呈現通透高級的質感，同時確保文字永遠清晰易讀。
+      </p>
+    </div>
+    <div class="glass-photo">
+      <img src="assets/5.png" alt="磨砂玻璃質感桌面" />
+    </div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+</html>

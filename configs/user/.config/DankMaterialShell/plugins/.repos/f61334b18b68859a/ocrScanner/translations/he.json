@@ -1,0 +1,68 @@
+{
+  "Auto-copy to Clipboard": {
+    "Auto-copy to Clipboard": "העתק אוטומטי ללוח"
+  },
+  "Behavior": {
+    "Behavior": "הִתְנַהֲגוּת"
+  },
+  "Clear Image & Text": {
+    "Clear Image & Text": ""
+  },
+  "Copy Text": {
+    "Copy Text": "העתק טקסט"
+  },
+  "Drag an image onto the pill to extract its text.": {
+    "Drag an image onto the pill to extract its text.": ""
+  },
+  "Drop Image": {
+    "Drop Image": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Install the required packages:": {
+    "Install the required packages:": "התקן את החבילות הנדרשות:"
+  },
+  "Installation": {
+    "Installation": "הַתקָנָה"
+  },
+  "Keep results when closed": {
+    "Keep results when closed": "שמור את התוצאות כשהן סגורות"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "No image scanned yet": {
+    "No image scanned yet": "עדיין לא נסרקה תמונה"
+  },
+  "Perform a quick scan or open recent results.": {
+    "Perform a quick scan or open recent results.": ""
+  },
+  "Recognition Languages": {
+    "Recognition Languages": "שפות זיהוי"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Save Text": {
+    "Save Text": "שמור טקסט"
+  },
+  "Scan Clipboard": {
+    "Scan Clipboard": "סרוק לוח"
+  },
+  "Screenshot": {
+    "Screenshot": ""
+  },
+  "Select File": {
+    "Select File": "בחר קובץ"
+  },
+  "Show popout on right-click": {
+    "Show popout on right-click": "הצג חלון קופץ בלחיצה ימנית"
+  },
+  "Start a new screen scan from the pill.": {
+    "Start a new screen scan from the pill.": ""
+  },
+  "Text will appear here...": {
+    "Text will appear here...": "טקסט יופיע כאן..."
+  }
+}

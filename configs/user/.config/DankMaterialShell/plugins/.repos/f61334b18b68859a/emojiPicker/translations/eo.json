@@ -1,0 +1,233 @@
+{
+  "Activities": {
+    "Activities": "Aktivecoj"
+  },
+  "All Languages": {
+    "All Languages": ""
+  },
+  "Animals & Nature": {
+    "Animals & Nature": "Bestoj kaj Naturo"
+  },
+  "Appearance": {
+    "Appearance": "Aspekto"
+  },
+  "Auto": {
+    "Auto": "Aŭtomate"
+  },
+  "Auto (UI / System)": {
+    "Auto (UI / System)": ""
+  },
+  "Clear All": {
+    "Clear All": "Forigi Ĉion"
+  },
+  "Clear History": {
+    "Clear History": "Klara Historio"
+  },
+  "Clear Recent History": {
+    "Clear Recent History": "Klarigi Lastatempan Historion"
+  },
+  "Clear Search": {
+    "Clear Search": ""
+  },
+  "Close Picker": {
+    "Close Picker": "Fermu Elektilon"
+  },
+  "Comfortable (560 px)": {
+    "Comfortable (560 px)": "Komforta (560 px)"
+  },
+  "Compact (500 px)": {
+    "Compact (500 px)": "Kompakta (500 px)"
+  },
+  "Confirm Queue": {
+    "Confirm Queue": ""
+  },
+  "Copied %1 to clipboard": {
+    "Copied %1 to clipboard": "Kopiita % 1 al tondujo"
+  },
+  "Copy": {
+    "Copy": "Kopiu"
+  },
+  "Copy Confirmation": {
+    "Copy Confirmation": "Kopiu Konfirmon"
+  },
+  "Copy and paste the selected emoji, or press Ctrl+Enter.": {
+    "Copy and paste the selected emoji, or press Ctrl+Enter.": ""
+  },
+  "Copy the selected emoji when the queue is empty.": {
+    "Copy the selected emoji when the queue is empty.": ""
+  },
+  "Copy to clipboard": {
+    "Copy to clipboard": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Dark": {
+    "Dark": ""
+  },
+  "Default": {
+    "Default": ""
+  },
+  "Default Action": {
+    "Default Action": ""
+  },
+  "Default Category": {
+    "Default Category": "Defaŭlta Kategorio"
+  },
+  "Discard the queue, or close the picker when the queue is empty.": {
+    "Discard the queue, or close the picker when the queue is empty.": ""
+  },
+  "Emoji catalog and inspiration.": {
+    "Emoji catalog and inspiration.": ""
+  },
+  "Emoji metadata.": {
+    "Emoji metadata.": ""
+  },
+  "Emojis Per Row": {
+    "Emojis Per Row": ""
+  },
+  "English is always searchable. Auto also loads your current UI or system language.": {
+    "English is always searchable. Auto also loads your current UI or system language.": ""
+  },
+  "English only": {
+    "English only": ""
+  },
+  "Escape": {
+    "Escape": ""
+  },
+  "Failed to copy emoji": {
+    "Failed to copy emoji": "Malsukcesis kopii emoji"
+  },
+  "Feedback": {
+    "Feedback": "Reago"
+  },
+  "Flags": {
+    "Flags": "Flagoj"
+  },
+  "Focus Grid": {
+    "Focus Grid": ""
+  },
+  "Food & Drink": {
+    "Food & Drink": "Manĝaĵo & Trinkaĵo"
+  },
+  "Grid Navigation": {
+    "Grid Navigation": ""
+  },
+  "Hold Shift while clicking or pressing Enter to add emojis to the queue.": {
+    "Hold Shift while clicking or pressing Enter to add emojis to the queue.": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": "IPC-Komandoj"
+  },
+  "Large (620 px)": {
+    "Large (620 px)": "Granda (620 px)"
+  },
+  "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": {
+    "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": ""
+  },
+  "Left-click / Enter": {
+    "Left-click / Enter": ""
+  },
+  "Light": {
+    "Light": ""
+  },
+  "Medium": {
+    "Medium": ""
+  },
+  "Medium-Dark": {
+    "Medium-Dark": ""
+  },
+  "Medium-Light": {
+    "Medium-Light": ""
+  },
+  "Multilingual emoji search annotations (Unicode-3.0).": {
+    "Multilingual emoji search annotations (Unicode-3.0).": ""
+  },
+  "No emoji found": {
+    "No emoji found": "Neniu emoji trovita"
+  },
+  "Objects": {
+    "Objects": "Objektoj"
+  },
+  "Open Picker": {
+    "Open Picker": "Malfermu Elektilon"
+  },
+  "Paste": {
+    "Paste": "Alglui"
+  },
+  "Paste at cursor": {
+    "Paste at cursor": ""
+  },
+  "Picker": {
+    "Picker": ""
+  },
+  "Picker Size": {
+    "Picker Size": "Picker Grandeco"
+  },
+  "Press Backspace or Delete in the grid with an empty queue to reset search.": {
+    "Press Backspace or Delete in the grid with an empty queue to reset search.": ""
+  },
+  "Press Backspace to remove the last queued emoji.": {
+    "Press Backspace to remove the last queued emoji.": ""
+  },
+  "Press Down or Tab to move from the search box to the first emoji.": {
+    "Press Down or Tab to move from the search box to the first emoji.": ""
+  },
+  "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": {
+    "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": ""
+  },
+  "Queue Emojis": {
+    "Queue Emojis": ""
+  },
+  "Recent History": {
+    "Recent History": "Lastatempa Historio"
+  },
+  "Recent History Size": {
+    "Recent History Size": "Lastatempa Historio Grandeco"
+  },
+  "Recent emoji history cleared": {
+    "Recent emoji history cleared": "La lastatempa historio de emoji malbariĝis"
+  },
+  "Recently Used": {
+    "Recently Used": "Lastatempe Uzita"
+  },
+  "Remove Queued": {
+    "Remove Queued": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search Language": {
+    "Search Language": ""
+  },
+  "Search emoji": {
+    "Search emoji": "Serĉu emoji"
+  },
+  "Search in %1": {
+    "Search in %1": ""
+  },
+  "Search results": {
+    "Search results": "Serĉrezultoj"
+  },
+  "Skin Tone": {
+    "Skin Tone": ""
+  },
+  "Smileys & People": {
+    "Smileys & People": "Ridetonoj & Homoj"
+  },
+  "Symbols": {
+    "Symbols": "Simboloj"
+  },
+  "Toggle Picker": {
+    "Toggle Picker": "Baskuligi elektilon"
+  },
+  "Travel & Places": {
+    "Travel & Places": "Vojaĝoj & Lokoj"
+  },
+  "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": {
+    "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": ""
+  }
+}

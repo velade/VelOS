@@ -1,0 +1,200 @@
+{
+  "'evtest' was not found — install it to monitor a specific keyboard, or switch to Auto mode.": {
+    "'evtest' was not found — install it to monitor a specific keyboard, or switch to Auto mode.": ""
+  },
+  "0 for instant release.": {
+    "0 for instant release.": ""
+  },
+  "Add to input group": {
+    "Add to input group": "Ajouter au groupe d'entrée"
+  },
+  "Add your user to the 'input' group to detect keyboard activity:": {
+    "Add your user to the 'input' group to detect keyboard activity:": ""
+  },
+  "After running the command, logout and login again for changes to take effect.": {
+    "After running the command, logout and login again for changes to take effect.": "Après avoir exécuté la commande, déconnectez-vous et reconnectez-vous pour que les modifications prennent effet."
+  },
+  "Appearance": {
+    "Appearance": ""
+  },
+  "Asleep": {
+    "Asleep": ""
+  },
+  "Awake": {
+    "Awake": ""
+  },
+  "Background Opacity": {
+    "Background Opacity": ""
+  },
+  "Black and white when sleeping or idle.": {
+    "Black and white when sleeping or idle.": ""
+  },
+  "Blink": {
+    "Blink": ""
+  },
+  "Bongo": {
+    "Bongo": ""
+  },
+  "Calico": {
+    "Calico": ""
+  },
+  "Cat Color": {
+    "Cat Color": ""
+  },
+  "Cat Size": {
+    "Cat Size": ""
+  },
+  "Cat Skin": {
+    "Cat Skin": ""
+  },
+  "Classic (Vector)": {
+    "Classic (Vector)": ""
+  },
+  "Classic B/W": {
+    "Classic B/W": ""
+  },
+  "Classic Color on Idle": {
+    "Classic Color on Idle": ""
+  },
+  "Classic White": {
+    "Classic White": ""
+  },
+  "Creator of the Pixel Doodle Bongo Cat artwork.": {
+    "Creator of the Pixel Doodle Bongo Cat artwork.": ""
+  },
+  "Creator of the original Bongo Cat artwork.": {
+    "Creator of the original Bongo Cat artwork.": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Custom": {
+    "Custom": ""
+  },
+  "Custom Color": {
+    "Custom Color": ""
+  },
+  "Cyberpunk": {
+    "Cyberpunk": ""
+  },
+  "Desktop Widget": {
+    "Desktop Widget": ""
+  },
+  "Enable Blinking": {
+    "Enable Blinking": ""
+  },
+  "Enable Sounds": {
+    "Enable Sounds": ""
+  },
+  "Ginger Orange": {
+    "Ginger Orange": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Interaction": {
+    "Interaction": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Manually toggle Sleep Mode.": {
+    "Manually toggle Sleep Mode.": ""
+  },
+  "Measurement Window": {
+    "Measurement Window": ""
+  },
+  "Midnight Black": {
+    "Midnight Black": ""
+  },
+  "Mouse Clicks": {
+    "Mouse Clicks": ""
+  },
+  "Mouse Interaction": {
+    "Mouse Interaction": ""
+  },
+  "Mouse interaction needs the 'libinput' CLI — install it (Arch: libinput-tools, Debian/Ubuntu: libinput-tools, Fedora: libinput-utils) or switch the keyboard to Auto mode.": {
+    "Mouse interaction needs the 'libinput' CLI — install it (Arch: libinput-tools, Debian/Ubuntu: libinput-tools, Fedora: libinput-utils) or switch the keyboard to Auto mode.": ""
+  },
+  "Open the settings popout.": {
+    "Open the settings popout.": ""
+  },
+  "Paw": {
+    "Paw": ""
+  },
+  "Paw Hold Duration": {
+    "Paw Hold Duration": ""
+  },
+  "Paws react to clicks and scroll.": {
+    "Paws react to clicks and scroll.": ""
+  },
+  "Pixel Doodle": {
+    "Pixel Doodle": ""
+  },
+  "Pop": {
+    "Pop": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Sakura Pink": {
+    "Sakura Pink": ""
+  },
+  "Setup": {
+    "Setup": "Installation"
+  },
+  "Show Metrics in Bar": {
+    "Show Metrics in Bar": ""
+  },
+  "Show Typing Metrics": {
+    "Show Typing Metrics": ""
+  },
+  "Show live WPM and correction rate in popout (counts timing only).": {
+    "Show live WPM and correction rate in popout (counts timing only).": ""
+  },
+  "Siamese": {
+    "Siamese": ""
+  },
+  "Size": {
+    "Size": ""
+  },
+  "Sleep": {
+    "Sleep": ""
+  },
+  "Sleep Timeout": {
+    "Sleep Timeout": ""
+  },
+  "Sound": {
+    "Sound": ""
+  },
+  "Sound Profile": {
+    "Sound Profile": ""
+  },
+  "Sounds": {
+    "Sounds": ""
+  },
+  "Space/Enter Double Slam": {
+    "Space/Enter Double Slam": ""
+  },
+  "Stats": {
+    "Stats": ""
+  },
+  "The 'libinput' CLI was not found, so Auto mode can't see your keyboard. Install it (Arch: libinput-tools, Debian/Ubuntu: libinput-tools, Fedora: libinput-utils) or pick a specific keyboard below.": {
+    "The 'libinput' CLI was not found, so Auto mode can't see your keyboard. Install it (Arch: libinput-tools, Debian/Ubuntu: libinput-tools, Fedora: libinput-utils) or pick a specific keyboard below.": ""
+  },
+  "Theme Primary": {
+    "Theme Primary": ""
+  },
+  "Vertical Offset": {
+    "Vertical Offset": ""
+  },
+  "Volume": {
+    "Volume": ""
+  },
+  "Your user is not in the 'input' group, so keyboard events can't be read. Run: sudo usermod -aG input $USER — then log out and back in.": {
+    "Your user is not in the 'input' group, so keyboard events can't be read. Run: sudo usermod -aG input $USER — then log out and back in.": ""
+  },
+  "Zombie": {
+    "Zombie": ""
+  }
+}

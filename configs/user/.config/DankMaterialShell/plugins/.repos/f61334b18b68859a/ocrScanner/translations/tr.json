@@ -1,0 +1,68 @@
+{
+  "Auto-copy to Clipboard": {
+    "Auto-copy to Clipboard": "Panoya otomatik kopyala"
+  },
+  "Behavior": {
+    "Behavior": "Davranış"
+  },
+  "Clear Image & Text": {
+    "Clear Image & Text": ""
+  },
+  "Copy Text": {
+    "Copy Text": "Metni Kopyala"
+  },
+  "Drag an image onto the pill to extract its text.": {
+    "Drag an image onto the pill to extract its text.": ""
+  },
+  "Drop Image": {
+    "Drop Image": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Install the required packages:": {
+    "Install the required packages:": "Gerekli paketleri yükleyin:"
+  },
+  "Installation": {
+    "Installation": "Kurulum"
+  },
+  "Keep results when closed": {
+    "Keep results when closed": "Sonuçları kapalıyken tut"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "No image scanned yet": {
+    "No image scanned yet": "Henüz taranan resim yok"
+  },
+  "Perform a quick scan or open recent results.": {
+    "Perform a quick scan or open recent results.": ""
+  },
+  "Recognition Languages": {
+    "Recognition Languages": "Tanıma Dilleri"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Save Text": {
+    "Save Text": "Metni Kaydet"
+  },
+  "Scan Clipboard": {
+    "Scan Clipboard": "Panoyu Tara"
+  },
+  "Screenshot": {
+    "Screenshot": ""
+  },
+  "Select File": {
+    "Select File": "Dosya Seç"
+  },
+  "Show popout on right-click": {
+    "Show popout on right-click": "Sağ tıklamayla açılan pencereyi göster"
+  },
+  "Start a new screen scan from the pill.": {
+    "Start a new screen scan from the pill.": ""
+  },
+  "Text will appear here...": {
+    "Text will appear here...": "Metin burada görünecek..."
+  }
+}

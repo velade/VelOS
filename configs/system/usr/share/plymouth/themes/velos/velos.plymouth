@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=VelOS Apple Style
+Description=Minimalist Apple-style boot splash for VelOS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/velos
+ScriptFile=/usr/share/plymouth/themes/velos/velos.script

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .cinema {
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cinema-top {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cinema-top h1 {
+      font-size: 23px;
+      margin-bottom: 2px;
+    }
+
+    .laptop-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      container-type: size;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    .laptop-stage {
+      position: relative;
+      width: min(100cqw, calc(100cqh * 2720 / 1530));
+      height: min(100cqh, calc(100cqw * 1530 / 2720));
+      padding: 0;
+      margin: 0;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.20));
+    }
+
+    .laptop-screen-bg {
+      position: absolute;
+      left: 25.8%;
+      top: 16.5%;
+      width: 48.4%;
+      height: 48.4%;
+      background: #000000;
+      margin: 0;
+      padding: 0;
+      z-index: 0;
+    }
+    .laptop-screen-box {
+      position: absolute;
+      left: 26.32%;
+      top: 17.15%;
+      width: 47.36%;
+      height: 47.32%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .laptop-screen-video {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      object-fit: fill;
+      display: block;
+    }
+
+    .laptop-frame-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      object-fit: fill;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="slide cinema">
+    <div class="cinema-top">
+      <div>
+        <p class="eyebrow" style="color: #3b5ba9;">COMPLETE DESKTOP &amp; MOTION</p>
+        <h1 data-i18n="s02_title">完整桌面體驗，從開機到切換都如絲般順滑</h1>
+      </div>
+      <span class="pill" data-i18n="s02_pill" style="margin-bottom: 4px; white-space: nowrap;">動態桌布取色 • 物理動畫曲線</span>
+    </div>
+    <div class="laptop-wrap">
+      <div class="laptop-stage">
+        <div class="laptop-screen-bg"></div>
+        <div class="laptop-screen-box">
+          <video class="laptop-screen-video" src="assets/1.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <img class="laptop-frame-img" src="assets/laptop.png" alt="VelOS Desktop Preview" />
+      </div>
+    </div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+
+</html>

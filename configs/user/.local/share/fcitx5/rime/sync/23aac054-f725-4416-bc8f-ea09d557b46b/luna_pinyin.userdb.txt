@@ -1,0 +1,6 @@
+# Rime user dictionary
+#@/db_name	luna_pinyin
+#@/db_type	userdb
+#@/rime_version	1.17.0
+#@/tick	0
+#@/user_id	23aac054-f725-4416-bc8f-ea09d557b46b

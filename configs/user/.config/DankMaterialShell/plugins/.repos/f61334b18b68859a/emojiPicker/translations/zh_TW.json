@@ -1,0 +1,233 @@
+{
+  "Activities": {
+    "Activities": "活動"
+  },
+  "All Languages": {
+    "All Languages": ""
+  },
+  "Animals & Nature": {
+    "Animals & Nature": "動物與自然"
+  },
+  "Appearance": {
+    "Appearance": "外貌"
+  },
+  "Auto": {
+    "Auto": "汽車"
+  },
+  "Auto (UI / System)": {
+    "Auto (UI / System)": ""
+  },
+  "Clear All": {
+    "Clear All": "全部清除"
+  },
+  "Clear History": {
+    "Clear History": "清除歷史記錄"
+  },
+  "Clear Recent History": {
+    "Clear Recent History": "清除最近的歷史記錄"
+  },
+  "Clear Search": {
+    "Clear Search": ""
+  },
+  "Close Picker": {
+    "Close Picker": "關閉選擇器"
+  },
+  "Comfortable (560 px)": {
+    "Comfortable (560 px)": "舒適（560 像素）"
+  },
+  "Compact (500 px)": {
+    "Compact (500 px)": "緊湊（500 像素）"
+  },
+  "Confirm Queue": {
+    "Confirm Queue": ""
+  },
+  "Copied %1 to clipboard": {
+    "Copied %1 to clipboard": "已將 %1 複製到剪貼簿"
+  },
+  "Copy": {
+    "Copy": "複製"
+  },
+  "Copy Confirmation": {
+    "Copy Confirmation": "複製確認"
+  },
+  "Copy and paste the selected emoji, or press Ctrl+Enter.": {
+    "Copy and paste the selected emoji, or press Ctrl+Enter.": ""
+  },
+  "Copy the selected emoji when the queue is empty.": {
+    "Copy the selected emoji when the queue is empty.": ""
+  },
+  "Copy to clipboard": {
+    "Copy to clipboard": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Dark": {
+    "Dark": ""
+  },
+  "Default": {
+    "Default": ""
+  },
+  "Default Action": {
+    "Default Action": ""
+  },
+  "Default Category": {
+    "Default Category": "預設類別"
+  },
+  "Discard the queue, or close the picker when the queue is empty.": {
+    "Discard the queue, or close the picker when the queue is empty.": ""
+  },
+  "Emoji catalog and inspiration.": {
+    "Emoji catalog and inspiration.": ""
+  },
+  "Emoji metadata.": {
+    "Emoji metadata.": ""
+  },
+  "Emojis Per Row": {
+    "Emojis Per Row": ""
+  },
+  "English is always searchable. Auto also loads your current UI or system language.": {
+    "English is always searchable. Auto also loads your current UI or system language.": ""
+  },
+  "English only": {
+    "English only": ""
+  },
+  "Escape": {
+    "Escape": ""
+  },
+  "Failed to copy emoji": {
+    "Failed to copy emoji": "複製表情符號失敗"
+  },
+  "Feedback": {
+    "Feedback": "回饋"
+  },
+  "Flags": {
+    "Flags": "旗幟"
+  },
+  "Focus Grid": {
+    "Focus Grid": ""
+  },
+  "Food & Drink": {
+    "Food & Drink": "食品和飲料"
+  },
+  "Grid Navigation": {
+    "Grid Navigation": ""
+  },
+  "Hold Shift while clicking or pressing Enter to add emojis to the queue.": {
+    "Hold Shift while clicking or pressing Enter to add emojis to the queue.": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": "工控機命令"
+  },
+  "Large (620 px)": {
+    "Large (620 px)": "大（620 像素）"
+  },
+  "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": {
+    "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": ""
+  },
+  "Left-click / Enter": {
+    "Left-click / Enter": ""
+  },
+  "Light": {
+    "Light": ""
+  },
+  "Medium": {
+    "Medium": ""
+  },
+  "Medium-Dark": {
+    "Medium-Dark": ""
+  },
+  "Medium-Light": {
+    "Medium-Light": ""
+  },
+  "Multilingual emoji search annotations (Unicode-3.0).": {
+    "Multilingual emoji search annotations (Unicode-3.0).": ""
+  },
+  "No emoji found": {
+    "No emoji found": "沒有找到表情符號"
+  },
+  "Objects": {
+    "Objects": "物件"
+  },
+  "Open Picker": {
+    "Open Picker": "打開選擇器"
+  },
+  "Paste": {
+    "Paste": "貼上"
+  },
+  "Paste at cursor": {
+    "Paste at cursor": ""
+  },
+  "Picker": {
+    "Picker": ""
+  },
+  "Picker Size": {
+    "Picker Size": "拾取器尺寸"
+  },
+  "Press Backspace or Delete in the grid with an empty queue to reset search.": {
+    "Press Backspace or Delete in the grid with an empty queue to reset search.": ""
+  },
+  "Press Backspace to remove the last queued emoji.": {
+    "Press Backspace to remove the last queued emoji.": ""
+  },
+  "Press Down or Tab to move from the search box to the first emoji.": {
+    "Press Down or Tab to move from the search box to the first emoji.": ""
+  },
+  "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": {
+    "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": ""
+  },
+  "Queue Emojis": {
+    "Queue Emojis": ""
+  },
+  "Recent History": {
+    "Recent History": "近代歷史"
+  },
+  "Recent History Size": {
+    "Recent History Size": "最近歷史規模"
+  },
+  "Recent emoji history cleared": {
+    "Recent emoji history cleared": "最近的表情符號歷史記錄已清除"
+  },
+  "Recently Used": {
+    "Recently Used": "最近使用過"
+  },
+  "Remove Queued": {
+    "Remove Queued": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search Language": {
+    "Search Language": ""
+  },
+  "Search emoji": {
+    "Search emoji": "搜尋表情符號"
+  },
+  "Search in %1": {
+    "Search in %1": ""
+  },
+  "Search results": {
+    "Search results": "搜尋結果"
+  },
+  "Skin Tone": {
+    "Skin Tone": ""
+  },
+  "Smileys & People": {
+    "Smileys & People": "表情符號與人物"
+  },
+  "Symbols": {
+    "Symbols": "符號"
+  },
+  "Toggle Picker": {
+    "Toggle Picker": "切換選擇器"
+  },
+  "Travel & Places": {
+    "Travel & Places": "旅行與地點"
+  },
+  "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": {
+    "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": ""
+  }
+}

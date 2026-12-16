@@ -1,0 +1,212 @@
+{
+  "Active": {
+    "Active": ""
+  },
+  "All Keyboards (Auto)": {
+    "All Keyboards (Auto)": ""
+  },
+  "All Keys": {
+    "All Keys": ""
+  },
+  "Between shortcut keys (e.g. +, -, ➔).": {
+    "Between shortcut keys (e.g. +, -, ➔).": ""
+  },
+  "Bottom Center": {
+    "Bottom Center": ""
+  },
+  "Bottom Left": {
+    "Bottom Left": ""
+  },
+  "Bottom Right": {
+    "Bottom Right": ""
+  },
+  "CapsLock, NumLock, ScrollLock.": {
+    "CapsLock, NumLock, ScrollLock.": ""
+  },
+  "Click-through": {
+    "Click-through": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Custom Separator": {
+    "Custom Separator": ""
+  },
+  "Default": {
+    "Default": ""
+  },
+  "Disable visualizer": {
+    "Disable visualizer": ""
+  },
+  "Disabled": {
+    "Disabled": ""
+  },
+  "Display Position": {
+    "Display Position": ""
+  },
+  "Enable Visualizer": {
+    "Enable Visualizer": ""
+  },
+  "Enable visualizer": {
+    "Enable visualizer": ""
+  },
+  "Ensure your user belongs to the input group to read keyboard events without root.": {
+    "Ensure your user belongs to the input group to read keyboard events without root.": ""
+  },
+  "Entry Animation": {
+    "Entry Animation": ""
+  },
+  "Exit Animation": {
+    "Exit Animation": ""
+  },
+  "Fade Only": {
+    "Fade Only": ""
+  },
+  "Fade Timeout": {
+    "Fade Timeout": ""
+  },
+  "Font Size": {
+    "Font Size": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": ""
+  },
+  "Ignore Lock Keys": {
+    "Ignore Lock Keys": ""
+  },
+  "Input Device": {
+    "Input Device": ""
+  },
+  "Input Group": {
+    "Input Group": ""
+  },
+  "Keyboard Device": {
+    "Keyboard Device": ""
+  },
+  "Keycap & Mouse Color": {
+    "Keycap & Mouse Color": ""
+  },
+  "Keycap Style": {
+    "Keycap Style": ""
+  },
+  "Keycap styles (Laptop, Low Profile, PBT, Minimal) and icon system ported from <b>keystrokes</b>.": {
+    "Keycap styles (Laptop, Low Profile, PBT, Minimal) and icon system ported from <b>keystrokes</b>.": ""
+  },
+  "Keystroke History Limit": {
+    "Keystroke History Limit": ""
+  },
+  "Laptop": {
+    "Laptop": ""
+  },
+  "Layout & Animations": {
+    "Layout & Animations": ""
+  },
+  "Low Profile": {
+    "Low Profile": ""
+  },
+  "Max lines shown.": {
+    "Max lines shown.": ""
+  },
+  "Minimal": {
+    "Minimal": ""
+  },
+  "Missing tool: %1": {
+    "Missing tool: %1": ""
+  },
+  "Modifier shortcuts (e.g. Ctrl + Alt + T).": {
+    "Modifier shortcuts (e.g. Ctrl + Alt + T).": ""
+  },
+  "Modifiers": {
+    "Modifiers": ""
+  },
+  "Mouse": {
+    "Mouse": ""
+  },
+  "None": {
+    "None": ""
+  },
+  "Normal Text Color": {
+    "Normal Text Color": ""
+  },
+  "Normal Typing Limit": {
+    "Normal Typing Limit": ""
+  },
+  "Original visual design and keycap styling inspired by <b>keyviz</b>.": {
+    "Original visual design and keycap styling inspired by <b>keyviz</b>.": ""
+  },
+  "Overlay Background Color": {
+    "Overlay Background Color": ""
+  },
+  "Overlay Opacity": {
+    "Overlay Opacity": ""
+  },
+  "PBT": {
+    "PBT": ""
+  },
+  "Position": {
+    "Position": ""
+  },
+  "Rounded Keycap Corners": {
+    "Rounded Keycap Corners": ""
+  },
+  "Scanning devices…": {
+    "Scanning devices…": ""
+  },
+  "Screen Margin": {
+    "Screen Margin": ""
+  },
+  "Screenkey": {
+    "Screenkey": ""
+  },
+  "Shortcuts": {
+    "Shortcuts": ""
+  },
+  "Show Held Modifiers": {
+    "Show Held Modifiers": ""
+  },
+  "Show Key Combinations": {
+    "Show Key Combinations": ""
+  },
+  "Show Mouse Clicks": {
+    "Show Mouse Clicks": ""
+  },
+  "Show Normal Keystrokes": {
+    "Show Normal Keystrokes": ""
+  },
+  "Show Standalone Modifiers": {
+    "Show Standalone Modifiers": ""
+  },
+  "Toggle visualizer": {
+    "Toggle visualizer": ""
+  },
+  "Top Center": {
+    "Top Center": ""
+  },
+  "Top Left": {
+    "Top Left": ""
+  },
+  "Top Right": {
+    "Top Right": ""
+  },
+  "Use macOS Symbols": {
+    "Use macOS Symbols": ""
+  },
+  "User not in 'input' group (run: sudo usermod -aG input $USER)": {
+    "User not in 'input' group (run: sudo usermod -aG input $USER)": ""
+  },
+  "Visibility Options": {
+    "Visibility Options": ""
+  },
+  "Visualizer": {
+    "Visualizer": ""
+  },
+  "Zoom": {
+    "Zoom": ""
+  },
+  "e.g. ⌘, ⌥, ⇧, ⌃, ⏎.": {
+    "e.g. ⌘, ⌥, ⇧, ⌃, ⏎.": ""
+  }
+}

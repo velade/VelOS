@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .vertical-scroll {
+      gap: 14px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .top-text { flex: 1.25; min-width: 0; }
+    .top-text h1 { font-size: 23px; margin-bottom: 6px; }
+    .compare {
+      flex: 0.95;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .cmp-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .cmp-old { background: #f2eef0; color: #665d61; }
+    .cmp-new { background: #e5f1e3; color: #204d1b; }
+    .pano-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 22px 26px 22px;
+    }
+    .pano-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(46, 107, 39, 0.18);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide vertical-scroll">
+    <div class="top-bar">
+      <div class="top-text">
+        <p class="eyebrow" style="color: #2e6b27;">INFINITE SCROLLING</p>
+        <h1 data-i18n="s03_title">無限橫向滾動，告別視窗重疊與空間壓迫</h1>
+        <p class="lead" data-i18n="s03_lead">
+          傳統堆疊視窗總是互相遮擋，而一般平鋪模式只要多開幾個視窗就會被壓縮到幾乎無法操作。VelOS 採用寬廣的橫向滾動設計，每個視窗都保持舒適比例，一滑即達。
+        </p>
+      </div>
+      <div class="compare">
+        <div class="cmp-box cmp-old" data-i18n-html="s03_old"><b>傳統模式</b><br/>互相遮擋或被擠得過小</div>
+        <div class="cmp-box cmp-new" data-i18n-html="s03_new"><b>VelOS 滾動</b><br/>寬廣展開、順手直覺切換</div>
+      </div>
+    </div>
+    <div class="pano-wrap">
+      <img src="assets/4.png" alt="無限橫向滾動視窗" />
+    </div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+</html>

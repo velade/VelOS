@@ -1,0 +1,68 @@
+{
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
+  },
+  "Can't hide favorites": {
+    "Can't hide favorites": "즐겨찾기를 숨길 수 없습니다"
+  },
+  "Clear Filters": {
+    "Clear Filters": "필터 지우기"
+  },
+  "Close": {
+    "Close": "닫다"
+  },
+  "DD / MM / YYYY": {
+    "DD / MM / YYYY": "DD / MM / YYYY"
+  },
+  "Display Options": {
+    "Display Options": "표시 옵션"
+  },
+  "Hide": {
+    "Hide": "숨다"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Last Played Format": {
+    "Last Played Format": "마지막으로 재생된 형식"
+  },
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "MM / DD / YYYY": {
+    "MM / DD / YYYY": "월/일/년"
+  },
+  "No matches for '": {
+    "No matches for '": "'와 일치하는 항목이 없습니다."
+  },
+  "Plays:": {
+    "Plays:": "재생:"
+  },
+  "Relative time": {
+    "Relative time": "상대 시간"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Synchronizing with Lutris...": {
+    "Synchronizing with Lutris...": "루트리스와 동기화 중..."
+  },
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
+  },
+  "Unhide": {
+    "Unhide": "숨기기 해제"
+  },
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
+  },
+  "YYYY - MM - DD": {
+    "YYYY - MM - DD": "YYYY - MM - DD"
+  },
+  "Your library is empty": {
+    "Your library is empty": "라이브러리가 비어 있습니다."
+  }
+}

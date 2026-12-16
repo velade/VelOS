@@ -1,0 +1,28 @@
+// ----------------------
+// 用戶配置（User Configs）
+// ----------------------
+include "configs/Inputs.kdl"
+include "configs/Appearance.kdl"
+include "configs/Environments.kdl"
+include "configs/Startups.kdl"
+include "configs/Misc.kdl"
+
+// ----------------------
+// DMS託管（Dank Materal Shell Configs - Dynamic）
+// ----------------------
+include "dms/alttab.kdl"
+include "dms/animations.kdl"
+include "dms/binds.kdl"
+include "dms/colors.kdl"
+include "dms/cursor.kdl"
+include "dms/input.kdl"
+include "dms/layout.kdl"
+include "dms/outputs.kdl"
+include "dms/windowrules.kdl"
+include "dms/wpblur.kdl"
+
+// ----------------------
+// 補釘（Patch）
+// ----------------------
+include "configs/Patch.kdl"
+include "dms-theme-sync.kdl"

@@ -1,0 +1,1247 @@
+{
+  "%1 Font": {
+    "%1 Font": "%1 betűtípus"
+  },
+  "%1 is not installed": {
+    "%1 is not installed": "A(z) %1 nincs telepítve"
+  },
+  "1 Connecting Line": {
+    "1 Connecting Line": "1 összekötő vonal"
+  },
+  "2 Connecting Lines": {
+    "2 Connecting Lines": "2 összekötő vonal"
+  },
+  "Action on %1": {
+    "Action on %1": "Művelet ezen: %1"
+  },
+  "Active": {
+    "Active": ""
+  },
+  "Adaptive": {
+    "Adaptive": "Adaptív"
+  },
+  "Add": {
+    "Add": "Hozzáadás"
+  },
+  "Add Text Note": {
+    "Add Text Note": "Szöveges jegyzet hozzáadása"
+  },
+  "Alignment": {
+    "Alignment": "Igazítás"
+  },
+  "All Outputs": {
+    "All Outputs": "Minden kimenet"
+  },
+  "Annotating": {
+    "Annotating": "Jegyzetelés"
+  },
+  "Annotation Tools": {
+    "Annotation Tools": "Jegyzetelő eszközök"
+  },
+  "Anonymous Copy": {
+    "Anonymous Copy": "Névtelen másolat"
+  },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
+  "Arrow": {
+    "Arrow": "Nyíl"
+  },
+  "Aspect Ratio": {
+    "Aspect Ratio": "Képarány"
+  },
+  "Audio": {
+    "Audio": "Hang"
+  },
+  "Audio Codec": {
+    "Audio Codec": "Hangkodek"
+  },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "A(z) %1 háttérprogram használata esetén a hangfelvétel le van tiltva."
+  },
+  "Auto": {
+    "Auto": "Automatikus"
+  },
+  "Auto (Screen Scale)": {
+    "Auto (Screen Scale)": "Automatikus (képernyő méretezése)"
+  },
+  "Auto Balance": {
+    "Auto Balance": "Automatikus egyensúly"
+  },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  },
+  "Auto-apply background defaults": {
+    "Auto-apply background defaults": "Háttér-alapértelmezések automatikus alkalmazása"
+  },
+  "Auto-minimize": {
+    "Auto-minimize": "Automatikus minimalizálás"
+  },
+  "Auto-select a tool preset on hover, without releasing the mouse.": {
+    "Auto-select a tool preset on hover, without releasing the mouse.": "Eszköz-előbeállítás automatikus kiválasztása rámutatáskor, az egér felengedése nélkül."
+  },
+  "Auto-tiling": {
+    "Auto-tiling": "Automatikus csempézés"
+  },
+  "Back": {
+    "Back": ""
+  },
+  "Back to Annotation": {
+    "Back to Annotation": "Vissza a jegyzethez"
+  },
+  "Background": {
+    "Background": "Háttér"
+  },
+  "Background Defaults": {
+    "Background Defaults": "Háttér alapértelmezései"
+  },
+  "Background Images": {
+    "Background Images": "Háttérképek"
+  },
+  "Background Mode": {
+    "Background Mode": "Háttérüzemmód"
+  },
+  "Background Presets": {
+    "Background Presets": "Háttér előbeállításai"
+  },
+  "Background image": {
+    "Background image": "Háttérkép"
+  },
+  "Balanced": {
+    "Balanced": "Kiegyensúlyozott"
+  },
+  "Blink Recording Dot": {
+    "Blink Recording Dot": "Villogó felvételjelző pont"
+  },
+  "Blur Background Image": {
+    "Blur Background Image": "Háttérkép elmosása"
+  },
+  "Bold": {
+    "Bold": "Félkövér"
+  },
+  "Border Color": {
+    "Border Color": "Szegély színe"
+  },
+  "Border Width": {
+    "Border Width": "Szegély szélessége"
+  },
+  "Both": {
+    "Both": "Mindkettő"
+  },
+  "Bottom": {
+    "Bottom": "Alul"
+  },
+  "Bottom Center": {
+    "Bottom Center": "Alul középen"
+  },
+  "Bottom Left": {
+    "Bottom Left": "Bal lent"
+  },
+  "Bottom Right": {
+    "Bottom Right": "Jobb lent"
+  },
+  "Browse": {
+    "Browse": ""
+  },
+  "Callout": {
+    "Callout": "Kiemelés"
+  },
+  "Callout Zoom": {
+    "Callout Zoom": "Kiemelés nagyítása"
+  },
+  "Cancel": {
+    "Cancel": "Mégse"
+  },
+  "Capture": {
+    "Capture": "Rögzítés"
+  },
+  "Capture Actions": {
+    "Capture Actions": "Rögzítési műveletek"
+  },
+  "Capture Fullscreen": {
+    "Capture Fullscreen": "Teljes képernyő rögzítése"
+  },
+  "Capture Options": {
+    "Capture Options": "Rögzítési beállítások"
+  },
+  "Capture Region": {
+    "Capture Region": "Terület rögzítése"
+  },
+  "Capture Window": {
+    "Capture Window": "Ablak rögzítése"
+  },
+  "Capturing...": {
+    "Capturing...": "Rögzítés…"
+  },
+  "Center": {
+    "Center": "Középre"
+  },
+  "Choose Color": {
+    "Choose Color": "Szín választása"
+  },
+  "Clean Text Eraser": {
+    "Clean Text Eraser": "Szövegradír"
+  },
+  "Clipboard": {
+    "Clipboard": "Vágólap"
+  },
+  "Close": {
+    "Close": "Bezárás"
+  },
+  "Color": {
+    "Color": "Szín"
+  },
+  "Color %1 copied": {
+    "Color %1 copied": "%1 szín másolva"
+  },
+  "Color Palette": {
+    "Color Palette": "Színpaletta"
+  },
+  "Color Picker": {
+    "Color Picker": "Színválasztó"
+  },
+  "Compact Bottom Toolbar": {
+    "Compact Bottom Toolbar": ""
+  },
+  "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
+    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Legfeljebb %1 gyorshozzáférésű eszközbeállítás konfigurálható. A rögzítés közben kattints jobb gombbal a körmenü megnyitásához."
+  },
+  "Conic Gradient": {
+    "Conic Gradient": "Kúpos színátmenet"
+  },
+  "Container Format": {
+    "Container Format": "Konténerformátum"
+  },
+  "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": {
+    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "A szerkesztés közbeni előnézeti pixelkeretet szabályozza. Csökkentsd, ha akadást tapasztalsz. Nem befolyásolja a végleges mentett kép minőségét."
+  },
+  "Converting recording to GIF...": {
+    "Converting recording to GIF...": "Felvétel konvertálása GIF-formátumba…"
+  },
+  "Copied Anonymously": {
+    "Copied Anonymously": "Névtelenül másolva"
+  },
+  "Copied to clipboard": {
+    "Copied to clipboard": "Másolva a vágólapra"
+  },
+  "Copied!": {
+    "Copied!": "Másolva!"
+  },
+  "Copy": {
+    "Copy": "Másolás"
+  },
+  "Copy & Save": {
+    "Copy & Save": "Másolás és mentés"
+  },
+  "Copy Color": {
+    "Copy Color": "Szín másolása"
+  },
+  "Copy Current Palette": {
+    "Copy Current Palette": "Jelenlegi paletta másolása"
+  },
+  "Copy and customize this preset": {
+    "Copy and customize this preset": "Ezen sablon másolása és testreszabása"
+  },
+  "Copy vector / Paste / Duplicate": {
+    "Copy vector / Paste / Duplicate": "Vektor másolása / Beillesztés / Kettőzés"
+  },
+  "Corner Radius": {
+    "Corner Radius": "Sarokkerekítés"
+  },
+  "Could not crop image": {
+    "Could not crop image": "A kép kivágása nem sikerült"
+  },
+  "Credits": {
+    "Credits": "Köszönet"
+  },
+  "Crop / Resize": {
+    "Crop / Resize": "Körbevágás / Átméretezés"
+  },
+  "Custom": {
+    "Custom": "Egyéni"
+  },
+  "DankBar": {
+    "DankBar": "DankBar"
+  },
+  "Dark": {
+    "Dark": "Sötét"
+  },
+  "Dashed Line": {
+    "Dashed Line": "Szaggatott vonal"
+  },
+  "Default Microphone": {
+    "Default Microphone": "Alapértelmezett mikrofon"
+  },
+  "Default Output": {
+    "Default Output": "Alapértelmezett kimenet"
+  },
+  "Default Watermark": {
+    "Default Watermark": "Alapértelmezett vízjel"
+  },
+  "Delete": {
+    "Delete": "Törlés"
+  },
+  "Dim Background Image": {
+    "Dim Background Image": "Háttérkép elhalványítása"
+  },
+  "Dim Intensity": {
+    "Dim Intensity": "Halványítás mértéke"
+  },
+  "Dim Pill When Unhovered": {
+    "Dim Pill When Unhovered": ""
+  },
+  "Discard & Close": {
+    "Discard & Close": "Elvetés és bezárás"
+  },
+  "Display": {
+    "Display": "Kijelző"
+  },
+  "Display Mode": {
+    "Display Mode": "Kijelző mód"
+  },
+  "Done": {
+    "Done": "Kész"
+  },
+  "Dotted Line": {
+    "Dotted Line": "Pontozott vonal"
+  },
+  "Drag Image": {
+    "Drag Image": "Kép húzása"
+  },
+  "Draw an outer ring using the stamp number color": {
+    "Draw an outer ring using the stamp number color": "Külső gyűrű rajzolása a pecsétszám színével"
+  },
+  "Drop an image onto the bar icon to annotate it.": {
+    "Drop an image onto the bar icon to annotate it.": ""
+  },
+  "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
+    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Minden parancs a következő műveleteket fogadja el: %1 (szerkesztő megnyitása) vagy %2 (mindig elöl lévő ablak)."
+  },
+  "Edge Spacing": {
+    "Edge Spacing": "Élek távolsága"
+  },
+  "Edit": {
+    "Edit": "Szerkesztés"
+  },
+  "Edit Color Palette": {
+    "Edit Color Palette": "Színpaletta szerkesztése"
+  },
+  "Edit Text Note": {
+    "Edit Text Note": "Szöveges jegyzet szerkesztése"
+  },
+  "Editor": {
+    "Editor": "Szerkesztő"
+  },
+  "Ellipse": {
+    "Ellipse": "Ellipszis"
+  },
+  "Eraser": {
+    "Eraser": "Radír"
+  },
+  "Failed to convert recording to GIF.": {
+    "Failed to convert recording to GIF.": "A felvétel GIF-fé alakítása sikertelen."
+  },
+  "Failed to copy screenshot": {
+    "Failed to copy screenshot": "A képernyőkép másolása nem sikerült"
+  },
+  "Failed to create float window.": {
+    "Failed to create float window.": "Nem sikerült létrehozni az úszó ablakot."
+  },
+  "Failed to download image.": {
+    "Failed to download image.": "A kép letöltése nem sikerült."
+  },
+  "Failed to generate blurred background image": {
+    "Failed to generate blurred background image": "Nem sikerült létrehozni a homályos háttérképet"
+  },
+  "Failed to load image: %1": {
+    "Failed to load image: %1": "A kép betöltése nem sikerült: %1"
+  },
+  "Failed to save screenshot": {
+    "Failed to save screenshot": "A képernyőkép mentése sikertelen"
+  },
+  "Fallback if no DankBar": {
+    "Fallback if no DankBar": ""
+  },
+  "File": {
+    "File": "Fájl"
+  },
+  "Filename Pattern": {
+    "Filename Pattern": "Fájlnévminta"
+  },
+  "Flip Horizontal": {
+    "Flip Horizontal": "Vízszintes tükrözés"
+  },
+  "Flip Vertical": {
+    "Flip Vertical": "Függőleges tükrözés"
+  },
+  "Float": {
+    "Float": "Lebegő"
+  },
+  "Float Window": {
+    "Float Window": "Ablak lebegtetése"
+  },
+  "Float service not available.": {
+    "Float service not available.": "A „Float” szolgáltatás nem elérhető."
+  },
+  "Floating": {
+    "Floating": "Lebegő"
+  },
+  "Floating Pill": {
+    "Floating Pill": "Lebegő kapszula"
+  },
+  "Floating window and continuous editing workflow.": {
+    "Floating window and continuous editing workflow.": "Lebegő ablak és folyamatos szerkesztési munkafolyamat."
+  },
+  "Focused Screen": {
+    "Focused Screen": "Fókuszált képernyő"
+  },
+  "Folder": {
+    "Folder": "Mappa"
+  },
+  "Font Size": {
+    "Font Size": "Betűméret"
+  },
+  "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
+    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Formátumjelek: %Y (Év), %y (2 jegyű év), %m (Hónap), %d (Nap), %H (Óra), %M (Perc), %S (Másodperc), {zzz} (Ms)"
+  },
+  "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
+    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Formátumjelek: {user} (Felhasználónév), \\n (Új sor), %Y (Év), %y (2 jegyű év), %m (Hónap), %d (Nap), %H (Óra), %M (Perc), %S (Másodperc)"
+  },
+  "Framerate": {
+    "Framerate": "Képkockasebesség"
+  },
+  "Free": {
+    "Free": "Szabad"
+  },
+  "From Clipboard": {
+    "From Clipboard": "Vágólapról"
+  },
+  "Full": {
+    "Full": ""
+  },
+  "Fullscreen": {
+    "Fullscreen": "Teljes képernyő"
+  },
+  "Fullscreen Target": {
+    "Fullscreen Target": "Teljes képernyős cél"
+  },
+  "GIF Framerate": {
+    "GIF Framerate": "GIF-képkockasebesség"
+  },
+  "GPU encoder failed. Retrying with %1...": {
+    "GPU encoder failed. Retrying with %1...": "A GPU-kódoló meghibásodott. Újrapróbálás ezzel: %1…"
+  },
+  "General": {
+    "General": ""
+  },
+  "General Shortcuts": {
+    "General Shortcuts": "Általános gyorsbillentyűk"
+  },
+  "Gradient Angle": {
+    "Gradient Angle": "A színátmenet szöge"
+  },
+  "Gradient End": {
+    "Gradient End": "A színátmenet vége"
+  },
+  "Gradient Start": {
+    "Gradient Start": "Színátmenet kezdete"
+  },
+  "Help": {
+    "Help": "Súgó"
+  },
+  "Hidden": {
+    "Hidden": ""
+  },
+  "Hide Annotations": {
+    "Hide Annotations": "Megjegyzések elrejtése"
+  },
+  "Hide Control Center on Capture": {
+    "Hide Control Center on Capture": "Vezérlőközpont elrejtése rögzítéskor"
+  },
+  "High": {
+    "High": "Magas"
+  },
+  "Highlighter": {
+    "Highlighter": "Kiemelő"
+  },
+  "History": {
+    "History": "Előzmények"
+  },
+  "Hold %1 for Loupe": {
+    "Hold %1 for Loupe": "Tartsd lenyomva a(z) %1 gombot a nagyító használatához"
+  },
+  "Hover Trigger Delay": {
+    "Hover Trigger Delay": "Rámutatási kioldási késleltetés"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": "IPC-parancsok"
+  },
+  "Icon only": {
+    "Icon only": ""
+  },
+  "Image": {
+    "Image": "Kép"
+  },
+  "Image + Text": {
+    "Image + Text": "Kép + Szöveg"
+  },
+  "Image Background": {
+    "Image Background": "Képháttér"
+  },
+  "Image Error": {
+    "Image Error": "Képhiba"
+  },
+  "Image Folder": {
+    "Image Folder": "Képek mappa"
+  },
+  "Image Size": {
+    "Image Size": "Képméret"
+  },
+  "Image is too small (%1×%2). Minimum: %3px": {
+    "Image is too small (%1×%2). Minimum: %3px": "A kép túl kicsi (%1×%2). Minimális méret: %3px"
+  },
+  "Image selected automatically when using Image Background mode": {
+    "Image selected automatically when using Image Background mode": "Automatikus képkiválasztás Képháttér mód használatakor"
+  },
+  "Include Cursor": {
+    "Include Cursor": "Kurzor beleszámítása"
+  },
+  "Initial Width": {
+    "Initial Width": "Kezdeti szélesség"
+  },
+  "Inline": {
+    "Inline": "Soron belül"
+  },
+  "Input Mode": {
+    "Input Mode": "Bemeneti mód"
+  },
+  "Insert Image": {
+    "Insert Image": "Kép beszúrása"
+  },
+  "Invalid or corrupted image file.": {
+    "Invalid or corrupted image file.": "Érvénytelen vagy sérült képfájl."
+  },
+  "Italic": {
+    "Italic": "Dőlt betű"
+  },
+  "JPEG Quality": {
+    "JPEG Quality": "JPEG-minőség"
+  },
+  "Key": {
+    "Key": "Billentyű"
+  },
+  "Keybinding overlay size in interactive region selector.": {
+    "Keybinding overlay size in interactive region selector.": "A billentyűkombinációk felületének mérete az interaktív területválasztóban."
+  },
+  "Landscape": {
+    "Landscape": "Fekvő"
+  },
+  "Last Region": {
+    "Last Region": "Utolsó terület"
+  },
+  "Left": {
+    "Left": "Bal"
+  },
+  "Left Center": {
+    "Left Center": "Bal középen"
+  },
+  "Left Click Action": {
+    "Left Click Action": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Light": {
+    "Light": "Világos"
+  },
+  "Line": {
+    "Line": "Vonal"
+  },
+  "Linear Gradient": {
+    "Linear Gradient": "Lineáris színátmenet"
+  },
+  "Live Preview": {
+    "Live Preview": "Élő előnézet"
+  },
+  "Low": {
+    "Low": "Alacsony"
+  },
+  "Magnifier Loupe": {
+    "Magnifier Loupe": "Nagyító"
+  },
+  "Max Height (%1 = no limit)": {
+    "Max Height (%1 = no limit)": "Maximális magasság (%1 = nincs korlátozás)"
+  },
+  "Medium": {
+    "Medium": "Közepes"
+  },
+  "Menu Item Right Click": {
+    "Menu Item Right Click": "Menüelemre kattintás jobb gombbal"
+  },
+  "Merging audio tracks...": {
+    "Merging audio tracks...": "Hangsávok egyesítése…"
+  },
+  "Mic": {
+    "Mic": ""
+  },
+  "Microphone": {
+    "Microphone": "Mikrofon"
+  },
+  "Microphone Device": {
+    "Microphone Device": "Mikrofoneszköz"
+  },
+  "Middle Click Action": {
+    "Middle Click Action": "Középső kattintás művelete"
+  },
+  "Middle-click": {
+    "Middle-click": ""
+  },
+  "Minimize Delay": {
+    "Minimize Delay": "Késleltetés minimalizálása"
+  },
+  "Modal": {
+    "Modal": "Modális"
+  },
+  "More Options": {
+    "More Options": "További beállítások"
+  },
+  "More Tools": {
+    "More Tools": "További eszközök"
+  },
+  "Niri Binding Example": {
+    "Niri Binding Example": "Niri-billentyűkiosztási példa"
+  },
+  "No Background": {
+    "No Background": "Nincs háttérkép"
+  },
+  "No Image Specified": {
+    "No Image Specified": "Nincs kép megadva"
+  },
+  "No QR code detected": {
+    "No QR code detected": "Nem található QR-kód"
+  },
+  "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": {
+    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": "Nem találhatók Tesseract nyelvi csomagok. Győződj meg arról, hogy a Tesseract telepítve van, és rendelkezik nyelvi adatcsomagokkal."
+  },
+  "No output available": {
+    "No output available": "Nincs elérhető kimenet"
+  },
+  "No saved images yet": {
+    "No saved images yet": "Még nincsenek elmentett képek"
+  },
+  "No supported images found": {
+    "No supported images found": "Nem találhatók támogatott képek"
+  },
+  "No text detected": {
+    "No text detected": "Nem található szöveg"
+  },
+  "No valid image file or URL found in drop.": {
+    "No valid image file or URL found in drop.": "A ráejtett elemek között nem található érvényes képfájl vagy URL-cím."
+  },
+  "No valid image, URL, or path in clipboard.": {
+    "No valid image, URL, or path in clipboard.": "A vágólapon nincs érvényes kép, URL-cím vagy elérési út."
+  },
+  "None": {
+    "None": "Nincs"
+  },
+  "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": {
+    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "Megjegyzés: Az indító eszközmód felülbírálja az eszköz alapértelmezett vastagságát és színét, ha az indító eszköz megegyezik vele."
+  },
+  "Notification": {
+    "Notification": "Értesítés"
+  },
+  "Notifications": {
+    "Notifications": "Értesítések"
+  },
+  "OCR": {
+    "OCR": "OCR"
+  },
+  "OCR Result": {
+    "OCR Result": "OCR eredménye"
+  },
+  "OCR failed": {
+    "OCR failed": "Az OCR nem sikerült"
+  },
+  "Off": {
+    "Off": "Kikapcsolva"
+  },
+  "Off (Hidden)": {
+    "Off (Hidden)": "Ki (rejtett)"
+  },
+  "On": {
+    "On": "Be"
+  },
+  "Opacity": {
+    "Opacity": "Átlátszatlanság"
+  },
+  "Open": {
+    "Open": "Megnyitás"
+  },
+  "Open %1 menu (Popout)": {
+    "Open %1 menu (Popout)": "%1 menü megnyitása (felugró ablak)"
+  },
+  "Open Captures Folder": {
+    "Open Captures Folder": "Rögzítések mappájának megnyitása"
+  },
+  "Open Folder": {
+    "Open Folder": ""
+  },
+  "Open Image": {
+    "Open Image": "Kép megnyitása"
+  },
+  "Open the Quick Capture menu popout.": {
+    "Open the Quick Capture menu popout.": ""
+  },
+  "Outline Variant": {
+    "Outline Variant": "Körvonal változata"
+  },
+  "Output Format": {
+    "Output Format": "Kimeneti formátum"
+  },
+  "Output format applies only to disk saves. Clipboard copies are always PNG.": {
+    "Output format applies only to disk saves. Clipboard copies are always PNG.": "A kimeneti formátum csak a lemezre történő mentésre vonatkozik. A vágólapra másolt képek mindig PNG-formátumúak."
+  },
+  "Overlay Opacity": {
+    "Overlay Opacity": "Átfedés átlátszatlansága"
+  },
+  "Padding": {
+    "Padding": "Belső margó"
+  },
+  "Palette Preset": {
+    "Palette Preset": "Paletta előbeállítás"
+  },
+  "Paste from Clipboard": {
+    "Paste from Clipboard": "Beillesztés a vágólapról"
+  },
+  "Pause": {
+    "Pause": "Szüneteltetés"
+  },
+  "Pause / Resume": {
+    "Pause / Resume": "Szünet / Folytatás"
+  },
+  "Paused": {
+    "Paused": "Szüneteltetve"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "A %1 esetében a szüneteltetés nem támogatott."
+  },
+  "Pen": {
+    "Pen": "Toll"
+  },
+  "Pen Auto-Close": {
+    "Pen Auto-Close": "Toll automatikus bezárása"
+  },
+  "Pick Color": {
+    "Pick Color": "Színválasztás"
+  },
+  "Pick a palette preset or customize individual color slots.": {
+    "Pick a palette preset or customize individual color slots.": "Válassz egy paletta előbeállítást, vagy szabd testre az egyes színhelyeket."
+  },
+  "Pixelate": {
+    "Pixelate": "Képpontosítás"
+  },
+  "Pixelate Intensity": {
+    "Pixelate Intensity": "Pixelezés intenzitása"
+  },
+  "Popout Menu": {
+    "Popout Menu": ""
+  },
+  "Popup": {
+    "Popup": "Felugró ablak"
+  },
+  "Portrait": {
+    "Portrait": "Portré"
+  },
+  "Position": {
+    "Position": "Pozíció"
+  },
+  "Post-Capture Notification": {
+    "Post-Capture Notification": "Rögzítés utáni értesítés"
+  },
+  "Preset": {
+    "Preset": "Előre beállított"
+  },
+  "Preset %1": {
+    "Preset %1": "Előbeállítás %1"
+  },
+  "Presets": {
+    "Presets": "Előre beállított értékek"
+  },
+  "Preview": {
+    "Preview": "Előnézet"
+  },
+  "Preview Quality": {
+    "Preview Quality": "Előnézeti minőség"
+  },
+  "Primary": {
+    "Primary": "Elsődleges"
+  },
+  "Primary Screen": {
+    "Primary Screen": "Elsődleges képernyő"
+  },
+  "QR Result": {
+    "QR Result": "QR-kód eredménye"
+  },
+  "QR scan failed": {
+    "QR scan failed": "A QR-kód beolvasása sikertelen volt"
+  },
+  "Quality": {
+    "Quality": "Minőség"
+  },
+  "Quick Capture": {
+    "Quick Capture": "Gyorsrögzítés"
+  },
+  "Quick Capture Error": {
+    "Quick Capture Error": "Gyorsrögzítési hiba"
+  },
+  "Radial Gradient": {
+    "Radial Gradient": "Sugárirányú színátmenet"
+  },
+  "Radial Menu": {
+    "Radial Menu": "Körkörös menü"
+  },
+  "Radial menu and tool interaction patterns.": {
+    "Radial menu and tool interaction patterns.": "Körkörös menü és eszköz-interakciós minták."
+  },
+  "Ratio": {
+    "Ratio": "Arány"
+  },
+  "Ready": {
+    "Ready": "Kész"
+  },
+  "Recent Edits": {
+    "Recent Edits": "Legutóbbi szerkesztések"
+  },
+  "Recent History": {
+    "Recent History": "Előzmények"
+  },
+  "Record": {
+    "Record": ""
+  },
+  "Record Fullscreen": {
+    "Record Fullscreen": "Teljes képernyő felvétele"
+  },
+  "Record Microphone": {
+    "Record Microphone": "Mikrofon rögzítése"
+  },
+  "Record Region": {
+    "Record Region": "Terület felvétele"
+  },
+  "Record Screen": {
+    "Record Screen": "Képernyő felvétele"
+  },
+  "Record System Audio": {
+    "Record System Audio": "Rendszerhang rögzítése"
+  },
+  "Recording": {
+    "Recording": "Felvétel"
+  },
+  "Recording Backend": {
+    "Recording Backend": "Felvételi háttérrendszer"
+  },
+  "Recording Folder": {
+    "Recording Folder": "Felvételi mappa"
+  },
+  "Recording Interface": {
+    "Recording Interface": ""
+  },
+  "Recording Paused": {
+    "Recording Paused": "Felvétel szüneteltetve"
+  },
+  "Recording Status Location": {
+    "Recording Status Location": "Felvételi állapot helye"
+  },
+  "Recording ended with error code %1.": {
+    "Recording ended with error code %1.": "A felvétel hibával fejeződött be. Hibakód: %1."
+  },
+  "Recording...": {
+    "Recording...": "Felvétel…"
+  },
+  "Rectangle": {
+    "Rectangle": "Téglalap"
+  },
+  "Redact": {
+    "Redact": "Kiszürkítés/Kipixelezés"
+  },
+  "Redo": {
+    "Redo": "Újra"
+  },
+  "Refresh": {
+    "Refresh": "Újratöltés"
+  },
+  "Region": {
+    "Region": "Terület"
+  },
+  "Region HUD Scale": {
+    "Region HUD Scale": "Régió HUD-skála"
+  },
+  "Reset": {
+    "Reset": "Visszaállítás"
+  },
+  "Reset Last Region": {
+    "Reset Last Region": "Utolsó terület visszaállítása"
+  },
+  "Resume": {
+    "Resume": "Folytatás"
+  },
+  "Right": {
+    "Right": "Jobb"
+  },
+  "Right Center": {
+    "Right Center": "Jobb középen"
+  },
+  "Right Click Action": {
+    "Right Click Action": "Jobbklikk-művelet"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Rotate Left": {
+    "Rotate Left": "Forgatás balra"
+  },
+  "Rotate Right": {
+    "Rotate Right": "Forgatás jobbra"
+  },
+  "Round Highlighter Tips": {
+    "Round Highlighter Tips": "Kerekített kiemelő hegyek"
+  },
+  "Round Rectangle Corners": {
+    "Round Rectangle Corners": "Kerekített téglalapsarkok"
+  },
+  "Rounded Rectangle": {
+    "Rounded Rectangle": "Lekerekített téglalap"
+  },
+  "Save": {
+    "Save": "Mentés"
+  },
+  "Save As": {
+    "Save As": "Mentés más néven"
+  },
+  "Save Screenshot As": {
+    "Save Screenshot As": "Képernyőkép mentése másként"
+  },
+  "Saved %1 (%2)": {
+    "Saved %1 (%2)": "%1 elmentve (%2)"
+  },
+  "Scale Editor to Screenshot Size": {
+    "Scale Editor to Screenshot Size": "Szerkesztő méretezése a képernyőkép méretéhez"
+  },
+  "Scan QR": {
+    "Scan QR": "QR-kód beolvasása"
+  },
+  "Screen Recording": {
+    "Screen Recording": "Képernyőfelvétel"
+  },
+  "Screen Recording Error": {
+    "Screen Recording Error": "Képernyőfelvételi hiba"
+  },
+  "Screen Recording Saved": {
+    "Screen Recording Saved": "Képernyőfelvétel elmentve"
+  },
+  "Screen recording timed out or was cancelled.": {
+    "Screen recording timed out or was cancelled.": "A képernyőfelvétel időtúllépés miatt megszakadt vagy törölve lett."
+  },
+  "Screenshot": {
+    "Screenshot": "Képernyőkép"
+  },
+  "Screenshot Copied": {
+    "Screenshot Copied": "Képernyőkép másolva"
+  },
+  "Screenshot Folder": {
+    "Screenshot Folder": "Képernyőképek mappája"
+  },
+  "Screenshot Saved": {
+    "Screenshot Saved": "Képernyőkép elmentve"
+  },
+  "Screenshot copied anonymously with randomized name and stripped metadata.": {
+    "Screenshot copied anonymously with randomized name and stripped metadata.": "Képernyőkép névtelenül másolva, véletlenszerű névvel és metaadatok nélkül."
+  },
+  "Screenshot copied to clipboard and saved to %1": {
+    "Screenshot copied to clipboard and saved to %1": "Képernyőkép a vágólapra másolva és elmentve ide: %1"
+  },
+  "Screenshot copied to clipboard but failed to save file: %1": {
+    "Screenshot copied to clipboard but failed to save file: %1": "Képernyőkép a vágólapra másolva, de a fájl mentése sikertelen: %1"
+  },
+  "Screenshot copied with randomized name.": {
+    "Screenshot copied with randomized name.": "Képernyőkép másolva véletlenszerű névvel."
+  },
+  "Screenshot failed (mode: %1).": {
+    "Screenshot failed (mode: %1).": "Képernyőkép készítése sikertelen (mód: %1)."
+  },
+  "Screenshot saved to %1": {
+    "Screenshot saved to %1": "Képernyőkép elmentve ide: %1"
+  },
+  "Scroll": {
+    "Scroll": ""
+  },
+  "Scroll Interval": {
+    "Scroll Interval": "Görgetési időköz"
+  },
+  "Scroll capture: select a region, scroll content, then press %1 to finish.": {
+    "Scroll capture: select a region, scroll content, then press %1 to finish.": "Görgetéses képernyőmentés: jelölj ki egy területet, görgess a tartalomban, majd nyomd meg a %1 gombot a művelet befejezéséhez."
+  },
+  "Scrolling": {
+    "Scrolling": "Görgetés"
+  },
+  "Select": {
+    "Select": "Kiválasztás"
+  },
+  "Select Color Slots %1": {
+    "Select Color Slots %1": "Színhelyek kiválasztása %1"
+  },
+  "Select Image File": {
+    "Select Image File": "Képfájl kiválasztása"
+  },
+  "Select Image to Annotate": {
+    "Select Image to Annotate": "Válaszd ki a jegyzetekkel ellátandó képet"
+  },
+  "Select one or more installed Tesseract language packs for OCR text recognition.": {
+    "Select one or more installed Tesseract language packs for OCR text recognition.": "Válassz ki egy vagy több telepített Tesseract nyelvi csomagot az OCR-szövegfelismeréshez."
+  },
+  "Selected Tool / Action": {
+    "Selected Tool / Action": "Kiválasztott eszköz / művelet"
+  },
+  "Shadow Strength": {
+    "Shadow Strength": "Árnyékereje"
+  },
+  "Shapes": {
+    "Shapes": "Alakzatok"
+  },
+  "Shortcut Action": {
+    "Shortcut Action": "Gyorsbillentyű művelete"
+  },
+  "Show Annotations": {
+    "Show Annotations": "Megjegyzések megjelenítése"
+  },
+  "Show Keyboard Shortcut Hints": {
+    "Show Keyboard Shortcut Hints": "Gyorsbillentyű-tippek megjelenítése"
+  },
+  "Show Pill Border": {
+    "Show Pill Border": "Szegély megjelenítése"
+  },
+  "Show Recording Controls": {
+    "Show Recording Controls": ""
+  },
+  "Show Recording Dot": {
+    "Show Recording Dot": ""
+  },
+  "Show Recording Timer": {
+    "Show Recording Timer": ""
+  },
+  "Show Region Border": {
+    "Show Region Border": "Terület szegélyének megjelenítése"
+  },
+  "Show Screenshot Border": {
+    "Show Screenshot Border": "Képernyőkép szegélyének megjelenítése"
+  },
+  "Show Toolbar": {
+    "Show Toolbar": "Eszköztár megjelenítése"
+  },
+  "Show Toolbar Border": {
+    "Show Toolbar Border": "Eszköztár szegélyének megjelenítése"
+  },
+  "Size": {
+    "Size": ""
+  },
+  "Skip confirmation": {
+    "Skip confirmation": "Megerősítés kihagyása"
+  },
+  "Slot %1": {
+    "Slot %1": "%1. hely"
+  },
+  "Solid Color": {
+    "Solid Color": "Egyszínű"
+  },
+  "Solid Fill": {
+    "Solid Fill": "Kitöltés egyszínnel"
+  },
+  "Solid Line": {
+    "Solid Line": "Folytonos vonal"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
+  },
+  "Spawn Position": {
+    "Spawn Position": "Megjelenési pozíció"
+  },
+  "Specific Output": {
+    "Specific Output": "Meghatározott kimenet"
+  },
+  "Spotlight": {
+    "Spotlight": "Spotlight"
+  },
+  "Spotlight Opacity": {
+    "Spotlight Opacity": "Kiemelés átlátszatlansága"
+  },
+  "Stamp": {
+    "Stamp": "Bélyeg"
+  },
+  "Stamp Contrast Ring": {
+    "Stamp Contrast Ring": "Bélyegző kontrasztgyűrűje"
+  },
+  "Stamp Size": {
+    "Stamp Size": "Bélyegző mérete"
+  },
+  "Starting Preset": {
+    "Starting Preset": "Kezdő előbeállítás"
+  },
+  "Starting Tool": {
+    "Starting Tool": "Kezdő eszköz"
+  },
+  "Starting Tool Mode": {
+    "Starting Tool Mode": "Kezdő eszközmód"
+  },
+  "Stop & Save": {
+    "Stop & Save": "Leállítás és mentés"
+  },
+  "Stop Recording": {
+    "Stop Recording": "Felvétel leállítása"
+  },
+  "Surface Container Highest": {
+    "Surface Container Highest": "Legmagasabb felületi konténer"
+  },
+  "Switch to your custom preset": {
+    "Switch to your custom preset": "Váltás az egyéni előbeállításra"
+  },
+  "System Audio Device": {
+    "System Audio Device": "Rendszer hangeszköz"
+  },
+  "Target Output Name": {
+    "Target Output Name": "Cél kimeneti név"
+  },
+  "Text": {
+    "Text": "Szöveg"
+  },
+  "Text Background": {
+    "Text Background": "A szöveg háttérszíne"
+  },
+  "Text Background Roundness": {
+    "Text Background Roundness": "Szövegháttér lekerekítése"
+  },
+  "Text Size": {
+    "Text Size": "Szövegméret"
+  },
+  "Thickness": {
+    "Thickness": "Vastagság"
+  },
+  "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": {
+    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "Ez a paletta-előbeállítás csak olvasható. Válassz egyet az alábbi opciók közül az egyéni palettára váltáshoz és a színek szerkesztéséhez:"
+  },
+  "Toast": {
+    "Toast": "Felugró értesítés"
+  },
+  "Toggle Annotations": {
+    "Toggle Annotations": "Megjegyzések megjelenítése/elrejtése"
+  },
+  "Toggle Menu (IPC)": {
+    "Toggle Menu (IPC)": ""
+  },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
+  "Toggle Start / Stop": {
+    "Toggle Start / Stop": "Indítás / Leállítás váltása"
+  },
+  "Toggle between %1 latest presets": {
+    "Toggle between %1 latest presets": "Váltás a %1 legújabb előre beállított profil között"
+  },
+  "Tool": {
+    "Tool": "Eszköz"
+  },
+  "Tool Defaults": {
+    "Tool Defaults": "Eszköz alapértelmezései"
+  },
+  "Toolbar": {
+    "Toolbar": "Eszköztár"
+  },
+  "Toolbar Palette": {
+    "Toolbar Palette": "Eszköztár palettája"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "Eszköztár pozíciója"
+  },
+  "Toolbar design and layout inspiration.": {
+    "Toolbar design and layout inspiration.": "Eszköztár-kialakítási és elrendezési inspiráció."
+  },
+  "Tools": {
+    "Tools": "Eszközök"
+  },
+  "Top": {
+    "Top": "Felső"
+  },
+  "Top Center": {
+    "Top Center": "Fent középen"
+  },
+  "Top Left": {
+    "Top Left": "Bal felül"
+  },
+  "Top Right": {
+    "Top Right": "Jobb felül"
+  },
+  "Transparent": {
+    "Transparent": "Átlátszó"
+  },
+  "Transparent Background": {
+    "Transparent Background": "Átlátszó háttér"
+  },
+  "Trigger on Hover": {
+    "Trigger on Hover": "Aktiválás rámutatáskor"
+  },
+  "Trigger the configured middle-click capture action.": {
+    "Trigger the configured middle-click capture action.": ""
+  },
+  "Trigger the configured right-click capture action.": {
+    "Trigger the configured right-click capture action.": ""
+  },
+  "Type note...": {
+    "Type note...": "Jegyzet írása…"
+  },
+  "Underline": {
+    "Underline": "Aláhúzás"
+  },
+  "Undo": {
+    "Undo": "Visszavonás"
+  },
+  "Use Existing Custom": {
+    "Use Existing Custom": "Meglévő egyéni használata"
+  },
+  "Use Floating Editor": {
+    "Use Floating Editor": "Lebegő szerkesztő használata"
+  },
+  "Use Modal Editor": {
+    "Use Modal Editor": "Modális szerkesztő használata"
+  },
+  "Variant": {
+    "Variant": "Változat"
+  },
+  "Very High": {
+    "Very High": "Nagyon magas"
+  },
+  "Video": {
+    "Video": "Videó"
+  },
+  "Video Codec": {
+    "Video Codec": "Videókodek"
+  },
+  "Watermark": {
+    "Watermark": "Vízjel"
+  },
+  "Watermark Type": {
+    "Watermark Type": "Vízjel típusa"
+  },
+  "WebP Quality": {
+    "WebP Quality": "WebP-minőség"
+  },
+  "Window": {
+    "Window": "Ablak"
+  },
+  "Window / Portal": {
+    "Window / Portal": "Ablak / Portál"
+  }
+}

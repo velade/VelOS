@@ -1,0 +1,70 @@
+{
+ "version": 2,
+ "bookmarks": [
+  {
+   "path": "recent:///",
+   "label": "recent",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__",
+   "label": "__VELOS_USER__",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Applications",
+   "label": "應用",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Downloads",
+   "label": "下載",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Documents",
+   "label": "文檔",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Pictures",
+   "label": "圖片",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Videos",
+   "label": "影片",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Music",
+   "label": "音樂",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Public",
+   "label": "公共",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Projects",
+   "label": "項目",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Templates",
+   "label": "模板",
+   "icon": ""
+  },
+  {
+   "path": "/home/__VELOS_USER__/Temp",
+   "label": "臨時",
+   "icon": ""
+  },
+  {
+   "path": "trash:///",
+   "label": "trash",
+   "icon": ""
+  }
+ ]
+}

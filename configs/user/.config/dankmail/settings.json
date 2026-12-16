@@ -1,0 +1,15 @@
+{
+  "notifyActions": [
+    "trash",
+    "read",
+    "snooze",
+    "open"
+  ],
+  "snoozePreset": "hour",
+  "snoozeMinutes": 60,
+  "markReadOnPreview": true,
+  "markReadOnReply": true,
+  "markReadOnTrash": true,
+  "unarchiveOnStar": false,
+  "pollSeconds": 300
+}

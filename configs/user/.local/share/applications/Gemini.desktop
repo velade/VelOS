@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Google Gemini
+Comment=
+Exec=google-chrome-stable --app=http://gemini.google.com
+Icon=google-gemini

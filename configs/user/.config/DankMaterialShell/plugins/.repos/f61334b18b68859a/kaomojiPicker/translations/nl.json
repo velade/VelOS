@@ -1,0 +1,62 @@
+{
+  "Copy or paste a selected kaomoji instantly.": {
+    "Copy or paste a selected kaomoji instantly.": ""
+  },
+  "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": {
+    "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": "Plak de geselecteerde kaomoji rechtstreeks in het actieve venster (Enter om te plakken, Shift + Enter om te kopiëren)."
+  },
+  "Enable History": {
+    "Enable History": "Geschiedenis inschakelen"
+  },
+  "Filter kaomoji by category or keyword, such as kj cat.": {
+    "Filter kaomoji by category or keyword, such as kj cat.": ""
+  },
+  "History Size": {
+    "History Size": "Geschiedenis Grootte"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Launcher": {
+    "Launcher": ""
+  },
+  "Launcher Trigger": {
+    "Launcher Trigger": "Launcher-trigger"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Paste on Select": {
+    "Paste on Select": "Plakken op Selecteren"
+  },
+  "Pin Kaomoji": {
+    "Pin Kaomoji": "Pin Kaomoji"
+  },
+  "Pin, unpin, or remove an entry from history.": {
+    "Pin, unpin, or remove an entry from history.": ""
+  },
+  "Remove from History": {
+    "Remove from History": "Verwijderen uit de geschiedenis"
+  },
+  "Result Limit": {
+    "Result Limit": "Resultaatlimiet"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search": {
+    "Search": ""
+  },
+  "Show recent items when search is empty.": {
+    "Show recent items when search is empty.": ""
+  },
+  "Trigger Key": {
+    "Trigger Key": ""
+  },
+  "Type the trigger key (default: kj) in the DMS search bar.": {
+    "Type the trigger key (default: kj) in the DMS search bar.": ""
+  },
+  "Unpin Kaomoji": {
+    "Unpin Kaomoji": "Maak Kaomoji los"
+  }
+}

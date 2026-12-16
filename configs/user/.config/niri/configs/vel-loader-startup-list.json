@@ -1,0 +1,124 @@
+{
+  "_comment": {
+    "說明": "vel_loader 啟動流程設定檔（標準 JSON 格式，本區塊僅作文件說明，程式不會讀取）",
+    "全局參數": {
+      "default_timeout_ms": "全局預設超時時間（毫秒，預設 30000）",
+      "close_unexpected_windows": "啟動期間出現非當前任務的新視窗時是否自動關閉（布林值，預設 true）",
+      "splash_qml": "Splash 畫面 QML 路徑（選填，預設 ~/.config/niri/scripts/VelSplash.qml）",
+      "steps": "啟動步驟陣列：最外層依序執行；內層陣列或 group 物件內的任務會同時並行啟動，全部完成後才進入下一步"
+    },
+    "任務參數": {
+      "name": "任務或群組名稱（選填，用於日誌與超時提示；預設取 command 第一項）",
+      "enabled": "是否啟用此任務或群組（布林值，預設 true，設為 false 則跳過）",
+      "command": "執行指令（字串或字串陣列，支援 ~ 與環境變數；僅等待圖層時可省略）",
+      "group": "並行任務陣列（搭配物件形式使用，與外層陣列等價）",
+      "wait": {
+        "exit": "等待指令執行結束（未指定 wait、layer/layers 或 silent 時的預設值）",
+        "none": "啟動後立即視為完成（適合背景常駐服務），已在程式內開啟靜默啟動的程式也要使用此選項",
+        "layer": "等待指定的 Wayland Layer 出現在 niri msg layers（有設定 layer/layers 時自動採用）",
+        "window": "自動追蹤該任務啟動的行程樹與環境標記，等待其視窗出現於 Niri（有設定 silent: true 時自動採用），僅適用於程式內未開啟或沒有靜默啟動選項的程式"
+      },
+      "silent": "靜默啟動（布林值；wait 為 window 時預設 true，其餘預設 false；亦相容 slient）。設為 true 時，視窗出現後會立即自動關閉",
+      "layer": "要等待的單一 Wayland Layer 名稱（例如 \"niri:corners\"）",
+      "layers": "要等待的多個 Wayland Layer 名稱陣列（全部出現才算完成）",
+      "timeout_ms": "單一任務的超時時間（毫秒，選填，未設定時使用 default_timeout_ms）",
+      "kill_existing": "啟動前是否先檢查並終止已提前啟動的同名行程（布林值，選填；wait 為 window 或 none 且非 shell 指令時預設 true）",
+      "match": "備用視窗比對關鍵字（字串或陣列，選填，會比對 app_id、title 與 cmdline；一般情況下不需填寫，僅供無法透過 PID 追蹤的特殊程式使用）"
+    }
+  },
+  "default_timeout_ms": 30000,
+  "close_unexpected_windows": false,
+  "steps": [
+    {
+      "name": "環境與權限初始化",
+      "group": [
+        {
+          "name": "xhost",
+          "command": [
+            "xhost",
+            "+si:localuser:root"
+          ],
+          "wait": "exit"
+        },
+        {
+          "name": "dbus-env",
+          "command": [
+            "dbus-update-activation-environment",
+            "--systemd",
+            "--all"
+          ],
+          "wait": "exit"
+        }
+      ]
+    },
+    {
+      "name": "基礎背景服務與桌面元件",
+      "group": [
+        {
+          "name": "polkit",
+          "command": [
+            "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+          ],
+          "wait": "none"
+        },
+        {
+          "name": "wl-clip-persist",
+          "command": [
+            "wl-clip-persist",
+            "--clipboard",
+            "regular"
+          ],
+          "wait": "none"
+        },
+        {
+          "name": "fcitx5",
+          "command": [
+            "fcitx5",
+            "-d"
+          ],
+          "wait": "none"
+        },
+        {
+          "name": "udiskie",
+          "command": [
+            "udiskie",
+            "-N"
+          ],
+          "wait": "none"
+        }
+      ]
+    },
+    {
+      "name": "等待 DMS 桌面圖層就緒",
+      "wait": "layer",
+      "layers": [
+        "dms:blurwallpaper",
+        "dms:bar"
+      ],
+      "timeout_ms": 120000
+    },
+    {
+      "name": "開機應用與預加載",
+      "group": [
+        {
+          "name": "twindesk",
+          "command": [
+            "twindesk"
+          ],
+          "wait": "window",
+          "silent": true,
+          "timeout_ms": 45000
+        },
+        {
+          "name": "chrome-preload",
+          "command": [
+            "google-chrome-stable"
+          ],
+          "wait": "window",
+          "silent": true,
+          "timeout_ms": 45000
+        }
+      ]
+    }
+  ]
+}

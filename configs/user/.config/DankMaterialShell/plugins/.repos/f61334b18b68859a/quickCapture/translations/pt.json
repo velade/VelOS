@@ -1,0 +1,1247 @@
+{
+  "%1 Font": {
+    "%1 Font": "Fonte %1"
+  },
+  "%1 is not installed": {
+    "%1 is not installed": "%1 não está instalado"
+  },
+  "1 Connecting Line": {
+    "1 Connecting Line": "1 Linha de Conexão"
+  },
+  "2 Connecting Lines": {
+    "2 Connecting Lines": "2 Linhas de Conexão"
+  },
+  "Action on %1": {
+    "Action on %1": "Ação em %1"
+  },
+  "Active": {
+    "Active": ""
+  },
+  "Adaptive": {
+    "Adaptive": "Adaptativo"
+  },
+  "Add": {
+    "Add": "Adicionar"
+  },
+  "Add Text Note": {
+    "Add Text Note": "Adicionar Nota de Texto"
+  },
+  "Alignment": {
+    "Alignment": "Alinhamento"
+  },
+  "All Outputs": {
+    "All Outputs": "Todas as Saídas"
+  },
+  "Annotating": {
+    "Annotating": "Anotando"
+  },
+  "Annotation Tools": {
+    "Annotation Tools": "Ferramentas de Anotação"
+  },
+  "Anonymous Copy": {
+    "Anonymous Copy": "Cópia Anônima"
+  },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
+  "Arrow": {
+    "Arrow": "Seta"
+  },
+  "Aspect Ratio": {
+    "Aspect Ratio": "Proporção"
+  },
+  "Audio": {
+    "Audio": "Áudio"
+  },
+  "Audio Codec": {
+    "Audio Codec": "Codec de Áudio"
+  },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "A gravação de áudio está desativada ao usar o backend %1."
+  },
+  "Auto": {
+    "Auto": "Automático"
+  },
+  "Auto (Screen Scale)": {
+    "Auto (Screen Scale)": "Automático (Escala da Tela)"
+  },
+  "Auto Balance": {
+    "Auto Balance": "Equilíbrio Automático"
+  },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  },
+  "Auto-apply background defaults": {
+    "Auto-apply background defaults": "Aplicar automaticamente os padrões de fundo"
+  },
+  "Auto-minimize": {
+    "Auto-minimize": "Minimizar automaticamente"
+  },
+  "Auto-select a tool preset on hover, without releasing the mouse.": {
+    "Auto-select a tool preset on hover, without releasing the mouse.": "Selecionar automaticamente uma predefinição de ferramenta ao passar o mouse, sem soltar o botão."
+  },
+  "Auto-tiling": {
+    "Auto-tiling": "Tiling automático"
+  },
+  "Back": {
+    "Back": ""
+  },
+  "Back to Annotation": {
+    "Back to Annotation": "Voltar para a Anotação"
+  },
+  "Background": {
+    "Background": "Fundo"
+  },
+  "Background Defaults": {
+    "Background Defaults": "Padrões de Fundo"
+  },
+  "Background Images": {
+    "Background Images": "Imagens de Fundo"
+  },
+  "Background Mode": {
+    "Background Mode": "Modo de Fundo"
+  },
+  "Background Presets": {
+    "Background Presets": "Predefinições de Fundo"
+  },
+  "Background image": {
+    "Background image": "Imagem de fundo"
+  },
+  "Balanced": {
+    "Balanced": "Balanceado"
+  },
+  "Blink Recording Dot": {
+    "Blink Recording Dot": "Piscar o Ponto de Gravação"
+  },
+  "Blur Background Image": {
+    "Blur Background Image": "Desfocar Imagem de Fundo"
+  },
+  "Bold": {
+    "Bold": "Negrito"
+  },
+  "Border Color": {
+    "Border Color": "Cor da Borda"
+  },
+  "Border Width": {
+    "Border Width": "Largura da Borda"
+  },
+  "Both": {
+    "Both": "Ambos"
+  },
+  "Bottom": {
+    "Bottom": "Inferior"
+  },
+  "Bottom Center": {
+    "Bottom Center": "Centro Inferior"
+  },
+  "Bottom Left": {
+    "Bottom Left": "Inferior Esquerdo"
+  },
+  "Bottom Right": {
+    "Bottom Right": "Inferior Direito"
+  },
+  "Browse": {
+    "Browse": ""
+  },
+  "Callout": {
+    "Callout": "Balão"
+  },
+  "Callout Zoom": {
+    "Callout Zoom": "Zoom do Balão"
+  },
+  "Cancel": {
+    "Cancel": "Cancelar"
+  },
+  "Capture": {
+    "Capture": "Captura"
+  },
+  "Capture Actions": {
+    "Capture Actions": "Ações de Captura"
+  },
+  "Capture Fullscreen": {
+    "Capture Fullscreen": "Capturar Tela Cheia"
+  },
+  "Capture Options": {
+    "Capture Options": "Opções de Captura"
+  },
+  "Capture Region": {
+    "Capture Region": "Capturar Região"
+  },
+  "Capture Window": {
+    "Capture Window": "Capturar Janela"
+  },
+  "Capturing...": {
+    "Capturing...": "Capturando..."
+  },
+  "Center": {
+    "Center": "Centro"
+  },
+  "Choose Color": {
+    "Choose Color": "Escolha a Cor"
+  },
+  "Clean Text Eraser": {
+    "Clean Text Eraser": "Borracha de Texto Limpa"
+  },
+  "Clipboard": {
+    "Clipboard": "Área de transferência"
+  },
+  "Close": {
+    "Close": "Fechar"
+  },
+  "Color": {
+    "Color": "Cor"
+  },
+  "Color %1 copied": {
+    "Color %1 copied": "Cor %1 copiada"
+  },
+  "Color Palette": {
+    "Color Palette": "Paleta de Cores"
+  },
+  "Color Picker": {
+    "Color Picker": "Seletor de Cores"
+  },
+  "Compact Bottom Toolbar": {
+    "Compact Bottom Toolbar": ""
+  },
+  "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
+    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Configure até %1 predefinições de ferramentas de acesso rápido. Clique com o botão direito durante a captura para abrir o menu radial."
+  },
+  "Conic Gradient": {
+    "Conic Gradient": "Gradiente Cônico"
+  },
+  "Container Format": {
+    "Container Format": "Formato do Contêiner"
+  },
+  "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": {
+    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "Controla o orçamento de pixels da pré-visualização durante a edição. Reduza se houver lentidão. Não afeta a qualidade final da imagem salva."
+  },
+  "Converting recording to GIF...": {
+    "Converting recording to GIF...": "Convertendo gravação em GIF..."
+  },
+  "Copied Anonymously": {
+    "Copied Anonymously": "Copiado Anonimamente"
+  },
+  "Copied to clipboard": {
+    "Copied to clipboard": "Copiado para a área de transferência"
+  },
+  "Copied!": {
+    "Copied!": "Copiado!"
+  },
+  "Copy": {
+    "Copy": "Copiar"
+  },
+  "Copy & Save": {
+    "Copy & Save": "Copiar e Salvar"
+  },
+  "Copy Color": {
+    "Copy Color": "Copiar Cor"
+  },
+  "Copy Current Palette": {
+    "Copy Current Palette": "Copiar Paleta Atual"
+  },
+  "Copy and customize this preset": {
+    "Copy and customize this preset": "Copiar e personalizar esta predefinição"
+  },
+  "Copy vector / Paste / Duplicate": {
+    "Copy vector / Paste / Duplicate": "Copiar vetor / Colar / Duplicar"
+  },
+  "Corner Radius": {
+    "Corner Radius": "Arredondamento"
+  },
+  "Could not crop image": {
+    "Could not crop image": "Não foi possível recortar a imagem"
+  },
+  "Credits": {
+    "Credits": "Créditos"
+  },
+  "Crop / Resize": {
+    "Crop / Resize": "Recortar / Redimensionar"
+  },
+  "Custom": {
+    "Custom": "Customizado"
+  },
+  "DankBar": {
+    "DankBar": "DankBar"
+  },
+  "Dark": {
+    "Dark": "Escuro"
+  },
+  "Dashed Line": {
+    "Dashed Line": "Linha Tracejada"
+  },
+  "Default Microphone": {
+    "Default Microphone": "Microfone Padrão"
+  },
+  "Default Output": {
+    "Default Output": "Saída Padrão"
+  },
+  "Default Watermark": {
+    "Default Watermark": "Marca d'Água Padrão"
+  },
+  "Delete": {
+    "Delete": "Excluir"
+  },
+  "Dim Background Image": {
+    "Dim Background Image": "Escurecer Imagem de Fundo"
+  },
+  "Dim Intensity": {
+    "Dim Intensity": "Intensidade do Escurecimento"
+  },
+  "Dim Pill When Unhovered": {
+    "Dim Pill When Unhovered": ""
+  },
+  "Discard & Close": {
+    "Discard & Close": "Descartar e Fechar"
+  },
+  "Display": {
+    "Display": "Exibição"
+  },
+  "Display Mode": {
+    "Display Mode": "Modo de Exibição"
+  },
+  "Done": {
+    "Done": "Concluído"
+  },
+  "Dotted Line": {
+    "Dotted Line": "Linha Pontilhada"
+  },
+  "Drag Image": {
+    "Drag Image": "Arrastar Imagem"
+  },
+  "Draw an outer ring using the stamp number color": {
+    "Draw an outer ring using the stamp number color": "Desenhar um anel externo usando a cor do número do carimbo"
+  },
+  "Drop an image onto the bar icon to annotate it.": {
+    "Drop an image onto the bar icon to annotate it.": ""
+  },
+  "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
+    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Cada comando aceita action: %1 (abrir editor) ou %2 (janela sempre no topo)."
+  },
+  "Edge Spacing": {
+    "Edge Spacing": "Espaçamento de Bordas"
+  },
+  "Edit": {
+    "Edit": "Editar"
+  },
+  "Edit Color Palette": {
+    "Edit Color Palette": "Editar Paleta de Cores"
+  },
+  "Edit Text Note": {
+    "Edit Text Note": "Editar Nota de Texto"
+  },
+  "Editor": {
+    "Editor": "Editor"
+  },
+  "Ellipse": {
+    "Ellipse": "Elipse"
+  },
+  "Eraser": {
+    "Eraser": "Borracha"
+  },
+  "Failed to convert recording to GIF.": {
+    "Failed to convert recording to GIF.": "Erro ao converter a gravação em GIF."
+  },
+  "Failed to copy screenshot": {
+    "Failed to copy screenshot": "Erro ao copiar a captura de tela"
+  },
+  "Failed to create float window.": {
+    "Failed to create float window.": "Erro ao criar a janela flutuante."
+  },
+  "Failed to download image.": {
+    "Failed to download image.": "Erro ao baixar a imagem."
+  },
+  "Failed to generate blurred background image": {
+    "Failed to generate blurred background image": "Erro ao gerar a imagem de fundo desfocada"
+  },
+  "Failed to load image: %1": {
+    "Failed to load image: %1": "Erro ao carregar a imagem: %1"
+  },
+  "Failed to save screenshot": {
+    "Failed to save screenshot": "Erro ao salvar a captura de tela"
+  },
+  "Fallback if no DankBar": {
+    "Fallback if no DankBar": ""
+  },
+  "File": {
+    "File": "Arquivo"
+  },
+  "Filename Pattern": {
+    "Filename Pattern": "Padrão de Nome de Arquivo"
+  },
+  "Flip Horizontal": {
+    "Flip Horizontal": "Inverter Horizontalmente"
+  },
+  "Flip Vertical": {
+    "Flip Vertical": "Inverter Verticalmente"
+  },
+  "Float": {
+    "Float": "Flutuante"
+  },
+  "Float Window": {
+    "Float Window": "Janela Flutuante"
+  },
+  "Float service not available.": {
+    "Float service not available.": "Serviço de janelas flutuantes não disponível."
+  },
+  "Floating": {
+    "Floating": "Flutuante"
+  },
+  "Floating Pill": {
+    "Floating Pill": "Pílula Flutuante"
+  },
+  "Floating window and continuous editing workflow.": {
+    "Floating window and continuous editing workflow.": "Fluxo de trabalho de janela flutuante e edição contínua."
+  },
+  "Focused Screen": {
+    "Focused Screen": "Tela com Foco"
+  },
+  "Folder": {
+    "Folder": "Pasta"
+  },
+  "Font Size": {
+    "Font Size": "Tamanho da Fonte"
+  },
+  "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
+    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Tokens de formato: %Y (Ano), %y (Ano com 2 dígitos), %m (Mês), %d (Dia), %H (Hora), %M (Minuto), %S (Segundo), {zzz} (Ms)"
+  },
+  "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
+    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Tokens de formato: {user} (Nome de usuário), \\n (Nova Linha), %Y (Ano), %y (Ano com 2 dígitos), %m (Mês), %d (Dia), %H (Hora), %M (Minuto), %S (Segundo)"
+  },
+  "Framerate": {
+    "Framerate": "Taxa de Quadros"
+  },
+  "Free": {
+    "Free": "Livre"
+  },
+  "From Clipboard": {
+    "From Clipboard": "Da Área de Transferência"
+  },
+  "Full": {
+    "Full": ""
+  },
+  "Fullscreen": {
+    "Fullscreen": "Tela Cheia"
+  },
+  "Fullscreen Target": {
+    "Fullscreen Target": "Alvo da Tela Cheia"
+  },
+  "GIF Framerate": {
+    "GIF Framerate": "Taxa de Quadros do GIF"
+  },
+  "GPU encoder failed. Retrying with %1...": {
+    "GPU encoder failed. Retrying with %1...": "Falha no codificador de GPU. Tentando novamente com %1..."
+  },
+  "General": {
+    "General": ""
+  },
+  "General Shortcuts": {
+    "General Shortcuts": "Atalhos Gerais"
+  },
+  "Gradient Angle": {
+    "Gradient Angle": "Ângulo do Gradiente"
+  },
+  "Gradient End": {
+    "Gradient End": "Fim do Gradiente"
+  },
+  "Gradient Start": {
+    "Gradient Start": "Início do Gradiente"
+  },
+  "Help": {
+    "Help": "Ajuda"
+  },
+  "Hidden": {
+    "Hidden": ""
+  },
+  "Hide Annotations": {
+    "Hide Annotations": "Ocultar Anotações"
+  },
+  "Hide Control Center on Capture": {
+    "Hide Control Center on Capture": "Ocultar a Central de Controle ao Capturar"
+  },
+  "High": {
+    "High": "Alto"
+  },
+  "Highlighter": {
+    "Highlighter": "Marca-texto"
+  },
+  "History": {
+    "History": "Histórico"
+  },
+  "Hold %1 for Loupe": {
+    "Hold %1 for Loupe": "Segure %1 para a Lupa"
+  },
+  "Hover Trigger Delay": {
+    "Hover Trigger Delay": "Atraso do Gatilho ao Passar o Mouse"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": "Comandos IPC"
+  },
+  "Icon only": {
+    "Icon only": ""
+  },
+  "Image": {
+    "Image": "Imagem"
+  },
+  "Image + Text": {
+    "Image + Text": "Imagem + Texto"
+  },
+  "Image Background": {
+    "Image Background": "Fundo de Imagem"
+  },
+  "Image Error": {
+    "Image Error": "Erro de Imagem"
+  },
+  "Image Folder": {
+    "Image Folder": "Pasta de Imagens"
+  },
+  "Image Size": {
+    "Image Size": "Tamanho da Imagem"
+  },
+  "Image is too small (%1×%2). Minimum: %3px": {
+    "Image is too small (%1×%2). Minimum: %3px": "A imagem é pequena demais (%1×%2). Mínimo: %3px"
+  },
+  "Image selected automatically when using Image Background mode": {
+    "Image selected automatically when using Image Background mode": "Imagem selecionada automaticamente ao usar o modo Fundo de Imagem"
+  },
+  "Include Cursor": {
+    "Include Cursor": "Incluir Cursor"
+  },
+  "Initial Width": {
+    "Initial Width": "Largura Inicial"
+  },
+  "Inline": {
+    "Inline": "Em linha"
+  },
+  "Input Mode": {
+    "Input Mode": "Modo de Entrada"
+  },
+  "Insert Image": {
+    "Insert Image": "Inserir Imagem"
+  },
+  "Invalid or corrupted image file.": {
+    "Invalid or corrupted image file.": "Arquivo de imagem inválido ou corrompido."
+  },
+  "Italic": {
+    "Italic": "Itálico"
+  },
+  "JPEG Quality": {
+    "JPEG Quality": "Qualidade do JPEG"
+  },
+  "Key": {
+    "Key": "Tecla"
+  },
+  "Keybinding overlay size in interactive region selector.": {
+    "Keybinding overlay size in interactive region selector.": "Tamanho da sobreposição de atalhos no seletor de região interativo."
+  },
+  "Landscape": {
+    "Landscape": "Paisagem"
+  },
+  "Last Region": {
+    "Last Region": "Última Região"
+  },
+  "Left": {
+    "Left": "Esquerda"
+  },
+  "Left Center": {
+    "Left Center": "Centro Esquerdo"
+  },
+  "Left Click Action": {
+    "Left Click Action": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Light": {
+    "Light": "Claro"
+  },
+  "Line": {
+    "Line": "Linha"
+  },
+  "Linear Gradient": {
+    "Linear Gradient": "Gradiente Linear"
+  },
+  "Live Preview": {
+    "Live Preview": "Pré-visualização ao Vivo"
+  },
+  "Low": {
+    "Low": "Baixo"
+  },
+  "Magnifier Loupe": {
+    "Magnifier Loupe": "Lupa de Ampliação"
+  },
+  "Max Height (%1 = no limit)": {
+    "Max Height (%1 = no limit)": "Altura Máxima (%1 = sem limite)"
+  },
+  "Medium": {
+    "Medium": "Médio"
+  },
+  "Menu Item Right Click": {
+    "Menu Item Right Click": "Clique Direito no Item do Menu"
+  },
+  "Merging audio tracks...": {
+    "Merging audio tracks...": "Mesclando faixas de áudio..."
+  },
+  "Mic": {
+    "Mic": ""
+  },
+  "Microphone": {
+    "Microphone": "Microfone"
+  },
+  "Microphone Device": {
+    "Microphone Device": "Dispositivo de Microfone"
+  },
+  "Middle Click Action": {
+    "Middle Click Action": "Ação do Clique do Meio"
+  },
+  "Middle-click": {
+    "Middle-click": ""
+  },
+  "Minimize Delay": {
+    "Minimize Delay": "Atraso para Minimizar"
+  },
+  "Modal": {
+    "Modal": "Modal"
+  },
+  "More Options": {
+    "More Options": "Mais Opções"
+  },
+  "More Tools": {
+    "More Tools": "Mais Ferramentas"
+  },
+  "Niri Binding Example": {
+    "Niri Binding Example": "Exemplo de Atalho para o Niri"
+  },
+  "No Background": {
+    "No Background": "Sem fundo"
+  },
+  "No Image Specified": {
+    "No Image Specified": "Nenhuma Imagem Especificada"
+  },
+  "No QR code detected": {
+    "No QR code detected": "Nenhum QR code detectado"
+  },
+  "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": {
+    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": "Nenhum pacote de idioma do Tesseract encontrado. Verifique se o tesseract está instalado e possui pacotes de dados de idioma."
+  },
+  "No output available": {
+    "No output available": "Nenhuma saída disponível"
+  },
+  "No saved images yet": {
+    "No saved images yet": "Nenhuma imagem salva ainda"
+  },
+  "No supported images found": {
+    "No supported images found": "Nenhuma imagem suportada encontrada"
+  },
+  "No text detected": {
+    "No text detected": "Nenhum texto detectado"
+  },
+  "No valid image file or URL found in drop.": {
+    "No valid image file or URL found in drop.": "Nenhum arquivo de imagem ou URL válido encontrado no que foi solto."
+  },
+  "No valid image, URL, or path in clipboard.": {
+    "No valid image, URL, or path in clipboard.": "Nenhuma imagem, URL ou caminho válido na área de transferência."
+  },
+  "None": {
+    "None": "Nenhum"
+  },
+  "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": {
+    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "Observação: iniciar no modo de ferramenta substitui os padrões de espessura e cor da ferramenta se a ferramenta inicial corresponder a ele."
+  },
+  "Notification": {
+    "Notification": "Notificação"
+  },
+  "Notifications": {
+    "Notifications": "Notificações"
+  },
+  "OCR": {
+    "OCR": "OCR"
+  },
+  "OCR Result": {
+    "OCR Result": "Resultado do OCR"
+  },
+  "OCR failed": {
+    "OCR failed": "Falha no OCR"
+  },
+  "Off": {
+    "Off": "Desligado"
+  },
+  "Off (Hidden)": {
+    "Off (Hidden)": "Desligado (Oculto)"
+  },
+  "On": {
+    "On": "Ligado"
+  },
+  "Opacity": {
+    "Opacity": "Opacidade"
+  },
+  "Open": {
+    "Open": "Aberto"
+  },
+  "Open %1 menu (Popout)": {
+    "Open %1 menu (Popout)": "Abrir o menu %1 (Popout)"
+  },
+  "Open Captures Folder": {
+    "Open Captures Folder": "Abrir Pasta de Capturas"
+  },
+  "Open Folder": {
+    "Open Folder": ""
+  },
+  "Open Image": {
+    "Open Image": "Abrir Imagem"
+  },
+  "Open the Quick Capture menu popout.": {
+    "Open the Quick Capture menu popout.": ""
+  },
+  "Outline Variant": {
+    "Outline Variant": "Variante de Contorno"
+  },
+  "Output Format": {
+    "Output Format": "Formato de Saída"
+  },
+  "Output format applies only to disk saves. Clipboard copies are always PNG.": {
+    "Output format applies only to disk saves. Clipboard copies are always PNG.": "O formato de saída se aplica apenas a salvamentos em disco. Cópias para a área de transferência são sempre PNG."
+  },
+  "Overlay Opacity": {
+    "Overlay Opacity": "Opacidade da Sobreposição"
+  },
+  "Padding": {
+    "Padding": "Preenchimento"
+  },
+  "Palette Preset": {
+    "Palette Preset": "Predefinição de Paleta"
+  },
+  "Paste from Clipboard": {
+    "Paste from Clipboard": "Colar da Área de Transferência"
+  },
+  "Pause": {
+    "Pause": "Pausar"
+  },
+  "Pause / Resume": {
+    "Pause / Resume": "Pausar / Retomar"
+  },
+  "Paused": {
+    "Paused": "Pausado"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "Pausar não é suportado com %1."
+  },
+  "Pen": {
+    "Pen": "Caneta"
+  },
+  "Pen Auto-Close": {
+    "Pen Auto-Close": "Fechamento Automático da Caneta"
+  },
+  "Pick Color": {
+    "Pick Color": "Escolher Cor"
+  },
+  "Pick a palette preset or customize individual color slots.": {
+    "Pick a palette preset or customize individual color slots.": "Escolha uma predefinição de paleta ou personalize cada slot de cor."
+  },
+  "Pixelate": {
+    "Pixelate": "Pixelizar"
+  },
+  "Pixelate Intensity": {
+    "Pixelate Intensity": "Intensidade da Pixelização"
+  },
+  "Popout Menu": {
+    "Popout Menu": ""
+  },
+  "Popup": {
+    "Popup": "Popup"
+  },
+  "Portrait": {
+    "Portrait": "Retrato"
+  },
+  "Position": {
+    "Position": "Posição"
+  },
+  "Post-Capture Notification": {
+    "Post-Capture Notification": "Notificação Pós-Captura"
+  },
+  "Preset": {
+    "Preset": "Predefinição"
+  },
+  "Preset %1": {
+    "Preset %1": "Predefinição %1"
+  },
+  "Presets": {
+    "Presets": "Predefinições"
+  },
+  "Preview": {
+    "Preview": "Pré-visualização"
+  },
+  "Preview Quality": {
+    "Preview Quality": "Qualidade da Pré-visualização"
+  },
+  "Primary": {
+    "Primary": "Primário"
+  },
+  "Primary Screen": {
+    "Primary Screen": "Tela Principal"
+  },
+  "QR Result": {
+    "QR Result": "Resultado do QR"
+  },
+  "QR scan failed": {
+    "QR scan failed": "Falha na leitura do QR"
+  },
+  "Quality": {
+    "Quality": "Qualidade"
+  },
+  "Quick Capture": {
+    "Quick Capture": "Quick Capture"
+  },
+  "Quick Capture Error": {
+    "Quick Capture Error": "Erro do Quick Capture"
+  },
+  "Radial Gradient": {
+    "Radial Gradient": "Gradiente Radial"
+  },
+  "Radial Menu": {
+    "Radial Menu": "Menu Radial"
+  },
+  "Radial menu and tool interaction patterns.": {
+    "Radial menu and tool interaction patterns.": "Menu radial e padrões de interação com as ferramentas."
+  },
+  "Ratio": {
+    "Ratio": "Proporção"
+  },
+  "Ready": {
+    "Ready": "Pronto"
+  },
+  "Recent Edits": {
+    "Recent Edits": "Edições Recentes"
+  },
+  "Recent History": {
+    "Recent History": "Histórico Recente"
+  },
+  "Record": {
+    "Record": ""
+  },
+  "Record Fullscreen": {
+    "Record Fullscreen": "Gravar Tela Cheia"
+  },
+  "Record Microphone": {
+    "Record Microphone": "Gravar Microfone"
+  },
+  "Record Region": {
+    "Record Region": "Gravar Região"
+  },
+  "Record Screen": {
+    "Record Screen": "Gravar Tela"
+  },
+  "Record System Audio": {
+    "Record System Audio": "Gravar Áudio do Sistema"
+  },
+  "Recording": {
+    "Recording": "Gravação"
+  },
+  "Recording Backend": {
+    "Recording Backend": "Backend de Gravação"
+  },
+  "Recording Folder": {
+    "Recording Folder": "Pasta de Gravações"
+  },
+  "Recording Interface": {
+    "Recording Interface": ""
+  },
+  "Recording Paused": {
+    "Recording Paused": "Gravação Pausada"
+  },
+  "Recording Status Location": {
+    "Recording Status Location": "Local do Status da Gravação"
+  },
+  "Recording ended with error code %1.": {
+    "Recording ended with error code %1.": "A gravação terminou com o código de erro %1."
+  },
+  "Recording...": {
+    "Recording...": "Gravando..."
+  },
+  "Rectangle": {
+    "Rectangle": "Retângulo"
+  },
+  "Redact": {
+    "Redact": "Censurar"
+  },
+  "Redo": {
+    "Redo": "Refazer"
+  },
+  "Refresh": {
+    "Refresh": "Recarregar"
+  },
+  "Region": {
+    "Region": "Região"
+  },
+  "Region HUD Scale": {
+    "Region HUD Scale": "Escala do HUD da Região"
+  },
+  "Reset": {
+    "Reset": "Resetar"
+  },
+  "Reset Last Region": {
+    "Reset Last Region": "Redefinir Última Região"
+  },
+  "Resume": {
+    "Resume": "Resumir"
+  },
+  "Right": {
+    "Right": "Direita"
+  },
+  "Right Center": {
+    "Right Center": "Centro Direito"
+  },
+  "Right Click Action": {
+    "Right Click Action": "Ação do Clique Direito"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Rotate Left": {
+    "Rotate Left": "Girar para a Esquerda"
+  },
+  "Rotate Right": {
+    "Rotate Right": "Girar para a Direita"
+  },
+  "Round Highlighter Tips": {
+    "Round Highlighter Tips": "Arredondar Pontas do Marca-texto"
+  },
+  "Round Rectangle Corners": {
+    "Round Rectangle Corners": "Arredondar Cantos do Retângulo"
+  },
+  "Rounded Rectangle": {
+    "Rounded Rectangle": "Retângulo Arredondado"
+  },
+  "Save": {
+    "Save": "Salvar"
+  },
+  "Save As": {
+    "Save As": "Salvar Como"
+  },
+  "Save Screenshot As": {
+    "Save Screenshot As": "Salvar Captura de Tela Como"
+  },
+  "Saved %1 (%2)": {
+    "Saved %1 (%2)": "%1 salvo (%2)"
+  },
+  "Scale Editor to Screenshot Size": {
+    "Scale Editor to Screenshot Size": "Ajustar Editor ao Tamanho da Captura"
+  },
+  "Scan QR": {
+    "Scan QR": "Ler QR"
+  },
+  "Screen Recording": {
+    "Screen Recording": "Gravação de Tela"
+  },
+  "Screen Recording Error": {
+    "Screen Recording Error": "Erro na Gravação de Tela"
+  },
+  "Screen Recording Saved": {
+    "Screen Recording Saved": "Gravação de Tela Salva"
+  },
+  "Screen recording timed out or was cancelled.": {
+    "Screen recording timed out or was cancelled.": "A gravação de tela expirou ou foi cancelada."
+  },
+  "Screenshot": {
+    "Screenshot": "Captura de Tela"
+  },
+  "Screenshot Copied": {
+    "Screenshot Copied": "Captura de Tela Copiada"
+  },
+  "Screenshot Folder": {
+    "Screenshot Folder": "Pasta de Capturas de Tela"
+  },
+  "Screenshot Saved": {
+    "Screenshot Saved": "Captura de Tela Salva"
+  },
+  "Screenshot copied anonymously with randomized name and stripped metadata.": {
+    "Screenshot copied anonymously with randomized name and stripped metadata.": "Captura de tela copiada anonimamente com nome aleatório e metadados removidos."
+  },
+  "Screenshot copied to clipboard and saved to %1": {
+    "Screenshot copied to clipboard and saved to %1": "Captura de tela copiada para a área de transferência e salva em %1"
+  },
+  "Screenshot copied to clipboard but failed to save file: %1": {
+    "Screenshot copied to clipboard but failed to save file: %1": "Captura de tela copiada para a área de transferência, mas houve erro ao salvar o arquivo: %1"
+  },
+  "Screenshot copied with randomized name.": {
+    "Screenshot copied with randomized name.": "Captura de tela copiada com nome aleatório."
+  },
+  "Screenshot failed (mode: %1).": {
+    "Screenshot failed (mode: %1).": "Falha na captura de tela (modo: %1)."
+  },
+  "Screenshot saved to %1": {
+    "Screenshot saved to %1": "Captura de tela salva em %1"
+  },
+  "Scroll": {
+    "Scroll": ""
+  },
+  "Scroll Interval": {
+    "Scroll Interval": "Intervalo de Rolagem"
+  },
+  "Scroll capture: select a region, scroll content, then press %1 to finish.": {
+    "Scroll capture: select a region, scroll content, then press %1 to finish.": "Captura com rolagem: selecione uma região, role o conteúdo e depois pressione %1 para finalizar."
+  },
+  "Scrolling": {
+    "Scrolling": "Scrolling"
+  },
+  "Select": {
+    "Select": "Selecionar"
+  },
+  "Select Color Slots %1": {
+    "Select Color Slots %1": "Selecionar Slots de Cor %1"
+  },
+  "Select Image File": {
+    "Select Image File": "Selecionar Arquivo de Imagem"
+  },
+  "Select Image to Annotate": {
+    "Select Image to Annotate": "Selecionar Imagem para Anotar"
+  },
+  "Select one or more installed Tesseract language packs for OCR text recognition.": {
+    "Select one or more installed Tesseract language packs for OCR text recognition.": "Selecione um ou mais pacotes de idioma do Tesseract instalados para o reconhecimento de texto por OCR."
+  },
+  "Selected Tool / Action": {
+    "Selected Tool / Action": "Ferramenta / Ação Selecionada"
+  },
+  "Shadow Strength": {
+    "Shadow Strength": "Intensidade da Sombra"
+  },
+  "Shapes": {
+    "Shapes": "Formas"
+  },
+  "Shortcut Action": {
+    "Shortcut Action": "Ação do Atalho"
+  },
+  "Show Annotations": {
+    "Show Annotations": "Mostrar Anotações"
+  },
+  "Show Keyboard Shortcut Hints": {
+    "Show Keyboard Shortcut Hints": "Mostrar Dicas de Atalhos de Teclado"
+  },
+  "Show Pill Border": {
+    "Show Pill Border": "Mostrar Borda da Pílula"
+  },
+  "Show Recording Controls": {
+    "Show Recording Controls": ""
+  },
+  "Show Recording Dot": {
+    "Show Recording Dot": ""
+  },
+  "Show Recording Timer": {
+    "Show Recording Timer": ""
+  },
+  "Show Region Border": {
+    "Show Region Border": "Mostrar Borda da Região"
+  },
+  "Show Screenshot Border": {
+    "Show Screenshot Border": "Mostrar Borda da Captura de Tela"
+  },
+  "Show Toolbar": {
+    "Show Toolbar": "Mostrar Barra de Ferramentas"
+  },
+  "Show Toolbar Border": {
+    "Show Toolbar Border": "Mostrar Borda da Barra de Ferramentas"
+  },
+  "Size": {
+    "Size": ""
+  },
+  "Skip confirmation": {
+    "Skip confirmation": "Pular confirmação"
+  },
+  "Slot %1": {
+    "Slot %1": "Slot %1"
+  },
+  "Solid Color": {
+    "Solid Color": "Cor Sólida"
+  },
+  "Solid Fill": {
+    "Solid Fill": "Preenchimento Sólido"
+  },
+  "Solid Line": {
+    "Solid Line": "Linha Sólida"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
+  },
+  "Spawn Position": {
+    "Spawn Position": "Posição de Surgimento"
+  },
+  "Specific Output": {
+    "Specific Output": "Saída Específica"
+  },
+  "Spotlight": {
+    "Spotlight": "Spotlight"
+  },
+  "Spotlight Opacity": {
+    "Spotlight Opacity": "Opacidade do Holofote"
+  },
+  "Stamp": {
+    "Stamp": "Carimbo"
+  },
+  "Stamp Contrast Ring": {
+    "Stamp Contrast Ring": "Anel de Contraste do Carimbo"
+  },
+  "Stamp Size": {
+    "Stamp Size": "Tamanho do Carimbo"
+  },
+  "Starting Preset": {
+    "Starting Preset": "Predefinição Inicial"
+  },
+  "Starting Tool": {
+    "Starting Tool": "Ferramenta Inicial"
+  },
+  "Starting Tool Mode": {
+    "Starting Tool Mode": "Modo da Ferramenta Inicial"
+  },
+  "Stop & Save": {
+    "Stop & Save": "Parar e Salvar"
+  },
+  "Stop Recording": {
+    "Stop Recording": "Parar Gravação"
+  },
+  "Surface Container Highest": {
+    "Surface Container Highest": "Contêiner de Superfície Mais Alto"
+  },
+  "Switch to your custom preset": {
+    "Switch to your custom preset": "Mudar para a sua predefinição personalizada"
+  },
+  "System Audio Device": {
+    "System Audio Device": "Dispositivo de Áudio do Sistema"
+  },
+  "Target Output Name": {
+    "Target Output Name": "Nome da Saída de Destino"
+  },
+  "Text": {
+    "Text": "Texto"
+  },
+  "Text Background": {
+    "Text Background": "Fundo do Texto"
+  },
+  "Text Background Roundness": {
+    "Text Background Roundness": "Arredondamento do Fundo do Texto"
+  },
+  "Text Size": {
+    "Text Size": "Tamanho do Texto"
+  },
+  "Thickness": {
+    "Thickness": "Espessura"
+  },
+  "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": {
+    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "Esta predefinição de paleta é somente leitura. Selecione uma das opções abaixo para mudar para a Paleta Personalizada e editar as cores:"
+  },
+  "Toast": {
+    "Toast": "Aviso"
+  },
+  "Toggle Annotations": {
+    "Toggle Annotations": "Alternar Anotações"
+  },
+  "Toggle Menu (IPC)": {
+    "Toggle Menu (IPC)": ""
+  },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
+  "Toggle Start / Stop": {
+    "Toggle Start / Stop": "Alternar Iniciar / Parar"
+  },
+  "Toggle between %1 latest presets": {
+    "Toggle between %1 latest presets": "Alternar entre as %1 predefinições mais recentes"
+  },
+  "Tool": {
+    "Tool": "Ferramenta"
+  },
+  "Tool Defaults": {
+    "Tool Defaults": "Padrões das Ferramentas"
+  },
+  "Toolbar": {
+    "Toolbar": "Barra de Ferramentas"
+  },
+  "Toolbar Palette": {
+    "Toolbar Palette": "Paleta da Barra de Ferramentas"
+  },
+  "Toolbar Position": {
+    "Toolbar Position": "Posição da Barra de Ferramentas"
+  },
+  "Toolbar design and layout inspiration.": {
+    "Toolbar design and layout inspiration.": "Inspiração para o design e o layout da barra de ferramentas."
+  },
+  "Tools": {
+    "Tools": "Ferramentas"
+  },
+  "Top": {
+    "Top": "Topo"
+  },
+  "Top Center": {
+    "Top Center": "Centro Superior"
+  },
+  "Top Left": {
+    "Top Left": "Superior Esquerdo"
+  },
+  "Top Right": {
+    "Top Right": "Superior Direito"
+  },
+  "Transparent": {
+    "Transparent": "Transparente"
+  },
+  "Transparent Background": {
+    "Transparent Background": "Fundo Transparente"
+  },
+  "Trigger on Hover": {
+    "Trigger on Hover": "Acionar ao Passar o Mouse"
+  },
+  "Trigger the configured middle-click capture action.": {
+    "Trigger the configured middle-click capture action.": ""
+  },
+  "Trigger the configured right-click capture action.": {
+    "Trigger the configured right-click capture action.": ""
+  },
+  "Type note...": {
+    "Type note...": "Digite a nota..."
+  },
+  "Underline": {
+    "Underline": "Sublinhado"
+  },
+  "Undo": {
+    "Undo": "Desfazer"
+  },
+  "Use Existing Custom": {
+    "Use Existing Custom": "Usar Personalizada Existente"
+  },
+  "Use Floating Editor": {
+    "Use Floating Editor": "Usar Editor Flutuante"
+  },
+  "Use Modal Editor": {
+    "Use Modal Editor": "Usar Editor Modal"
+  },
+  "Variant": {
+    "Variant": "Variante"
+  },
+  "Very High": {
+    "Very High": "Muito Alto"
+  },
+  "Video": {
+    "Video": "Vídeo"
+  },
+  "Video Codec": {
+    "Video Codec": "Codec de Vídeo"
+  },
+  "Watermark": {
+    "Watermark": "Marca d'Água"
+  },
+  "Watermark Type": {
+    "Watermark Type": "Tipo de Marca d'Água"
+  },
+  "WebP Quality": {
+    "WebP Quality": "Qualidade do WebP"
+  },
+  "Window": {
+    "Window": "Janela"
+  },
+  "Window / Portal": {
+    "Window / Portal": "Janela / Portal"
+  }
+}

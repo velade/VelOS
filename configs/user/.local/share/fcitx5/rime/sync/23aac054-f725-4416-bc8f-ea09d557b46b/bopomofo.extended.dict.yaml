@@ -1,0 +1,12 @@
+---
+name: bopomofo.extended
+version: "2026.1"
+sort: by_weight
+use_preset_vocabulary: true
+import_tables:
+  - bopomofo
+  - dicts/8105
+  - dicts/base
+  - dicts/ext
+  - dicts/tencent
+...

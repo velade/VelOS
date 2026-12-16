@@ -1,0 +1,221 @@
+{
+  "dankBatteryAlerts": {
+    "enabled": true
+  },
+  "dankActions": {
+    "enabled": true
+  },
+  "calculator": {
+    "enabled": true,
+    "trigger": "",
+    "noTrigger": true
+  },
+  "dankGifSearch": {
+    "enabled": true
+  },
+  "dankKDEConnect": {
+    "enabled": false,
+    "selectedDeviceId": "8007f0ac_85fe_4cd7_8ea8_8aa465d55b82",
+    "deviceTypeMap": "{\"877751d88a414b240877c5c5a51b65a0\":\"desktop\"}",
+    "preferredDeviceId": "",
+    "hideUnpairedDevices": true,
+    "stateUpdateInterval": 10
+  },
+  "dankStickerSearch": {
+    "enabled": true
+  },
+  "fcitx5Indicator": {
+    "enabled": true
+  },
+  "quickCapture": {
+    "enabled": true,
+    "includeCursor": true
+  },
+  "screenRecorder": {
+    "enabled": true,
+    "outputDir": "Videos/Screencasts",
+    "captureSource": "portal"
+  },
+  "niriDS": {
+    "enabled": true,
+    "connectionAction": "extend"
+  },
+  "screenshotPlus": {
+    "enabled": true,
+    "pinToScreen": true,
+    "saveToFile": true,
+    "notify": false,
+    "tool_number_enabled": false,
+    "tool_highlighter_enabled": false,
+    "oarPath": "~/.cargo/bin/oar",
+    "oarArgs": "--size small",
+    "backend": "screencopy"
+  },
+  "mailChecker": {
+    "enabled": true,
+    "imapHost": "imap.gmail.com",
+    "username": "velade48@gmail.com",
+    "passwordCommand": "secret-tool lookup service imap account velade48@gmail.com",
+    "pollInterval": 300,
+    "openCommand": "dmail"
+  },
+  "screenRecorderYS": {
+    "enabled": true,
+    "saveDirectory": "~/Videos/Screencasts",
+    "codec": "av1",
+    "fallbackCpuEncoding": true
+  },
+  "fullscreenPowerMenu": {
+    "enabled": true,
+    "primaryTintEnabled": true,
+    "tintIntensity": 70
+  },
+  "dmsThemeSync": {
+    "enabled": true,
+    "folderColorBaseThemeDark": "",
+    "folderColorBaseThemeLight": "",
+    "folderColorBaseTheme": "",
+    "gtkThemeLight": "adw-gtk3",
+    "gtkThemeDark": "adw-gtk3-dark",
+    "qtSyncMode": "auto",
+    "qtStyle": "auto",
+    "syncFlatpak": true,
+    "syncKvantum": true,
+    "syncCursorColor": true,
+    "cursorColorBaseTheme": "Bibata-Modern-Classic",
+    "dimNiriBorder": false,
+    "applyFontScale": true,
+    "autoSync": true,
+    "backupRetention": 10
+  },
+  "shellyUpdater": {
+    "enabled": true,
+    "checkFrequency": "1440",
+    "enableAppimage": true,
+    "iconDefault": "check_circle",
+    "iconFailures": "release_alert",
+    "closeTerminalOnDone": true
+  },
+  "usbManager": {
+    "enabled": true
+  },
+  "typingSounds": {
+    "enabled": true,
+    "mouseEnabled": true,
+    "selectedPackPath": "/home/__VELOS_USER__/.config/dms/plugins/typingSounds/soundpacks/cherrymx-brown-abs",
+    "volume": 200
+  },
+  "virtualKeyboard": {
+    "enabled": true
+  },
+  "homeAssistantDash": {
+    "enabled": true
+  },
+  "orbitBluetooth": {
+    "enabled": true,
+    "keysReturned": true,
+    "maxDevices": "12",
+    "glyphOverrides": {
+      "38:2A:8B:A6:E2:9D": "car"
+    },
+    "hiddenDevices": {
+      "F0:62:5A:45:99:07": "realme V11 5G",
+      "5C:53:10:63:8E:92": "ECBLE583",
+      "04:39:CB:74:27:8B": "U-AC278A",
+      "9C:FB:77:14:8A:26": "OPPO A36",
+      "F8:04:2E:F7:F9:3B": "[TV] Samsung 7 Series (55)"
+    },
+    "togetherHabits": {
+      "dce2a438,e92082d7": {
+        "n": 2,
+        "d": 20783
+      }
+    },
+    "favouriteDevices": {
+      "38:2A:8B:A6:E2:9D": true
+    },
+    "labelCodec": true,
+    "holeStyle": "blackhole",
+    "chargeBeamStyle": "filament",
+    "notifyConnections": false,
+    "sounds": true,
+    "desktopAmbient": true
+  },
+  "screenCaptureToolbar": {
+    "enabled": true,
+    "delaySeconds": 0,
+    "saveToDisk": false,
+    "annotate": true,
+    "stdout": false,
+    "videoQuality": "ultra",
+    "captureMode": "interactive",
+    "mediaMode": "photo",
+    "isVideoMode": false,
+    "showAdvancedSettings": true,
+    "audioCodec": "opus",
+    "swapCaptureKeys": false,
+    "showNotify": false,
+    "showPointer": true,
+    "showRecPill": true,
+    "freezeScreen": false,
+    "timerInOptions": false,
+    "recPillScreenName": "DP-3",
+    "recPillX": 1456,
+    "recPillY": 80,
+    "photoCaptureMode": "interactive"
+  },
+  "neteaseLyrics": {
+    "enabled": true
+  },
+  "dankmailUnread": {
+    "enabled": true,
+    "hideWhenZero": false
+  },
+  "emojiPicker": {
+    "enabled": true,
+    "defaultAction": "paste",
+    "defaultCategory": "smileys-people"
+  },
+  "archUpdates": {
+    "enabled": true,
+    "updateMethod": "auto"
+  },
+  "freshrssReader": {
+    "enabled": true
+  },
+  "dankNewsRssTickerPill": {
+    "enabled": true
+  },
+  "deviceBatteries": {
+    "enabled": true,
+    "notify": true,
+    "pollSeconds": "30"
+  },
+  "systemMonitor": {
+    "enabled": true,
+    "cpuShowIcon": true,
+    "cpuShowChart": false,
+    "cpuShowValue": true,
+    "tempShowChart": false,
+    "tempShowValue": true,
+    "cpuFreqShowChart": false,
+    "cpuFreqShowValue": true,
+    "showCpuFreq": false,
+    "showTemp": true,
+    "memShowChart": false,
+    "memShowValue": true,
+    "showNet": false,
+    "showGpu": false,
+    "showDisk": false,
+    "diskShowChart": false,
+    "diskShowValue": true,
+    "cpuColor": "#212121",
+    "tempColor": "#212121",
+    "memColor": "#212121",
+    "useCustomColors": false,
+    "smoothCharts": true,
+    "netShowChart": false,
+    "netShowValue": true,
+    "cpuFreqColor": "#03a9f4"
+  }
+}

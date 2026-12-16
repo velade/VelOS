@@ -1,0 +1,68 @@
+{
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
+  },
+  "Can't hide favorites": {
+    "Can't hide favorites": "A kedvenceket nem lehet elrejteni"
+  },
+  "Clear Filters": {
+    "Clear Filters": "Szűrők törlése"
+  },
+  "Close": {
+    "Close": "Közeli"
+  },
+  "DD / MM / YYYY": {
+    "DD / MM / YYYY": "NN / HH / ÉÉÉÉ"
+  },
+  "Display Options": {
+    "Display Options": "Megjelenítési beállítások"
+  },
+  "Hide": {
+    "Hide": "Elrejt"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Last Played Format": {
+    "Last Played Format": "Utoljára játszott formátum"
+  },
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "MM / DD / YYYY": {
+    "MM / DD / YYYY": "HH/NN/ÉÉÉÉ"
+  },
+  "No matches for '": {
+    "No matches for '": "Nincs találat a következőre"
+  },
+  "Plays:": {
+    "Plays:": "Lejátszások:"
+  },
+  "Relative time": {
+    "Relative time": "Relatív idő"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Synchronizing with Lutris...": {
+    "Synchronizing with Lutris...": "Szinkronizálás a Lutris-szal..."
+  },
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
+  },
+  "Unhide": {
+    "Unhide": "Felfed"
+  },
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
+  },
+  "YYYY - MM - DD": {
+    "YYYY - MM - DD": "ÉÉÉÉ – HH – NN"
+  },
+  "Your library is empty": {
+    "Your library is empty": "A könyvtára üres"
+  }
+}

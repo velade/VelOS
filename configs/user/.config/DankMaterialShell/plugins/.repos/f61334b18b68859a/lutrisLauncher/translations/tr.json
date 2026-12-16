@@ -1,0 +1,68 @@
+{
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
+  },
+  "Can't hide favorites": {
+    "Can't hide favorites": "Favoriler gizlenemiyor"
+  },
+  "Clear Filters": {
+    "Clear Filters": "Filtreleri Temizle"
+  },
+  "Close": {
+    "Close": "Kapalı"
+  },
+  "DD / MM / YYYY": {
+    "DD / MM / YYYY": "GG / AA / YYYY"
+  },
+  "Display Options": {
+    "Display Options": "Ekran Seçenekleri"
+  },
+  "Hide": {
+    "Hide": "Saklamak"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Last Played Format": {
+    "Last Played Format": "Son Oynatılan Format"
+  },
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "MM / DD / YYYY": {
+    "MM / DD / YYYY": "AA / GG / YYYY"
+  },
+  "No matches for '": {
+    "No matches for '": "' için eşleşme yok"
+  },
+  "Plays:": {
+    "Plays:": "Oynatma:"
+  },
+  "Relative time": {
+    "Relative time": "Göreceli zaman"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Synchronizing with Lutris...": {
+    "Synchronizing with Lutris...": "Lutris'le senkronize ediliyor..."
+  },
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
+  },
+  "Unhide": {
+    "Unhide": "Göster"
+  },
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
+  },
+  "YYYY - MM - DD": {
+    "YYYY - MM - DD": "YYYY - AA - GG"
+  },
+  "Your library is empty": {
+    "Your library is empty": "Kitaplığınız boş"
+  }
+}

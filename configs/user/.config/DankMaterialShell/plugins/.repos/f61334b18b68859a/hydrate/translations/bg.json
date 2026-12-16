@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "Поведение"
+  },
+  "Daily Target": {
+    "Daily Target": "Дневна цел"
+  },
+  "Display Mode": {
+    "Display Mode": "Режим на показване"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "Пълен (записан/цел)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "Колко често иконата се измества, за да ви напомни да пиете."
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "Цели за хидратация"
+  },
+  "Icon Only": {
+    "Icon Only": "Само икона"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "Само регистрирани"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "Процент"
+  },
+  "Progress Bar": {
+    "Progress Bar": "Лента за напредък"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "Интервал за напомняне"
+  },
+  "Reset Progress": {
+    "Reset Progress": "Нулиране на напредъка"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "Текст + лента"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "мин"
+  },
+  "ml": {
+    "ml": "мл"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "1h 5m 10s": {
+    "1h 5m 10s": "1 час 5 минут 10 секунд"
+  },
+  "5m 10s": {
+    "5m 10s": "5 минут 10 секунд"
+  },
+  "All files": {
+    "All files": ""
+  },
+  "Audio files": {
+    "Audio files": ""
+  },
+  "Automatically Do Not Disturb": {
+    "Automatically Do Not Disturb": ""
+  },
+  "Behavior": {
+    "Behavior": "Поведение"
+  },
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
+  },
+  "Custom": {
+    "Custom": ""
+  },
+  "Custom Actions": {
+    "Custom Actions": "Пользовательские действия"
+  },
+  "Custom Command": {
+    "Custom Command": ""
+  },
+  "Custom Sound Path": {
+    "Custom Sound Path": "Пользовательский звуковой путь"
+  },
+  "Custom shell command...": {
+    "Custom shell command...": ""
+  },
+  "Display": {
+    "Display": "Отображать"
+  },
+  "Display Content": {
+    "Display Content": "Отображать контент"
+  },
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
+  },
+  "Hibernate": {
+    "Hibernate": "Спящий режим"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Icon Only": {
+    "Icon Only": "Только значок"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Lock": {
+    "Lock": ""
+  },
+  "Lock Screen": {
+    "Lock Screen": "Экран блокировки"
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
+  },
+  "None": {
+    "None": "Никто"
+  },
+  "Notification Body": {
+    "Notification Body": "Орган уведомления"
+  },
+  "Notification Title": {
+    "Notification Title": "Название уведомления"
+  },
+  "Notifications": {
+    "Notifications": "Уведомления"
+  },
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
+  },
+  "Power Off": {
+    "Power Off": "Выключить питание"
+  },
+  "Presets": {
+    "Presets": "Пресеты"
+  },
+  "Progress Bar": {
+    "Progress Bar": "Индикатор выполнения"
+  },
+  "Pulse Dot ✦": {
+    "Pulse Dot ✦": "Пульсирующая точка ✦"
+  },
+  "Quick Presets": {
+    "Quick Presets": ""
+  },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
+  "Reset to Ready": {
+    "Reset to Ready": "Сброс до готовности"
+  },
+  "Right-Click Quick Start": {
+    "Right-Click Quick Start": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Run Custom Shell Command": {
+    "Run Custom Shell Command": "Запустите пользовательскую команду оболочки"
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Select a preset or enter minutes": {
+    "Select a preset or enter minutes": "Выберите предустановку или введите минуты"
+  },
+  "Set": {
+    "Set": "Набор"
+  },
+  "Show 'When Done' Section": {
+    "Show 'When Done' Section": ""
+  },
+  "Show Desktop Notification": {
+    "Show Desktop Notification": "Показать уведомление на рабочем столе"
+  },
+  "Show Icon": {
+    "Show Icon": "Показать значок"
+  },
+  "Show Ready Placeholder": {
+    "Show Ready Placeholder": "Показать готовый заполнитель"
+  },
+  "Shutdown": {
+    "Shutdown": ""
+  },
+  "Sleep": {
+    "Sleep": ""
+  },
+  "Sound": {
+    "Sound": "Звук"
+  },
+  "Stay at Finished": {
+    "Stay at Finished": "Оставайтесь на готовом"
+  },
+  "Suspend": {
+    "Suspend": "Приостановить"
+  },
+  "Timeout!": {
+    "Timeout!": "Тайм-аут!"
+  },
+  "Timer": {
+    "Timer": "Таймер"
+  },
+  "Trigger System Action": {
+    "Trigger System Action": "Триггерное действие системы"
+  },
+  "Use System Notification Sound": {
+    "Use System Notification Sound": "Использовать звук системного уведомления"
+  },
+  "Use system's critical notification sound if no path is set.": {
+    "Use system's critical notification sound if no path is set.": "Используйте звуковой сигнал критического уведомления системы, если путь не указан."
+  },
+  "When Done": {
+    "When Done": "Когда будет готово"
+  },
+  "When Finished": {
+    "When Finished": "Когда закончите"
+  }
+}

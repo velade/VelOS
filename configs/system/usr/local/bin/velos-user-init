@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 支援由 OOBE (root) 以 --user <username> 直接呼叫，或由使用者首次登入自動觸發
+if [[ "${1:-}" == "--user" && -n "${2:-}" ]]; then
+    TARGET_USER="$2"
+    TARGET_HOME="/home/${TARGET_USER}"
+    [[ -d "$TARGET_HOME" ]] || exit 1
+else
+    if [[ -z "${HOME:-}" || ! -d "$HOME" || "${EUID:-$(id -u)}" -lt 1000 || -f "$HOME/.velos-initialized" ]]; then
+        exit 0
+    fi
+    TARGET_USER="${USER:-$(id -un)}"
+    TARGET_HOME="$HOME"
+fi
+
+mkdir -p "$TARGET_HOME"/{Desktop,Documents,Downloads,Music,Pictures,Public,Templates,Videos,Projects,Temp,Applications/ManagedAppimages}
+
+# 展開由 /etc/skel 繼承的 __VELOS_USER__ 佔位符
+for sub in .config .local .var .cache .zshrc .zprofile .zshenv .bash_profile .bashrc .gtkrc-2.0; do
+    if [[ -e "$TARGET_HOME/$sub" ]]; then
+        find "$TARGET_HOME/$sub" -type f \( -name "*.conf" -o -name "*.json" -o -name "*.jsonc" -o -name "*.kdl" -o -name "*.toml" -o -name "*.zsh*" -o -name "*.ini" -o -name "*.sh" -o -name "*.qml" -o -name "*.desktop" -o -name "*.theme" -o -name "keyfile" -o -name ".zshrc" -o -name ".zprofile" -o -name ".zshenv" -o -name ".bash_profile" -o -name ".bashrc" -o -name ".gtkrc-2.0" \) \
+            -exec sed -i "s|__VELOS_USER__|${TARGET_USER}|g" {} + 2>/dev/null || true
+    fi
+done
+
+# 修正符號連結目標路徑
+find "$TARGET_HOME" -maxdepth 6 -type l 2>/dev/null | while IFS= read -r lp; do
+    tgt=$(readlink "$lp")
+    new_tgt="${tgt//__VELOS_USER__/${TARGET_USER}}"
+    if [[ "$new_tgt" != "$tgt" ]]; then
+        ln -snf "$new_tgt" "$lp" 2>/dev/null || true
+    fi
+done
+
+if [[ -f "$TARGET_HOME/.config/velos-dconf/gearlever.ini" ]] && command -v dconf >/dev/null 2>&1; then
+    if [[ "$(id -u)" -eq 0 ]]; then
+        su - "$TARGET_USER" -c "dbus-run-session dconf load /it/mijorus/gearlever/ < ~/.config/velos-dconf/gearlever.ini" 2>/dev/null || true
+    else
+        sed "s|__VELOS_USER__|${TARGET_USER}|g" "$TARGET_HOME/.config/velos-dconf/gearlever.ini" | dconf load /it/mijorus/gearlever/ 2>/dev/null || true
+    fi
+fi
+
+touch "$TARGET_HOME/.velos-initialized"
+if [[ "$(id -u)" -eq 0 ]]; then
+    chown -R "${TARGET_USER}:${TARGET_USER}" "$TARGET_HOME"
+fi

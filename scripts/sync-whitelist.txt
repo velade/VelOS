@@ -1,0 +1,67 @@
+# === 根目錄 Dotfiles 與環境配置 (USER) ===
+USER:.fonts
+USER:.zshthemes
+USER:.bash_profile
+USER:.bashrc
+USER:.p10k.zsh
+USER:.zprofile
+USER:.zshrc
+USER:.zshenv
+USER:.gtkrc-2.0
+
+# === .local 本地資源與自訂腳本 (USER) ===
+USER:.local/bin
+USER:.local/share/dankcal
+USER:.local/share/fcitx5
+USER:.local/share/icons
+USER:.local/share/nwg-look
+
+# === .config 應用程式與桌面環境配置 (USER) ===
+USER:.config/autostart
+USER:.config/dankcal
+USER:.config/dfiles
+USER:.config/dms
+USER:.config/environment.d
+USER:.config/fcitx
+USER:.config/fcitx5
+USER:.config/fontconfig
+USER:.config/gtk-3.0
+USER:.config/gtk-4.0
+USER:.config/kitty
+USER:.config/Kvantum
+USER:.config/niri
+USER:.config/nwg-look
+USER:.config/qt5ct
+USER:.config/qt6ct
+USER:.config/wireplumber
+USER:.config/yazi
+USER:.config/mimeapps.list
+USER:.config/user-dirs.dirs
+USER:.config/user-dirs.locale
+USER:.config/matugen
+USER:.config/fastfetch
+USER:.config/neofetch
+
+# === 系統級配置 (SYS) ===
+SYS:etc/modprobe.d/tuned.conf
+SYS:etc/systemd/system/user.slice.d/memory-min.conf
+SYS:etc/systemd/system/user@.service.d/memory-min.conf
+SYS:etc/greetd/
+SYS:etc/linux-trackpad-driver/config.toml
+# === 補齊 DMS 擴展、Dux Dock 與 Gear Lever 配置 ===
+USER:.config/DankMaterialShell
+USER:.config/dux
+USER:.config/gearlever
+USER:.local/share/dms
+USER:.local/share/DankMaterialShell
+USER:.local/share/dux
+USER:.cache/dms/dms-colors.json
+USER:.local/share/gearlever
+USER:.var/app/it.mijorus.gearlever/config
+USER:.local/share/applications
+
+# === 開機動畫 (Plymouth) 與自訂 mkinitcpio Hook ===
+SYS:etc/mkinitcpio.conf
+SYS:etc/plymouth/plymouthd.conf
+SYS:etc/initcpio/hooks/quiet-init
+SYS:etc/initcpio/install/quiet-init

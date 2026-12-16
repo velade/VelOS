@@ -1,0 +1,280 @@
+# 📬 Dux Mail
+
+> **Triage your inbox, preserve your focus — for humans and AI agents alike.**  
+> A lightning-fast, keyboard-driven mail triage controller for Linux: unified multi-account inbox, local-first SQLite cache, distraction-free Markdown distiller, embedded rich attachment previewer, rich Markdown & HTML composition, and a built-in **Model Context Protocol (`dmail mcp`)** server. Ships as a **standalone desktop app** (`dmail` Go daemon + Quickshell UI) **and** an optional **Dux Shell / DankMaterialShell** bar plugin — powered by the same `dmail` daemon.
+
+<p align="center">
+  <img src="assets/desktop-screenshot.png" alt="Dux Mail triage window" width="820" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+</p>
+
+---
+
+## 🗂️ Three surfaces, one `dmail` daemon
+
+`dux-mail` (formerly `dankmail`) ships from this single repository:
+
+| Surface | What it is | Requires |
+|---|---|---|
+| **Dux Mail** (desktop app) | Standalone mail-triage desktop app: `dmail` daemon, CLI (`dmail list`, `dmail send`, …), and Quickshell UI. Works on any Wayland compositor or headlessly over SSH. | Go, Quickshell (UI optional) |
+| **Dux Mail** (Dux Shell plugin, id `dankmailUnread`) | Optional Dux Shell / DankMaterialShell bar widget (unread capsules, filterable account dots, Inbox/Starred/Drafts triage popout) connected to `dmail`. | Dux Shell ≥ 2.0 + `dux-mail` |
+| **`dmail mcp`** (MCP server) | Native JSON-RPC 2.0 `stdio` Model Context Protocol server exposing 32 mail tools to Claude Code, Gemini/Antigravity, Codex, OpenCode, and other local agents without browser automation or OAuth token exposure. | `dmail` binary |
+
+Plugin source lives in [`dms-plugin/`](dms-plugin). On Arch Linux, install `dux-mail` and optionally `dms-shell-plugin-dux-mail` (both transparently replace the former `dankmail` packages and migrate existing `~/.config/dankmail`, `~/.local/share/dankmail`, and keyring credentials automatically).
+
+---
+
+## ⚡ The Philosophy
+
+**Dux Mail** is **not a bloated mail client** — it is a **mail controller**.
+
+Modern email clients distract you with tracking pixels, remote scripts, and heavy webviews. Dux Mail is built to clear your inbox in seconds and get back to work:
+
+*   **Keyboard-driven flow:** Archive, delete, star, snooze, compose, and reply in milliseconds.
+*   **Safe incoming reader, rich outgoing mail:** Incoming HTML mail is distilled into clean, tracking-free Markdown; outgoing mail and drafts support **full Markdown** (headings, bold, italic, strikethrough, links, nested lists, blockquotes, inline & fenced code, horizontal dividers, and pipe tables) **and** sanitized custom **HTML** (`multipart/alternative` with automatic `text/plain` fallback).
+*   **Local-first speed:** Everything runs over a local SQLite cache with FTS5 trigram search. Operations apply optimistically and sync in the background with exponential backoff.
+*   **Headless & agent-ready:** Runs with or without a Wayland display (`dmail daemon` / `dmail mcp`), auto-starting on demand over SSH or inside CLI coding agents.
+
+---
+
+## ✨ Features at a Glance
+
+### 🚀 Local-First Sync & Full-History Search
+*   **Official Gmail API, Microsoft Graph API & Generic IMAP/SMTP:** First-class OAuth 2.0 PKCE desktop flows for Google and Outlook/Microsoft 365, plus IMAP/SMTP with STARTTLS/TLS.
+*   **Server-Side Full-History Search (`SearchRemote`):** Query local FTS5 cache instantly or search full remote history across **Gmail**, **Microsoft Graph**, and **IMAP** (`dmail mcp` `search_remote` or in-app history search).
+*   **Optimistic Operation Queue & Thread Freezing:** Actions apply locally at once; threads with pending operations stay frozen during sync so remote state never clobbers in-flight edits.
+
+### ✍️ Rich Markdown & HTML Drafts and Sending
+*   **Three Authoring Modes (`Markdown`, `HTML`, `Plain text`):** Switch seamlessly in `ComposeModal`, inline quick reply, CLI (`dmail send`), or MCP (`save_draft`, `send_email`, `reply_thread`, `forward_thread`).
+*   **Full Markdown Toolbar & Live Preview:** Insert headings, bold (`Ctrl+B`), italic (`Ctrl+I`), strikethrough, links (`Ctrl+K`), bulleted/numbered lists, quotes, inline/fenced code blocks, pipe tables, and horizontal dividers, then toggle **Preview** before sending or saving.
+*   **Sanitized Custom HTML:** Send enriched HTML layouts (`htmlBody` / `--html` / `--html-file`); dangerous tags (`<script>`, `<iframe>`, `<object>`, `<form>`), inline event handlers (`on*=`), and `javascript:` URLs are stripped automatically while preserving clean styling and generating a `text/plain` fallback part.
+*   **Synced Drafts:** Local and Gmail-synced drafts preserve their Markdown/HTML format mode and can be edited or sent in one click from the **Drafts** view.
+
+### 🛡️ Distraction-Free Triage & Safety Net
+*   **40-Second Undo Banner:** Destructive triage actions (Archive, Trash, Snooze, Spam) hold a 40-second undo window before flushing.
+*   **Built-In Rich Attachment Previewer:** Inspect PDFs, images, audio/video, Office documents, spreadsheets, slides, Markdown/HTML, and syntax-highlighted code right beside the email reader or in a full-window Large View — while still letting you open any attachment directly in an external app (`open_in_new`) or save it to disk (`download`) in one click.
+*   **Silent & Interactive Attachments:** Attachments fetch into a private temporary cache (`~/.cache/duxmail/attachments/`, `0600`), and AI agents can inspect metadata and UTF-8 text previews silently via `attachments.fetch`.
+*   **Dynamic Material 3 Theme & i18n:** Syncs live with Dux Shell colors and typography (`dms-colors.json`) and ships English (`en`), Spanish (`es`), and Brazilian Portuguese (`pt`) translations.
+
+---
+
+## 📎 Built-In Attachment Previewer
+
+Click any supported attachment chip in the reading pane to preview it immediately in a **resizable right-hand side panel** without leaving Dux Mail or downloading it into `~/Downloads`. Every attachment chip also keeps two one-click buttons right beside the filename:
+
+- **Click the chip:** Opens (or toggles) the embedded side preview panel. Unsupported binary formats open directly with your default external app.
+- **Open with external app (`open_in_new`):** Launches the attachment directly in your desktop default application from the temporary cache without saving a copy to your home folder.
+- **Save as… (`download`):** Opens the file picker to save a permanent copy wherever you choose.
+- **Expand to Large View (`open_in_full` / `F4`):** Opens a full-window modal overlay with extra room for multi-page PDFs, wide spreadsheets, slides, and media playback.
+- **Keyboard & resize ergonomics:** Drag the 6 px divider between the email reader and the side preview to resize the split; press `F4` to toggle Large View; press `Esc` to close the PDF/document find bar first, then Large View, then the side panel; switching threads automatically closes the preview.
+
+### Supported Formats
+
+| Category | Formats | Capabilities |
+|---|---|---|
+| **PDF** | `.pdf` | Multi-page viewer, zoom in/out/reset, outline/table of contents jump, and in-document text search (`QtQuick.Pdf`). |
+| **Images** | `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`, `.bmp`, … | Pan & zoom (`25%`–`800%`), 90° rotation, and animated GIF / animated WebP playback (`qt6-imageformats` for WebP). |
+| **Audio & Video** | `audio/*`, `video/*` (MP4, WebM, MKV, MP3, OGG, FLAC, WAV, …) | Play/pause, seek bar with timestamps, mute/volume, and video viewport (`QtMultimedia`). |
+| **Documents** | `.md`, `.markdown`, `.html`, `.htm`, `.xhtml`, `.docx`, `.odt`, `.ott`, `.rtf` | Headings, formatted inline runs, lists & GFM task lists, blockquotes, fenced code, tables, embedded images, navigable outline, and Markdown/HTML source toggle. |
+| **Spreadsheets & Tables** | `.xlsx`, `.xlsm`, `.ods`, `.csv`, `.tsv` | Multi-sheet tab selector, automatic delimiter detection, numeric column alignment, and paginated row windows (up to 256 columns / 2,000 rows per window). |
+| **Presentations** | `.pptx`, `.odp` | Slide-by-slide navigation, slide outline, structured text/tables/images, and collapsible speaker notes. |
+| **Plain Text & Code** | `text/*`, JSON, YAML, TOML, XML, JS/TS, Python, Go, Shell, SQL, INI, PEM/PGP, … | Line-numbered, line-paginated viewer with optional syntax highlighting (`org.kde.syntaxhighlighting`) and automatic binary detection. |
+
+### Privacy, Safety & Zero Extra Go Dependencies
+
+- **Local-only parsing in Go stdlib:** Office archives (`.docx`, `.odt`, `.xlsx`, `.ods`, `.pptx`, `.odp`), RTF, Markdown, HTML, CSV/TSV, and text pagination are parsed inside `dmail` (`core/internal/previewdoc`) with **zero external Go dependencies** and no external converter processes.
+- **Hardened against malicious attachments:** Strictly bounded reads (2 MiB document cap, 64 MiB ZIP/decompression cap, 4,096 entry cap, 32 embedded image cap), regular-file checks, HTML sanitization (blocks `<script>`, `<iframe>`, `on*=` handlers, and non-`http`/`https`/`mailto` URLs), and remote image/asset blocking so previewing an HTML or Office attachment never leaks tracking pixels or phones home.
+- **Graceful optional Qt6 modules:** PDF (`QtQuick.Pdf`), audio/video (`QtMultimedia`), and code syntax highlighting (`org.kde.syntaxhighlighting`) are detected dynamically at runtime. If an optional Qt6 module is not installed, Dux Mail never crashes — it simply shows a clear notice with the one-click **Open with app** fallback.
+- **Daemon IPC endpoints:** Exposed over `$XDG_RUNTIME_DIR/duxmail.sock` via `attachments.previewText` and `attachments.previewRich` (supporting both cached local paths and on-demand provider fetch into `0600` cache files).
+
+---
+
+## 🤖 AI Agents & MCP Server (`dmail mcp`)
+
+`dmail mcp` exposes your configured mailboxes over standard `stdio` JSON-RPC 2.0 without opening a browser or exposing OAuth tokens/passwords to the LLM context. If the daemon is not running (for example in a headless SSH session), `dmail mcp` starts it automatically without launching Quickshell.
+
+### Permission Modes
+
+| Flag | Allowed capabilities |
+|---|---|
+| `--mode full` *(default)* | All 32 tools: read, local & remote search, attachment fetch/save, triage (archive/read/star/snooze/spam/trash), labels (list, apply, create, rename/recolor, delete), drafts, and direct `send_email` / `reply_thread` / `forward_thread`. |
+| `--mode draft` | Read, search, attachments, non-destructive triage, applying/removing labels (`label_threads`), and creating/updating/deleting drafts (blocks direct sending, trashing, and creating/renaming/deleting labels). |
+| `--mode draft-strict` | Read, search, attachments, and creating/updating drafts only (blocks triage mutations, draft deletion, and sending). |
+| `--mode readonly` | Read, list, local/remote search, contacts, and attachment inspection only. |
+
+Label tools (Gmail accounts): `list_labels` (every mode), `label_threads` (`draft` and `full`), and `create_label`, `update_label`, `delete_label` (`full` only; deleting a label is irreversible and removes it from every thread, but never deletes mail). `list_threads` and `search_mail` accept a `label` argument (name or ID) and return each thread's `labelNames`.
+
+All message bodies, snippets, and text attachment previews returned to agents are wrapped in `<untrusted_email_content>` / `<untrusted_attachment_content>` boundaries to mitigate indirect prompt injection.
+
+### Account Setup vs. Gmail MCP (Two Separate Google OAuth Clients)
+
+Because Google's **Workspace AI Tools Addendum** (effective **February 1, 2027**) prohibits wrapping Gmail REST API or IMAP responses for LLMs, Dux Mail separates **human mail** from **Gmail AI-agent MCP** across two distinct OAuth Desktop clients:
+
+| Use case | Which client(s) | How to configure |
+|---|---|---|
+| **Desktop mail, DMS bar & human CLI only** | **Client 1 only** (*Desktop Mail*, AI-agent box **unchecked**) | In-app **Add account** wizard or `dmail account setup google` → `dmail account add google` ([`docs/gmail-setup.md`](docs/gmail-setup.md)) |
+| **Desktop mail + AI agents (`dmail mcp`)** | **Both Client 1 and Client 2** (2 separate Desktop clients) | **Client 1** for desktop mail **plus** **Client 2** (*AI-powered agent* **checked**, `gmailmcp.googleapis.com`) via `dmail mcp auth setup` + `dmail mcp auth login` |
+| **Headless MCP server only (`--no-daemon`)** | **Client 2 only** | `dmail mcp auth setup` + `dmail mcp auth login --no-browser` → run `dmail mcp --mode draft --gmail-endpoint v1self --no-daemon` |
+| **Microsoft Graph & IMAP/SMTP** | Normal account config only | Add via **Add account** or `dmail account add`; works in `dmail mcp` automatically with no extra Google OAuth client |
+
+> **One Google Cloud project works for both:** You can create **Client 1** and **Client 2** in the same Google Cloud project. Keep Cloud Billing **disabled** to stay on Google's free **Standard Tier** (5,000 MCP requests/day starting April 1, 2027), set Audience to **External → Publish app** (leave App logo empty to avoid verification and 7-day refresh-token expiry), and inspect live status anytime inside the app under **Settings → AI / MCP**.
+
+**1. Desktop mail setup (Client 1 — regular Desktop OAuth client):**
+```bash
+dmail account setup google --client-json ~/Downloads/desktop_client_secret.json
+dmail account add google
+```
+
+**2. AI-agent MCP setup (Client 2 — “Use this client for an AI-powered agent” checked):**
+```bash
+# Enable gmailmcp.googleapis.com and add openid + userinfo.email + gmail.modify + gmail.labels (+ gmail.send)
+dmail mcp auth setup --client-json ~/Downloads/agent_client_secret.json
+dmail mcp auth login   # once per Gmail account (pass --no-browser on headless/SSH hosts)
+dmail mcp auth status
+dmail mcp auth test
+```
+
+Run `dmail mcp auth guide` or see [`docs/gmail-setup.md`](docs/gmail-setup.md) and [`docs/gmail-mcp-setup.md`](docs/gmail-mcp-setup.md) for the full Google Cloud walkthrough.
+
+### Agent Configuration Examples
+
+**Claude Code (`~/.claude.json` or `claude mcp add`):**
+```bash
+claude mcp add --scope user dux-mail -- dmail mcp
+```
+
+**Gemini CLI / Antigravity (`mcp_config.json` / `settings.json`):**
+```json
+{
+  "mcpServers": {
+    "dux-mail": {
+      "command": "dmail",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+**Codex (`~/.codex/config.toml`):**
+```toml
+[mcp_servers.dux-mail]
+command = "dmail"
+args = ["mcp"]
+```
+
+**OpenCode (`~/.config/opencode/opencode.json`):**
+```json
+{
+  "mcp": {
+    "dux-mail": {
+      "type": "local",
+      "command": ["dmail", "mcp"],
+      "enabled": true
+    }
+  }
+}
+```
+
+---
+
+## 🛠️ CLI & IPC Scripting
+
+`dmail` communicates over `$XDG_RUNTIME_DIR/duxmail.sock` (with a `$XDG_RUNTIME_DIR/dankmail.sock` compatibility symlink):
+
+```bash
+# Toggle the triage window from a compositor keybinding (Niri / Hyprland / Sway)
+dmail toggle
+
+# Query unread threads as JSON
+dmail list --unread --json
+
+# Send a rich Markdown or HTML email from the terminal or scripts
+dmail send --to team@example.org --subject "Weekly status" --body-file status.md
+dmail send --to client@example.org --subject "Invoice" --html-file invoice.html --attach invoice.pdf
+
+# Trigger a manual sync across all accounts
+dmail sync
+
+# Labels (Gmail accounts): list, create/rename/recolor/delete, apply to threads
+dmail label list
+dmail label create "Auto/Compras" --color "#16a765:#ffffff"
+dmail label rename "Auto/Compras" "Auto/Shopping"
+dmail label color "Auto/Shopping" none
+dmail label add "Auto/Shopping" 1042 1043
+dmail label remove "Auto/Shopping" 1043
+dmail label delete "Auto/Shopping"     # asks first; --yes to skip. Mail is never deleted.
+```
+
+---
+
+## 📦 Installation
+
+> **Installing only the Dux Shell plugin?** The bar widget is only a frontend over `dmail`'s local socket (`$XDG_RUNTIME_DIR/duxmail.sock`) — it cannot sync mail by itself. Install **`dux-mail`** first (via AUR or from source below) and start `systemctl --user enable --now dmail`. A built-in startup check will notify you if `dmail` is missing.
+
+### Dependencies
+
+- **Runtime (`dmail` + desktop UI):** `quickshell`, `xdg-utils`, `desktop-file-utils`, and optionally `gnome-keyring` (or another Secret Service provider; falls back to `0600` local files if unavailable).
+- **Optional runtime packages for enhanced attachment previews (Arch Linux package names):**
+  - `qt6-webengine` — in-app multi-page PDF viewer with outline & text search (`QtQuick.Pdf`).
+  - `qt6-multimedia` — in-app audio and video attachment playback (`QtMultimedia`).
+  - `syntax-highlighting` — syntax-highlighted code attachment previews (`org.kde.syntaxhighlighting`).
+  - `qt6-imageformats` — animated WebP and additional image format previews.
+  *(Documents, spreadsheets, slides, Markdown, HTML, PNG/JPEG/GIF/SVG images, and plain text work out of the box with no extra dependencies.)*
+- **Building from source:** **Go ≥ 1.25**, `git`, and `make`.
+- **Optional headless CLI helpers (AUR packages install these automatically as needed):** `systemctl --user` for background daemon startup.
+
+### Arch Linux (AUR)
+
+```bash
+# Stable release (automatically replaces legacy dankmail)
+paru -S dux-mail
+systemctl --user enable --now dmail
+
+# Git version
+paru -S dux-mail-git
+systemctl --user enable --now dmail
+
+# Optional Dux Shell / DankMaterialShell bar companion
+paru -S dms-shell-plugin-dux-mail
+```
+
+Enable **Dux Mail** (id `dankmailUnread`) in DMS Settings → Plugins and add it to the bar. Existing user copies in `~/.config/DankMaterialShell/plugins/dankmailUnread` take precedence over `/etc/xdg/quickshell/dms-plugins/dankmailUnread`.
+
+### From Source
+
+Requires **Go ≥ 1.25** and (for the desktop UI) [Quickshell](https://quickshell.org):
+
+```bash
+git clone https://github.com/arqueon/dux-mail && cd dux-mail
+make build
+make install PREFIX=~/.local
+make install-systemd PREFIX=~/.local
+systemctl --user enable --now dmail
+
+# Optional: Dux Shell / DankMaterialShell bar companion
+make install-dms-plugin
+```
+
+---
+
+## 🔑 Account Setup
+
+Public source and AUR builds intentionally ship **without** pre-embedded Google/Microsoft OAuth client credentials (Google treats `gmail.modify` as a restricted scope with per-project quota and verification rules). Each user sets up their own free Desktop OAuth client **once per machine** using the guided in-app wizard or CLI; Dux Mail saves that reusable client in your system keyring so every additional account connects in one click:
+
+*   **Gmail**: Uses two separate free Desktop OAuth clients when you use both surfaces: **Client 1 (human desktop mail)** leaves *"Use this client for an AI-powered agent"* unchecked — open Dux Mail → Add account → Gmail → follow the guided setup (or run `dmail account setup google --client-json client_secret.json` + `dmail account add google`), requesting only `gmail.modify`, `gmail.send`, `contacts.readonly`, and `contacts.other.readonly` (never `mail.google.com`). **Client 2 (`dmail mcp` AI agents)** requires a second Desktop client with *"Use this client for an AI-powered agent"* checked (`dmail mcp auth guide`, configured via `dmail mcp auth setup` + `dmail mcp auth login`). See [docs/gmail-setup.md](docs/gmail-setup.md) and [docs/gmail-mcp-setup.md](docs/gmail-mcp-setup.md).
+*   **Microsoft / Outlook 365**: Choose Add account → Outlook / Microsoft 365 → paste your public Desktop Application (client) ID once (or `dmail account setup microsoft --client-id <azure-client-uuid>` + `dmail account add microsoft`). Uses Microsoft Graph OAuth 2.0 PKCE (`Mail.ReadWrite`, `Mail.Send`, `User.Read`, `offline_access`) with no stored password or client secret.
+*   **Generic IMAP + SMTP**: Fastmail, iCloud, Yahoo, Proton Mail Bridge, or custom IMAP/SMTP servers (`dmail account add imap`), storing credentials in your system keyring.
+
+---
+
+## 📚 Additional Documentation
+
+*   [Architecture & sync invariants](docs/architecture.md)
+*   [Gmail OAuth setup guide](docs/gmail-setup.md) & [quota pacing](docs/gmail-sync-limits.md)
+*   [Official Gmail MCP setup (dual OAuth client)](docs/gmail-mcp-setup.md)
+*   [Local FTS5 & remote search](docs/search.md)
+*   [Dux Shell / DMS bar companion guide](dms-plugin/README.md)
+
+## 📜 License
+
+Distributed under the **GPL-3.0-or-later** license. See [LICENSE](LICENSE) for details.  
+UI components incorporate MIT-licensed infrastructure adapted from `dankcalendar` (Avenge Media LLC), preserved in [`quickshell/NOTICE`](quickshell/NOTICE).

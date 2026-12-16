@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .split-rev {
+      flex-direction: row;
+      align-items: center;
+      gap: 22px;
+    }
+    .media-col { flex: 1.1; height: 100%; }
+    .text-col { flex: 1; min-width: 0; }
+    .kbd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .kbd-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ebedf7;
+      font-size: 13.5px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .kbd-item span {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: #5b6270;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide split-rev">
+    <div class="media-col">
+      <div class="media-frame">
+        <img class="tilt-left" src="assets/2.png" alt="快捷鍵總覽" />
+      </div>
+    </div>
+    <div class="text-col">
+      <p class="eyebrow" style="color: #355a92;">KEYBINDINGS READY</p>
+      <h1 data-i18n="s04_title">豐富預設按鍵綁定，常用功能一鍵直達</h1>
+      <p class="lead" data-i18n="s04_lead">
+        不必自己從頭寫設定檔，我們已經為您規劃好順手實用的快速鍵組合。不論工作還是日常瀏覽，雙手不離鍵盤就能流暢掌控全局。
+      </p>
+      <div class="kbd-grid">
+        <div class="kbd-item" data-i18n-html="s04_k1">瀏覽器<span>一鍵開啟網頁視窗</span></div>
+        <div class="kbd-item" data-i18n-html="s04_k2">終端機<span>即時喚出命令面板</span></div>
+        <div class="kbd-item" data-i18n-html="s04_k3">檔案管理器<span>快速瀏覽本機檔案</span></div>
+        <div class="kbd-item" data-i18n-html="s04_k4">AI 助手<span>隨時喚起智慧輔助</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+</html>

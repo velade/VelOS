@@ -1,0 +1,50 @@
+{
+    "Device Batteries": {
+        "Device Batteries": "Geräteakkus"
+    },
+    "%1: battery low": {
+        "%1: battery low": "%1: Akku schwach"
+    },
+    "%1 % left – please charge.": {
+        "%1 % left – please charge.": "Noch %1 % – bitte laden."
+    },
+    "No devices with a battery level found": {
+        "No devices with a battery level found": "Keine Geräte mit Akkustand gefunden"
+    },
+    "Low battery warning": {
+        "Low battery warning": "Warnung bei schwachem Akku"
+    },
+    "Desktop notification": {
+        "Desktop notification": "Desktop-Benachrichtigung"
+    },
+    "Refresh interval": {
+        "Refresh interval": "Abfrage-Intervall"
+    },
+    "30 seconds": {
+        "30 seconds": "30 Sekunden"
+    },
+    "1 minute": {
+        "1 minute": "1 Minute"
+    },
+    "5 minutes": {
+        "5 minutes": "5 Minuten"
+    },
+    "Warn once per device at or below this level; the bar turns orange, red at 10 % or less": {
+        "Warn once per device at or below this level; the bar turns orange, red at 10 % or less": "Einmal je Gerät warnen, wenn der Akku auf diesen Stand oder darunter fällt; die Anzeige wird orange, bei 10 % oder weniger rot"
+    },
+    "Send a desktop notification when a device runs low": {
+        "Send a desktop notification when a device runs low": "Desktop-Benachrichtigung schicken, wenn ein Akku schwach wird"
+    },
+    "A Razer device is plugged in, but the OpenRazer kernel driver is not loaded – rebuild or load the openrazer driver for the running kernel.": {
+        "A Razer device is plugged in, but the OpenRazer kernel driver is not loaded – rebuild or load the openrazer driver for the running kernel.": "Ein Razer-Gerät ist angeschlossen, aber der OpenRazer-Kerneltreiber ist nicht geladen – den openrazer-Treiber für den laufenden Kernel neu bauen oder laden."
+    },
+    "The OpenRazer driver is loaded, but openrazer-daemon does not answer – start it.": {
+        "The OpenRazer driver is loaded, but openrazer-daemon does not answer – start it.": "Der OpenRazer-Treiber ist geladen, aber openrazer-daemon antwortet nicht – bitte starten."
+    },
+    "Battery level unavailable": {
+        "Battery level unavailable": "Akkustand nicht verfügbar"
+    },
+    "How often Razer, headset and BlueFerry levels are read (UPower devices update live)": {
+        "How often Razer, headset and BlueFerry levels are read (UPower devices update live)": "Wie oft Razer-, Headset- und BlueFerry-Akkus gelesen werden (UPower-Geräte aktualisieren sich sofort)"
+    }
+}

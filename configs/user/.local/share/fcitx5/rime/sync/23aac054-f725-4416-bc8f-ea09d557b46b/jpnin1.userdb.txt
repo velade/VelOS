@@ -1,0 +1,9 @@
+# Rime user dictionary
+#@/db_name	jpnin1
+#@/db_type	userdb
+#@/rime_version	1.17.0
+#@/tick	3
+#@/user_id	23aac054-f725-4416-bc8f-ea09d557b46b
+ga, 	が	c=1 d=1 t=3
+no, 	の	c=1 d=1 t=3
+ru, 	る	c=1 d=1 t=3

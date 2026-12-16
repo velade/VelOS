@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "行動"
+  },
+  "Daily Target": {
+    "Daily Target": "毎日の目標"
+  },
+  "Display Mode": {
+    "Display Mode": "表示モード"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "フル (記録/目標)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "アイコンが変化して飲酒を促す頻度。"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "水分補給の目標"
+  },
+  "Icon Only": {
+    "Icon Only": "アイコンのみ"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "ログのみ"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "パーセンテージ"
+  },
+  "Progress Bar": {
+    "Progress Bar": "プログレスバー"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "リマインダー間隔"
+  },
+  "Reset Progress": {
+    "Reset Progress": "進行状況をリセットする"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "テキスト + バー"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "分"
+  },
+  "ml": {
+    "ml": "ミリリットル"
+  }
+}

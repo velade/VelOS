@@ -1,0 +1,11 @@
+[Unit]
+Description=VelOS First-Boot DMS Icon Theme Initialization
+After=dms.service
+Wants=dms.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/velos-firstboot-dms.sh
+
+[Install]
+WantedBy=default.target

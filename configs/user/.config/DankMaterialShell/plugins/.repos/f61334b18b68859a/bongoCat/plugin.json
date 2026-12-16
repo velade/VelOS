@@ -1,0 +1,25 @@
+{
+  "id": "bongoCat",
+  "name": "Bongo Cat",
+  "description": "A reactive Bongo Cat that taps along with your typing",
+  "version": "2.6.3",
+  "requires_dms": ">=2.0.0",
+  "license": "MIT",
+  "author": "Loc Huynh",
+  "icon": "pets",
+  "type": "composite",
+  "capabilities": [
+    "dankbar-widget",
+    "desktop-widget"
+  ],
+  "components": {
+    "widget": "./BongoWidget.qml",
+    "desktop": "./BongoDesktopWidget.qml"
+  },
+  "settings": "./BongoSettings.qml",
+  "permissions": [
+    "settings_read",
+    "settings_write",
+    "process"
+  ]
+}

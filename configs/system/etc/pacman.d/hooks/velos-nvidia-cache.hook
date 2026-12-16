@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Upgrade
+Operation = Install
+Type = Package
+Target = nvidia-open-dkms
+Target = nvidia-utils
+
+[Action]
+Description = 同步更新 VelOS 離線 NVIDIA 驅動快取...
+When = PostTransaction
+Exec = /usr/bin/bash -c 'mkdir -p /var/lib/velos/nvidia-cache/nvidia-open && rm -f /var/lib/velos/nvidia-cache/nvidia-open/*.pkg.tar.zst && ls -t /var/cache/pacman/pkg/nvidia-open-dkms-*.pkg.tar.zst 2>/dev/null | head -n1 | xargs -r -I{} cp -f {} /var/lib/velos/nvidia-cache/nvidia-open/ && ls -t /var/cache/pacman/pkg/nvidia-utils-*.pkg.tar.zst 2>/dev/null | head -n1 | xargs -r -I{} cp -f {} /var/lib/velos/nvidia-cache/nvidia-open/'

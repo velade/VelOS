@@ -1,0 +1,176 @@
+{
+  "1h 5m 10s": {
+    "1h 5m 10s": ""
+  },
+  "5m 10s": {
+    "5m 10s": ""
+  },
+  "All files": {
+    "All files": ""
+  },
+  "Audio files": {
+    "Audio files": ""
+  },
+  "Automatically Do Not Disturb": {
+    "Automatically Do Not Disturb": ""
+  },
+  "Behavior": {
+    "Behavior": ""
+  },
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
+  },
+  "Custom": {
+    "Custom": ""
+  },
+  "Custom Actions": {
+    "Custom Actions": ""
+  },
+  "Custom Command": {
+    "Custom Command": ""
+  },
+  "Custom Sound Path": {
+    "Custom Sound Path": ""
+  },
+  "Custom shell command...": {
+    "Custom shell command...": ""
+  },
+  "Display": {
+    "Display": ""
+  },
+  "Display Content": {
+    "Display Content": ""
+  },
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
+  },
+  "Hibernate": {
+    "Hibernate": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Icon Only": {
+    "Icon Only": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Lock": {
+    "Lock": ""
+  },
+  "Lock Screen": {
+    "Lock Screen": ""
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
+  },
+  "None": {
+    "None": ""
+  },
+  "Notification Body": {
+    "Notification Body": ""
+  },
+  "Notification Title": {
+    "Notification Title": ""
+  },
+  "Notifications": {
+    "Notifications": ""
+  },
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
+  },
+  "Power Off": {
+    "Power Off": ""
+  },
+  "Presets": {
+    "Presets": ""
+  },
+  "Progress Bar": {
+    "Progress Bar": ""
+  },
+  "Pulse Dot ✦": {
+    "Pulse Dot ✦": ""
+  },
+  "Quick Presets": {
+    "Quick Presets": ""
+  },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
+  "Reset to Ready": {
+    "Reset to Ready": ""
+  },
+  "Right-Click Quick Start": {
+    "Right-Click Quick Start": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Run Custom Shell Command": {
+    "Run Custom Shell Command": ""
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Select a preset or enter minutes": {
+    "Select a preset or enter minutes": ""
+  },
+  "Set": {
+    "Set": ""
+  },
+  "Show 'When Done' Section": {
+    "Show 'When Done' Section": ""
+  },
+  "Show Desktop Notification": {
+    "Show Desktop Notification": ""
+  },
+  "Show Icon": {
+    "Show Icon": ""
+  },
+  "Show Ready Placeholder": {
+    "Show Ready Placeholder": ""
+  },
+  "Shutdown": {
+    "Shutdown": ""
+  },
+  "Sleep": {
+    "Sleep": ""
+  },
+  "Sound": {
+    "Sound": ""
+  },
+  "Stay at Finished": {
+    "Stay at Finished": ""
+  },
+  "Suspend": {
+    "Suspend": ""
+  },
+  "Timeout!": {
+    "Timeout!": ""
+  },
+  "Timer": {
+    "Timer": ""
+  },
+  "Trigger System Action": {
+    "Trigger System Action": ""
+  },
+  "Use System Notification Sound": {
+    "Use System Notification Sound": ""
+  },
+  "Use system's critical notification sound if no path is set.": {
+    "Use system's critical notification sound if no path is set.": ""
+  },
+  "When Done": {
+    "When Done": ""
+  },
+  "When Finished": {
+    "When Finished": ""
+  }
+}

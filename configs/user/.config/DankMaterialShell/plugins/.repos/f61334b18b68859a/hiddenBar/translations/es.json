@@ -1,0 +1,260 @@
+{
+  "0 = hide all.": {
+    "0 = hide all.": ""
+  },
+  "Allow triggering expansion by hovering over the area where icons are hidden.": {
+    "Allow triggering expansion by hovering over the area where icons are hidden.": "Permita activar la expansión al pasar el cursor sobre el área donde están ocultos los íconos."
+  },
+  "Animate collapse": {
+    "Animate collapse": ""
+  },
+  "Animation duration": {
+    "Animation duration": ""
+  },
+  "App Launcher": {
+    "App Launcher": ""
+  },
+  "Apps Dock": {
+    "Apps Dock": ""
+  },
+  "Auto": {
+    "Auto": ""
+  },
+  "Auto-collapse": {
+    "Auto-collapse": "Colapso automático"
+  },
+  "Auto-expand on hover": {
+    "Auto-expand on hover": "Expandir automáticamente al pasar el mouse"
+  },
+  "Auto: all eligible. Blacklist: all except picked. Whitelist: picked only.": {
+    "Auto: all eligible. Blacklist: all except picked. Whitelist: picked only.": ""
+  },
+  "Battery": {
+    "Battery": ""
+  },
+  "Blacklist": {
+    "Blacklist": ""
+  },
+  "CPU Temperature": {
+    "CPU Temperature": ""
+  },
+  "CPU Usage": {
+    "CPU Usage": ""
+  },
+  "Caps Lock Indicator": {
+    "Caps Lock Indicator": ""
+  },
+  "Clipboard Manager": {
+    "Clipboard Manager": ""
+  },
+  "Clock": {
+    "Clock": ""
+  },
+  "Collapse Area": {
+    "Collapse Area": ""
+  },
+  "Collapse delay": {
+    "Collapse delay": "Retraso de colapso"
+  },
+  "Color Picker": {
+    "Color Picker": ""
+  },
+  "Control Center": {
+    "Control Center": ""
+  },
+  "Disk Usage": {
+    "Disk Usage": ""
+  },
+  "Expand Area": {
+    "Expand Area": ""
+  },
+  "Expansion": {
+    "Expansion": ""
+  },
+  "Extended trigger area": {
+    "Extended trigger area": "Área de activación extendida"
+  },
+  "Focused Window": {
+    "Focused Window": ""
+  },
+  "GPU Temperature": {
+    "GPU Temperature": ""
+  },
+  "Grid": {
+    "Grid": ""
+  },
+  "Hide icon pill when collapsed": {
+    "Hide icon pill when collapsed": ""
+  },
+  "Hide icon pill when expanded": {
+    "Hide icon pill when expanded": ""
+  },
+  "Horizontal Row": {
+    "Horizontal Row": ""
+  },
+  "Hover": {
+    "Hover": ""
+  },
+  "Hover delay": {
+    "Hover delay": "Retraso de desplazamiento"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": ""
+  },
+  "Idle Inhibitor": {
+    "Idle Inhibitor": ""
+  },
+  "Inline mode detects newly added status bar widgets automatically. Popout Overflow changes require restarting DankMaterialShell ('dms restart').": {
+    "Inline mode detects newly added status bar widgets automatically. Popout Overflow changes require restarting DankMaterialShell ('dms restart').": ""
+  },
+  "Keep Clock": {
+    "Keep Clock": "Mantener el reloj"
+  },
+  "Keep System Tray": {
+    "Keep System Tray": "Mantener la bandeja del sistema"
+  },
+  "Keyboard Layout Name": {
+    "Keyboard Layout Name": ""
+  },
+  "Layout": {
+    "Layout": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Manually toggle the expanded state of the hidden bar.": {
+    "Manually toggle the expanded state of the hidden bar.": ""
+  },
+  "Max hidden widgets": {
+    "Max hidden widgets": "Máximo de widgets ocultos"
+  },
+  "Media Controls": {
+    "Media Controls": ""
+  },
+  "Memory Usage": {
+    "Memory Usage": ""
+  },
+  "Network Speed Monitor": {
+    "Network Speed Monitor": ""
+  },
+  "Never hide these widgets:": {
+    "Never hide these widgets:": ""
+  },
+  "No manageable widgets detected yet. Add widgets to the bar, then run 'dms restart'.": {
+    "No manageable widgets detected yet. Add widgets to the bar, then run 'dms restart'.": ""
+  },
+  "Notepad": {
+    "Notepad": ""
+  },
+  "Notification Center": {
+    "Notification Center": ""
+  },
+  "Only hide these widgets:": {
+    "Only hide these widgets:": ""
+  },
+  "Perpendicular to the bar.": {
+    "Perpendicular to the bar.": ""
+  },
+  "Pin Expansion": {
+    "Pin Expansion": ""
+  },
+  "Pin the expanded area to prevent auto-collapse.": {
+    "Pin the expanded area to prevent auto-collapse.": ""
+  },
+  "Popout Layout": {
+    "Popout Layout": ""
+  },
+  "Popout height adjustment": {
+    "Popout height adjustment": ""
+  },
+  "Popout width adjustment": {
+    "Popout width adjustment": ""
+  },
+  "Power": {
+    "Power": ""
+  },
+  "Privacy Indicator": {
+    "Privacy Indicator": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Running Apps": {
+    "Running Apps": ""
+  },
+  "Separator": {
+    "Separator": ""
+  },
+  "Shift trigger zone along the bar (+ right/down, - left/up).": {
+    "Shift trigger zone along the bar (+ right/down, - left/up).": ""
+  },
+  "Shift trigger zone perpendicular to the bar (+ down/right, - up/left).": {
+    "Shift trigger zone perpendicular to the bar (+ down/right, - up/left).": ""
+  },
+  "Show hidden widgets in a popout instead of expanding the bar.": {
+    "Show hidden widgets in a popout instead of expanding the bar.": ""
+  },
+  "Show region preview": {
+    "Show region preview": "Mostrar vista previa de la región"
+  },
+  "Spacer": {
+    "Spacer": ""
+  },
+  "Start expanded": {
+    "Start expanded": "Empezar ampliado"
+  },
+  "System Tray": {
+    "System Tray": ""
+  },
+  "System Update": {
+    "System Update": ""
+  },
+  "Temporarily expand the hidden area from the icon or trigger zone.": {
+    "Temporarily expand the hidden area from the icon or trigger zone.": ""
+  },
+  "Toggle Expansion": {
+    "Toggle Expansion": ""
+  },
+  "Trigger Zone": {
+    "Trigger Zone": "Zona de activación"
+  },
+  "Trigger area X offset": {
+    "Trigger area X offset": ""
+  },
+  "Trigger area Y offset": {
+    "Trigger area Y offset": ""
+  },
+  "Trigger area height adjustment": {
+    "Trigger area height adjustment": ""
+  },
+  "Trigger area width adjustment": {
+    "Trigger area width adjustment": ""
+  },
+  "Unpin Expansion": {
+    "Unpin Expansion": ""
+  },
+  "Use Popout Overflow": {
+    "Use Popout Overflow": ""
+  },
+  "VPN": {
+    "VPN": ""
+  },
+  "Weather Widget": {
+    "Weather Widget": ""
+  },
+  "Whitelist": {
+    "Whitelist": ""
+  },
+  "Widget Control": {
+    "Widget Control": ""
+  },
+  "Widget selection": {
+    "Widget selection": ""
+  },
+  "Workspace Switcher": {
+    "Workspace Switcher": ""
+  }
+}

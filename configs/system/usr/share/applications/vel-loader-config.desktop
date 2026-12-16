@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=VelLoader 啟動設定
+Name[en]=VelLoader Startup Config
+Comment=管理登入與開機自啟動任務、Splash 載入與執行階段配置
+Exec=sh -c "exec qs -p ~/.config/niri/scripts/VelLoaderConfig.qml"
+Icon=preferences-system
+Terminal=false
+Categories=Settings;
+Keywords=VelLoader;startup;autostart;boot;啟動;自啟動;

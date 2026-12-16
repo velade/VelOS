@@ -1,0 +1,128 @@
+{
+  "isLightMode": true,
+  "wallpaperPath": "/usr/share/backgrounds/velos/default.jpg",
+  "weatherLocation": "",
+  "weatherCoordinates": "",
+  "desktopWidgetInstancePositions": {
+    "lock_clock": {
+      "_synced": {
+        "x": 0,
+        "y": -0.14814814814814814,
+        "anchorX": "center",
+        "anchorY": "center",
+        "width": 360,
+        "height": 120
+      }
+    },
+    "lock_auth": {
+      "_synced": {
+        "x": 0,
+        "y": 0.022222222222222223,
+        "anchorX": "center",
+        "anchorY": "end"
+      }
+    },
+    "lock_notifications": {
+      "_synced": {
+        "x": 0,
+        "y": 0.022222222222222223,
+        "anchorX": "center"
+      }
+    },
+    "lw_1793171744170_gca3e8lth": {
+      "_synced": {
+        "x": 0,
+        "y": -0.07962962962962963,
+        "anchorX": "center",
+        "anchorY": "center"
+      }
+    }
+  },
+  "lockScreenAutoPositions": {
+    "eDP-1": {
+      "width": 1920,
+      "height": 1080,
+      "positions": {}
+    },
+    "DP-3": {
+      "width": 3072,
+      "height": 1728,
+      "positions": {}
+    }
+  },
+  "greeterAutoPositions": {
+    "eDP-1": {
+      "width": 1920,
+      "height": 1080,
+      "positions": {}
+    },
+    "DP-3": {
+      "width": 3072,
+      "height": 1728,
+      "positions": {}
+    }
+  },
+  "updaterNotifiedUnix": 1797277285,
+  "terminalOverride": "kitty",
+  "wallpaperTransition": "random",
+  "wallpaperCyclingEnabled": true,
+  "wallpaperCyclingVideoEnd": true,
+  "wallpaperFolders": [],
+  "themeModeAutoMode": "location",
+  "dockPins": {
+    "dock": [
+      "dev.duxlabs.files",
+      "google-chrome",
+      "youtube",
+      "youtube music",
+      "org.manjaro.pamac.manager"
+    ]
+  },
+  "hiddenTrayIds": [
+    "dank-calendar",
+    "gpu-screen-recorder-ui",
+    "dank-mail",
+    "dux-mail",
+    "nm-applet"
+  ],
+  "trayItemOrder": [
+    "Fcitx",
+    "TwinDesk_status_icon_1",
+    "mihomo-party_status_icon_1",
+    "dux-mail",
+    "nm-applet"
+  ],
+  "recentColors": [],
+  "recentWallpapers": [
+    "/home/__VELOS_USER__/Pictures/Wallpapers/019.jpeg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/040.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/002.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/014.jpg"
+  ],
+  "showThirdPartyPlugins": true,
+  "pluginBrowserInstalledFirst": true,
+  "lastPlayerIdentity": "Celluloid",
+  "notepadLastMode": "popout",
+  "niriOutputSettings": {
+    "HDMI-A-1": {
+      "disabled": null
+    },
+    "DP-3": {}
+  },
+  "activeConfigProfile": "profile_1795877189241_dljio06",
+  "activeDisplayProfile": {
+    "niri": "auto_201b32"
+  },
+  "activeDisplayProfileModes": {},
+  "lockScreenWidgetGridSettings": {
+    "eDP-1": {
+      "enabled": true
+    }
+  },
+  "islandFreePositions": {},
+  "iconFoldersPresent": true,
+  "launcherLastQuery": "",
+  "launcherQueryHistory": [],
+  "showConfigReloadToast": false,
+  "configVersion": 8
+}

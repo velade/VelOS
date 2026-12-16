@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "Hành vi"
+  },
+  "Daily Target": {
+    "Daily Target": "Mục tiêu hàng ngày"
+  },
+  "Display Mode": {
+    "Display Mode": "Chế độ hiển thị"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "Đầy đủ (Đã uống / Mục tiêu)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "Tần suất biểu tượng thay đổi để nhắc bạn uống nước."
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "Mục tiêu uống nước"
+  },
+  "Icon Only": {
+    "Icon Only": "Chỉ biểu tượng"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "Chỉ lượng đã uống"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "Phần trăm"
+  },
+  "Progress Bar": {
+    "Progress Bar": "Thanh tiến trình"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "Khoảng thời gian nhắc nhở"
+  },
+  "Reset Progress": {
+    "Reset Progress": "Đặt lại tiến trình"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "Văn bản + Thanh tiến trình"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "phút"
+  },
+  "ml": {
+    "ml": "ml"
+  }
+}

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube Music
+Comment=
+Exec=google-chrome-stable --app=https://music.youtube.com
+Icon=youtube-music-desktop-app

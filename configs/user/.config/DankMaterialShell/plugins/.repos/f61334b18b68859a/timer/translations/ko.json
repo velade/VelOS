@@ -1,0 +1,176 @@
+{
+  "1h 5m 10s": {
+    "1h 5m 10s": "1시간 5분 10초"
+  },
+  "5m 10s": {
+    "5m 10s": "5분 10초"
+  },
+  "All files": {
+    "All files": ""
+  },
+  "Audio files": {
+    "Audio files": ""
+  },
+  "Automatically Do Not Disturb": {
+    "Automatically Do Not Disturb": ""
+  },
+  "Behavior": {
+    "Behavior": "행동"
+  },
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
+  },
+  "Custom": {
+    "Custom": ""
+  },
+  "Custom Actions": {
+    "Custom Actions": "맞춤 작업"
+  },
+  "Custom Command": {
+    "Custom Command": ""
+  },
+  "Custom Sound Path": {
+    "Custom Sound Path": "사용자 정의 사운드 경로"
+  },
+  "Custom shell command...": {
+    "Custom shell command...": ""
+  },
+  "Display": {
+    "Display": "표시하다"
+  },
+  "Display Content": {
+    "Display Content": "표시 내용"
+  },
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
+  },
+  "Hibernate": {
+    "Hibernate": "최대 절전 모드"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Icon Only": {
+    "Icon Only": "아이콘만"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Lock": {
+    "Lock": ""
+  },
+  "Lock Screen": {
+    "Lock Screen": "잠금 화면"
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
+  },
+  "None": {
+    "None": "없음"
+  },
+  "Notification Body": {
+    "Notification Body": "통지 본문"
+  },
+  "Notification Title": {
+    "Notification Title": "알림 제목"
+  },
+  "Notifications": {
+    "Notifications": "알림"
+  },
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
+  },
+  "Power Off": {
+    "Power Off": "전원 끄기"
+  },
+  "Presets": {
+    "Presets": "사전 설정"
+  },
+  "Progress Bar": {
+    "Progress Bar": "진행률 표시줄"
+  },
+  "Pulse Dot ✦": {
+    "Pulse Dot ✦": ""
+  },
+  "Quick Presets": {
+    "Quick Presets": ""
+  },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
+  "Reset to Ready": {
+    "Reset to Ready": "준비 상태로 재설정"
+  },
+  "Right-Click Quick Start": {
+    "Right-Click Quick Start": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Run Custom Shell Command": {
+    "Run Custom Shell Command": "사용자 정의 셸 명령 실행"
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Select a preset or enter minutes": {
+    "Select a preset or enter minutes": "사전 설정을 선택하거나 분을 입력하세요."
+  },
+  "Set": {
+    "Set": "세트"
+  },
+  "Show 'When Done' Section": {
+    "Show 'When Done' Section": ""
+  },
+  "Show Desktop Notification": {
+    "Show Desktop Notification": "데스크톱 알림 표시"
+  },
+  "Show Icon": {
+    "Show Icon": "아이콘 표시"
+  },
+  "Show Ready Placeholder": {
+    "Show Ready Placeholder": "준비된 자리 표시자 표시"
+  },
+  "Shutdown": {
+    "Shutdown": ""
+  },
+  "Sleep": {
+    "Sleep": ""
+  },
+  "Sound": {
+    "Sound": "소리"
+  },
+  "Stay at Finished": {
+    "Stay at Finished": "완료 상태로 유지"
+  },
+  "Suspend": {
+    "Suspend": "유예하다"
+  },
+  "Timeout!": {
+    "Timeout!": "시간 초과!"
+  },
+  "Timer": {
+    "Timer": "시간제 노동자"
+  },
+  "Trigger System Action": {
+    "Trigger System Action": "트리거 시스템 작업"
+  },
+  "Use System Notification Sound": {
+    "Use System Notification Sound": "시스템 알림 소리 사용"
+  },
+  "Use system's critical notification sound if no path is set.": {
+    "Use system's critical notification sound if no path is set.": "경로가 설정되지 않은 경우 시스템의 중요한 알림 소리를 사용하십시오."
+  },
+  "When Done": {
+    "When Done": "완료되면"
+  },
+  "When Finished": {
+    "When Finished": "완료되면"
+  }
+}

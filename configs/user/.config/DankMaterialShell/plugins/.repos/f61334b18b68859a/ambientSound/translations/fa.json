@@ -1,0 +1,251 @@
+{
+  "%1 active sounds: %2": {
+    "%1 active sounds: %2": ""
+  },
+  "%1m": {
+    "%1m": ""
+  },
+  "%1m left": {
+    "%1m left": ""
+  },
+  "1 hour": {
+    "1 hour": ""
+  },
+  "1.5 hours": {
+    "1.5 hours": ""
+  },
+  "15 minutes": {
+    "15 minutes": ""
+  },
+  "2 hours": {
+    "2 hours": ""
+  },
+  "30 minutes": {
+    "30 minutes": ""
+  },
+  "45 minutes": {
+    "45 minutes": ""
+  },
+  "A preset named \"%1\" already exists.": {
+    "A preset named \"%1\" already exists.": ""
+  },
+  "Add Custom Sound": {
+    "Add Custom Sound": ""
+  },
+  "Added custom sound!": {
+    "Added custom sound!": ""
+  },
+  "Ambient Sounds": {
+    "Ambient Sounds": ""
+  },
+  "Audio": {
+    "Audio": ""
+  },
+  "Auto-play Preset": {
+    "Auto-play Preset": ""
+  },
+  "Auto-start Mode": {
+    "Auto-start Mode": ""
+  },
+  "Behavior": {
+    "Behavior": ""
+  },
+  "Cancel": {
+    "Cancel": ""
+  },
+  "Choose a preset or tap individual sounds to start": {
+    "Choose a preset or tap individual sounds to start": ""
+  },
+  "Confirm": {
+    "Confirm": ""
+  },
+  "Confirm Rename": {
+    "Confirm Rename": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Custom Sounds": {
+    "Custom Sounds": ""
+  },
+  "Customize Sound Mix": {
+    "Customize Sound Mix": ""
+  },
+  "Default Duration": {
+    "Default Duration": ""
+  },
+  "Default Volume": {
+    "Default Volume": ""
+  },
+  "Delete Preset": {
+    "Delete Preset": ""
+  },
+  "Delete Selected Preset": {
+    "Delete Selected Preset": ""
+  },
+  "Enable Sleep Timer": {
+    "Enable Sleep Timer": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Individual Sounds": {
+    "Individual Sounds": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Lock": {
+    "Lock": ""
+  },
+  "Master volume is muted": {
+    "Master volume is muted": ""
+  },
+  "Middle-click": {
+    "Middle-click": ""
+  },
+  "Middle-click Preset": {
+    "Middle-click Preset": ""
+  },
+  "Mute": {
+    "Mute": ""
+  },
+  "Mute or unmute all playing sounds.": {
+    "Mute or unmute all playing sounds.": ""
+  },
+  "Next Page": {
+    "Next Page": ""
+  },
+  "No preset selected to overwrite.": {
+    "No preset selected to overwrite.": ""
+  },
+  "None": {
+    "None": ""
+  },
+  "Open the sound selector from the bar pill.": {
+    "Open the sound selector from the bar pill.": ""
+  },
+  "Overwrite Selected Preset": {
+    "Overwrite Selected Preset": ""
+  },
+  "PAUSED": {
+    "PAUSED": ""
+  },
+  "PLAYING": {
+    "PLAYING": ""
+  },
+  "Pause": {
+    "Pause": ""
+  },
+  "Play": {
+    "Play": ""
+  },
+  "Play some sounds first to save as preset!": {
+    "Play some sounds first to save as preset!": ""
+  },
+  "Plays on login.": {
+    "Plays on login.": ""
+  },
+  "Power": {
+    "Power": ""
+  },
+  "Preset": {
+    "Preset": ""
+  },
+  "Preset deleted: %1": {
+    "Preset deleted: %1": ""
+  },
+  "Preset overwritten: %1": {
+    "Preset overwritten: %1": ""
+  },
+  "Preset renamed to %1": {
+    "Preset renamed to %1": ""
+  },
+  "Preset saved: %1": {
+    "Preset saved: %1": ""
+  },
+  "Previous Page": {
+    "Previous Page": ""
+  },
+  "Remaining:": {
+    "Remaining:": ""
+  },
+  "Rename Preset": {
+    "Rename Preset": ""
+  },
+  "Rename Selected Preset": {
+    "Rename Selected Preset": ""
+  },
+  "Resume": {
+    "Resume": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Save Preset": {
+    "Save Preset": ""
+  },
+  "Save as New Preset": {
+    "Save as New Preset": ""
+  },
+  "Saved %1": {
+    "Saved %1": ""
+  },
+  "Select Audio File": {
+    "Select Audio File": ""
+  },
+  "Select Mode": {
+    "Select Mode": ""
+  },
+  "Select preset…": {
+    "Select preset…": ""
+  },
+  "Set Sleep Timer (30m)": {
+    "Set Sleep Timer (30m)": ""
+  },
+  "Set a timer in the popout to stop sounds after a delay.": {
+    "Set a timer in the popout to stop sounds after a delay.": ""
+  },
+  "Show Visual Scene": {
+    "Show Visual Scene": ""
+  },
+  "Sleep Timer": {
+    "Sleep Timer": ""
+  },
+  "Sleep timer:": {
+    "Sleep timer:": ""
+  },
+  "Sound already exists.": {
+    "Sound already exists.": ""
+  },
+  "Sound assets and audio player inspiration.": {
+    "Sound assets and audio player inspiration.": ""
+  },
+  "Sound assets and inspiration.": {
+    "Sound assets and inspiration.": ""
+  },
+  "Stop": {
+    "Stop": ""
+  },
+  "Suspend": {
+    "Suspend": ""
+  },
+  "Toggle your chosen sound preset.": {
+    "Toggle your chosen sound preset.": ""
+  },
+  "UI redesign concept and aesthetics.": {
+    "UI redesign concept and aesthetics.": ""
+  },
+  "Unmute": {
+    "Unmute": ""
+  },
+  "Visible Sounds": {
+    "Visible Sounds": ""
+  },
+  "When done:": {
+    "When done:": ""
+  },
+  "minutes left": {
+    "minutes left": ""
+  }
+}

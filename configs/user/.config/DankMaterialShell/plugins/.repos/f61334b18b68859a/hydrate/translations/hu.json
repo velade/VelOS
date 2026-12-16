@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "Viselkedés"
+  },
+  "Daily Target": {
+    "Daily Target": "Napi cél"
+  },
+  "Display Mode": {
+    "Display Mode": "Kijelző mód"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "Teljes (naplózott / cél)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "Milyen gyakran vált az ikon, hogy igyon emlékeztessen."
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "Hidratációs célok"
+  },
+  "Icon Only": {
+    "Icon Only": "Csak ikon"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "Csak naplózva"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "Százalék"
+  },
+  "Progress Bar": {
+    "Progress Bar": "Haladás sáv"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "Emlékeztető intervallum"
+  },
+  "Reset Progress": {
+    "Reset Progress": "Állítsa vissza a folyamatot"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "Szöveg + Bar"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "min"
+  },
+  "ml": {
+    "ml": "ml"
+  }
+}

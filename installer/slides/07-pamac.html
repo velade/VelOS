@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .store-layout {
+      flex-direction: row;
+      align-items: center;
+      gap: 22px;
+    }
+    .text-col { flex: 0.95; min-width: 0; }
+    .media-col { flex: 1.2; height: 100%; }
+    .pill.store { background: #f6eaeb; color: #8c2e34; }
+  </style>
+</head>
+<body>
+  <div class="slide store-layout">
+    <div class="text-col">
+      <p class="eyebrow" style="color: #9c4146;">PAMAC APP STORE</p>
+      <h1 data-i18n="s07_title">如行動裝置般直覺的視覺化應用安裝</h1>
+      <p class="lead" data-i18n-html="s07_lead">
+        誰說在 Linux 上安裝軟體一定要打開終端機敲指令？VelOS 預裝圖形化的 <b>Pamac</b> 應用商店，從搜尋、查看簡介到一鍵安裝與更新，全部視覺化完成。
+      </p>
+      <div class="pill-row">
+        <span class="pill store" data-i18n="s07_p1">官方軟體庫</span>
+        <span class="pill store" data-i18n="s07_p2">AUR 社群應用</span>
+        <span class="pill store" data-i18n="s07_p3">Flatpak 沙盒應用</span>
+      </div>
+      <div class="info-card" style="background: #f6eaeb;">
+        <b style="color: #9c4146;" data-i18n="s07_card_t">搭配 Gear Lever 管理 AppImage</b>
+        <span data-i18n="s07_card_d">下載回來的免安裝程式自動建立桌面捷徑，還能一鍵檢查並更新版本。</span>
+      </div>
+    </div>
+    <div class="media-col">
+      <div class="media-frame">
+        <img class="tilt-right" src="assets/6.png" alt="Pamac 應用商店" />
+      </div>
+    </div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+</html>

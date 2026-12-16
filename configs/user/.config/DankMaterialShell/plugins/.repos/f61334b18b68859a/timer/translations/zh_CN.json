@@ -1,0 +1,176 @@
+{
+  "1h 5m 10s": {
+    "1h 5m 10s": "1小时5米10秒"
+  },
+  "5m 10s": {
+    "5m 10s": "5m 10秒"
+  },
+  "All files": {
+    "All files": ""
+  },
+  "Audio files": {
+    "Audio files": ""
+  },
+  "Automatically Do Not Disturb": {
+    "Automatically Do Not Disturb": ""
+  },
+  "Behavior": {
+    "Behavior": "行为"
+  },
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
+  },
+  "Custom": {
+    "Custom": ""
+  },
+  "Custom Actions": {
+    "Custom Actions": "自定义操作"
+  },
+  "Custom Command": {
+    "Custom Command": ""
+  },
+  "Custom Sound Path": {
+    "Custom Sound Path": "自定义声音路径"
+  },
+  "Custom shell command...": {
+    "Custom shell command...": ""
+  },
+  "Display": {
+    "Display": "展示"
+  },
+  "Display Content": {
+    "Display Content": "显示内容"
+  },
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
+  },
+  "Hibernate": {
+    "Hibernate": "休眠"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Icon Only": {
+    "Icon Only": "仅图标"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Lock": {
+    "Lock": ""
+  },
+  "Lock Screen": {
+    "Lock Screen": "锁屏"
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
+  },
+  "None": {
+    "None": "没有任何"
+  },
+  "Notification Body": {
+    "Notification Body": "通知正文"
+  },
+  "Notification Title": {
+    "Notification Title": "通知标题"
+  },
+  "Notifications": {
+    "Notifications": "通知"
+  },
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
+  },
+  "Power Off": {
+    "Power Off": "关闭电源"
+  },
+  "Presets": {
+    "Presets": "预设"
+  },
+  "Progress Bar": {
+    "Progress Bar": "进度条"
+  },
+  "Pulse Dot ✦": {
+    "Pulse Dot ✦": "脉冲点 ✦"
+  },
+  "Quick Presets": {
+    "Quick Presets": ""
+  },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
+  "Reset to Ready": {
+    "Reset to Ready": "重置为就绪状态"
+  },
+  "Right-Click Quick Start": {
+    "Right-Click Quick Start": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Run Custom Shell Command": {
+    "Run Custom Shell Command": "运行自定义 Shell 命令"
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Select a preset or enter minutes": {
+    "Select a preset or enter minutes": "选择预设或输入分钟"
+  },
+  "Set": {
+    "Set": "放"
+  },
+  "Show 'When Done' Section": {
+    "Show 'When Done' Section": ""
+  },
+  "Show Desktop Notification": {
+    "Show Desktop Notification": "显示桌面通知"
+  },
+  "Show Icon": {
+    "Show Icon": "显示图标"
+  },
+  "Show Ready Placeholder": {
+    "Show Ready Placeholder": "显示就绪占位符"
+  },
+  "Shutdown": {
+    "Shutdown": ""
+  },
+  "Sleep": {
+    "Sleep": ""
+  },
+  "Sound": {
+    "Sound": "声音"
+  },
+  "Stay at Finished": {
+    "Stay at Finished": "停留在完成状态"
+  },
+  "Suspend": {
+    "Suspend": "暂停"
+  },
+  "Timeout!": {
+    "Timeout!": "暂停！"
+  },
+  "Timer": {
+    "Timer": "计时器"
+  },
+  "Trigger System Action": {
+    "Trigger System Action": "触发系统动作"
+  },
+  "Use System Notification Sound": {
+    "Use System Notification Sound": "使用系统通知声音"
+  },
+  "Use system's critical notification sound if no path is set.": {
+    "Use system's critical notification sound if no path is set.": "如果未设置路径，则使用系统的关键通知声音。"
+  },
+  "When Done": {
+    "When Done": "完成后"
+  },
+  "When Finished": {
+    "When Finished": "完成后"
+  }
+}

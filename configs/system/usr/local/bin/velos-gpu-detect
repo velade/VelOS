@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+# VelOS Portable 開機動態 NVIDIA 顯卡世代偵測與切換腳本（支援離線快取 + Plymouth 進度提示）
+set -u
+
+STATE_DIR="/var/lib/velos"
+CACHE_DIR="$STATE_DIR/nvidia-cache"
+STATE_FILE="$STATE_DIR/gpu-branch"
+LOG_FILE="/var/log/velos-gpu-detect.log"
+mkdir -p "$STATE_DIR" "$CACHE_DIR"
+
+exec >> "$LOG_FILE" 2>&1
+
+show_boot_msg() {
+    local msg="$1"
+    echo "[$(date -Is)] $msg"
+    if command -v plymouth >/dev/null 2>&1 && plymouth --ping >/dev/null 2>&1; then
+        plymouth display-message --text="$msg" 2>/dev/null || true
+    fi
+    if [[ -w /dev/tty1 ]]; then
+        printf '\n==> %s\n' "$msg" > /dev/tty1 2>/dev/null || true
+    fi
+}
+
+detect_nvidia_branch() {
+    local nv_lines
+    nv_lines=$(lspci -nn | grep -iE "VGA|3D|Display" | grep -i "NVIDIA" || true)
+    if [[ -z "$nv_lines" ]]; then
+        echo "none"
+        return
+    fi
+    if echo "$nv_lines" | grep -qiE "RTX|GTX 16|MX450|MX550|MX570|T4|T500|T600|T1000|T1200|T2000|A2000|A4000|A5000|A6000|L4|L40|TU10|TU11|GA10|AD10|GB20|GH10"; then
+        echo "nvidia-open"
+        return
+    fi
+    if echo "$nv_lines" | grep -qiE "GTX 745|GTX 750|GTX 9|GTX 10|GT 10|MX1|MX2|MX3|TITAN X|TITAN V|Quadro M|Quadro P|GM10|GM20|GP10|GV10"; then
+        echo "nvidia-580xx"
+        return
+    fi
+    if echo "$nv_lines" | grep -qiE "GTX 6|GTX 7|GT 6|GT 7|Quadro K|GK10|GK11|GK20"; then
+        echo "nvidia-470xx"
+        return
+    fi
+    echo "nouveau"
+}
+
+installed_branch() {
+    if pacman -Qq nvidia-open-dkms >/dev/null 2>&1; then
+        echo "nvidia-open"
+    elif pacman -Qq nvidia-580xx-dkms >/dev/null 2>&1; then
+        echo "nvidia-580xx"
+    elif pacman -Qq nvidia-470xx-dkms >/dev/null 2>&1; then
+        echo "nvidia-470xx"
+    else
+        echo "nouveau"
+    fi
+}
+
+NEEDED=$(detect_nvidia_branch)
+CURRENT=$(installed_branch)
+
+# 本機無 NVIDIA 顯卡或驅動世代已相符：零開銷直接結束
+if [[ "$NEEDED" == "none" || "$NEEDED" == "$CURRENT" ]]; then
+    echo "$NEEDED" > "$STATE_FILE"
+    exit 0
+fi
+
+show_boot_msg "偵測到不同世代 NVIDIA 顯卡（目前: $CURRENT -> 切換至: $NEEDED），正在調整驅動並重建開機映像，請稍候約 20 秒..."
+
+# 1. 先卸載不相容的 nvidia 模組
+modprobe -r nvidia_drm nvidia_uvm nvidia_modeset nvidia 2>/dev/null || true
+
+remove_all_nvidia_pkgs() {
+    pacman -Rdd --noconfirm \
+        nvidia-open-dkms nvidia-utils \
+        nvidia-580xx-dkms nvidia-580xx-utils \
+        nvidia-470xx-dkms nvidia-470xx-utils 2>/dev/null || true
+}
+
+SWITCHED=false
+
+# 2. 優先嘗試從本機離線快取 (/var/lib/velos/nvidia-cache/<branch>/) 切換（免網路）
+if [[ -d "$CACHE_DIR/$NEEDED" ]] && ls "$CACHE_DIR/$NEEDED/"*.pkg.tar.zst >/dev/null 2>&1; then
+    show_boot_msg "正在從本機離線快取安裝 $NEEDED 驅動..."
+    remove_all_nvidia_pkgs
+    if pacman -U --noconfirm --needed "$CACHE_DIR/$NEEDED/"*.pkg.tar.zst; then
+        SWITCHED=true
+    fi
+fi
+
+# 3. 若無離線快取且網路可用，線上安裝並同步更新本機快取
+if [[ "$SWITCHED" == false ]] && curl -Is --connect-timeout 3 https://archlinux.org >/dev/null 2>&1; then
+    case "$NEEDED" in
+        nvidia-open)
+            show_boot_msg "正在線上安裝 nvidia-open-dkms 並更新離線快取..."
+            remove_all_nvidia_pkgs
+            if pacman -S --noconfirm --needed nvidia-open-dkms nvidia-utils; then
+                mkdir -p "$CACHE_DIR/nvidia-open"
+                cp -f /var/cache/pacman/pkg/nvidia-open-dkms-*.pkg.tar.zst /var/cache/pacman/pkg/nvidia-utils-*.pkg.tar.zst "$CACHE_DIR/nvidia-open/" 2>/dev/null || true
+                SWITCHED=true
+            fi
+            ;;
+        nvidia-580xx|nvidia-470xx)
+            BUILD_USER=$(awk -F: '$3 >= 1000 && $3 < 60000 {print $1; exit}' /etc/passwd)
+            if [[ -n "$BUILD_USER" ]] && command -v yay >/dev/null 2>&1; then
+                show_boot_msg "正在從 AUR 安裝 ${NEEDED}-dkms 並更新離線快取..."
+                remove_all_nvidia_pkgs
+                if su - "$BUILD_USER" -c "yay -S --noconfirm --needed ${NEEDED}-dkms ${NEEDED}-utils"; then
+                    mkdir -p "$CACHE_DIR/$NEEDED"
+                    find "/home/$BUILD_USER/.cache/yay" -maxdepth 3 -name "${NEEDED}-*.pkg.tar.zst" -exec cp -f {} "$CACHE_DIR/$NEEDED/" \; 2>/dev/null || true
+                    SWITCHED=true
+                fi
+            fi
+            ;;
+    esac
+fi
+
+if [[ "$SWITCHED" == true ]]; then
+    show_boot_msg "正在重建 initramfs 開機映像 (mkinitcpio -P)，請稍候..."
+    mkinitcpio -P || true
+    modprobe nvidia nvidia_modeset nvidia_uvm nvidia_drm 2>/dev/null || true
+    echo "$NEEDED" > "$STATE_FILE"
+    show_boot_msg ""
+    exit 0
+fi
+
+# 4. 若無網路且無快取，先載入開源 nouveau 確保仍可正常進入桌面
+show_boot_msg "無法切換專有驅動，已自動切換至開源 Nouveau 模式進入桌面。"
+modprobe nouveau 2>/dev/null || true
+exit 0

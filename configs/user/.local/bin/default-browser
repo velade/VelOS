@@ -1,0 +1,7 @@
+#!/bin/sh
+DESKTOP_FILE=$(xdg-settings get default-web-browser)
+APP_PATH="/usr/share/applications/$DESKTOP_FILE"
+[ -f "$HOME/.local/share/applications/$DESKTOP_FILE" ] && APP_PATH="$HOME/.local/share/applications/$DESKTOP_FILE"
+
+EXEC_CMD=$(grep -m1 '^Exec=' "$APP_PATH" | sed 's/^Exec=//; s/ %[uUfF]//g')
+exec $EXEC_CMD "$@"

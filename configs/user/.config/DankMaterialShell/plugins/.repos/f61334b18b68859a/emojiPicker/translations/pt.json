@@ -1,0 +1,233 @@
+{
+  "Activities": {
+    "Activities": "Atividades"
+  },
+  "All Languages": {
+    "All Languages": ""
+  },
+  "Animals & Nature": {
+    "Animals & Nature": "Animais e Natureza"
+  },
+  "Appearance": {
+    "Appearance": "Aparência"
+  },
+  "Auto": {
+    "Auto": "Auto"
+  },
+  "Auto (UI / System)": {
+    "Auto (UI / System)": ""
+  },
+  "Clear All": {
+    "Clear All": "Limpar tudo"
+  },
+  "Clear History": {
+    "Clear History": "Limpar histórico"
+  },
+  "Clear Recent History": {
+    "Clear Recent History": "Limpar histórico recente"
+  },
+  "Clear Search": {
+    "Clear Search": ""
+  },
+  "Close Picker": {
+    "Close Picker": "Fechar seletor"
+  },
+  "Comfortable (560 px)": {
+    "Comfortable (560 px)": "Confortável (560 px)"
+  },
+  "Compact (500 px)": {
+    "Compact (500 px)": "Compacto (500 px)"
+  },
+  "Confirm Queue": {
+    "Confirm Queue": ""
+  },
+  "Copied %1 to clipboard": {
+    "Copied %1 to clipboard": "Copiado % 1 para a área de transferência"
+  },
+  "Copy": {
+    "Copy": "Cópia"
+  },
+  "Copy Confirmation": {
+    "Copy Confirmation": "Confirmação de cópia"
+  },
+  "Copy and paste the selected emoji, or press Ctrl+Enter.": {
+    "Copy and paste the selected emoji, or press Ctrl+Enter.": ""
+  },
+  "Copy the selected emoji when the queue is empty.": {
+    "Copy the selected emoji when the queue is empty.": ""
+  },
+  "Copy to clipboard": {
+    "Copy to clipboard": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Dark": {
+    "Dark": ""
+  },
+  "Default": {
+    "Default": ""
+  },
+  "Default Action": {
+    "Default Action": ""
+  },
+  "Default Category": {
+    "Default Category": "Categoria padrão"
+  },
+  "Discard the queue, or close the picker when the queue is empty.": {
+    "Discard the queue, or close the picker when the queue is empty.": ""
+  },
+  "Emoji catalog and inspiration.": {
+    "Emoji catalog and inspiration.": ""
+  },
+  "Emoji metadata.": {
+    "Emoji metadata.": ""
+  },
+  "Emojis Per Row": {
+    "Emojis Per Row": ""
+  },
+  "English is always searchable. Auto also loads your current UI or system language.": {
+    "English is always searchable. Auto also loads your current UI or system language.": ""
+  },
+  "English only": {
+    "English only": ""
+  },
+  "Escape": {
+    "Escape": ""
+  },
+  "Failed to copy emoji": {
+    "Failed to copy emoji": "Falha ao copiar emoji"
+  },
+  "Feedback": {
+    "Feedback": "Opinião"
+  },
+  "Flags": {
+    "Flags": "Bandeiras"
+  },
+  "Focus Grid": {
+    "Focus Grid": ""
+  },
+  "Food & Drink": {
+    "Food & Drink": "Comida e bebida"
+  },
+  "Grid Navigation": {
+    "Grid Navigation": ""
+  },
+  "Hold Shift while clicking or pressing Enter to add emojis to the queue.": {
+    "Hold Shift while clicking or pressing Enter to add emojis to the queue.": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": "Comandos IPC"
+  },
+  "Large (620 px)": {
+    "Large (620 px)": "Grande (620 pixels)"
+  },
+  "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": {
+    "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": ""
+  },
+  "Left-click / Enter": {
+    "Left-click / Enter": ""
+  },
+  "Light": {
+    "Light": ""
+  },
+  "Medium": {
+    "Medium": ""
+  },
+  "Medium-Dark": {
+    "Medium-Dark": ""
+  },
+  "Medium-Light": {
+    "Medium-Light": ""
+  },
+  "Multilingual emoji search annotations (Unicode-3.0).": {
+    "Multilingual emoji search annotations (Unicode-3.0).": ""
+  },
+  "No emoji found": {
+    "No emoji found": "Nenhum emoji encontrado"
+  },
+  "Objects": {
+    "Objects": "Objetos"
+  },
+  "Open Picker": {
+    "Open Picker": "Abrir seletor"
+  },
+  "Paste": {
+    "Paste": "Colar"
+  },
+  "Paste at cursor": {
+    "Paste at cursor": ""
+  },
+  "Picker": {
+    "Picker": ""
+  },
+  "Picker Size": {
+    "Picker Size": "Tamanho do seletor"
+  },
+  "Press Backspace or Delete in the grid with an empty queue to reset search.": {
+    "Press Backspace or Delete in the grid with an empty queue to reset search.": ""
+  },
+  "Press Backspace to remove the last queued emoji.": {
+    "Press Backspace to remove the last queued emoji.": ""
+  },
+  "Press Down or Tab to move from the search box to the first emoji.": {
+    "Press Down or Tab to move from the search box to the first emoji.": ""
+  },
+  "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": {
+    "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": ""
+  },
+  "Queue Emojis": {
+    "Queue Emojis": ""
+  },
+  "Recent History": {
+    "Recent History": "História recente"
+  },
+  "Recent History Size": {
+    "Recent History Size": "Tamanho do histórico recente"
+  },
+  "Recent emoji history cleared": {
+    "Recent emoji history cleared": "Histórico recente de emojis apagado"
+  },
+  "Recently Used": {
+    "Recently Used": "Usado recentemente"
+  },
+  "Remove Queued": {
+    "Remove Queued": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search Language": {
+    "Search Language": ""
+  },
+  "Search emoji": {
+    "Search emoji": "Pesquisar emoticons"
+  },
+  "Search in %1": {
+    "Search in %1": ""
+  },
+  "Search results": {
+    "Search results": "Resultados da pesquisa"
+  },
+  "Skin Tone": {
+    "Skin Tone": ""
+  },
+  "Smileys & People": {
+    "Smileys & People": "Smileys e pessoas"
+  },
+  "Symbols": {
+    "Symbols": "Símbolos"
+  },
+  "Toggle Picker": {
+    "Toggle Picker": "Alternar seletor"
+  },
+  "Travel & Places": {
+    "Travel & Places": "Viagens e lugares"
+  },
+  "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": {
+    "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": ""
+  }
+}

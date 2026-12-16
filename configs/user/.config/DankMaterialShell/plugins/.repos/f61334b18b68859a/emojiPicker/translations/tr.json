@@ -1,0 +1,233 @@
+{
+  "Activities": {
+    "Activities": "Faaliyetler"
+  },
+  "All Languages": {
+    "All Languages": ""
+  },
+  "Animals & Nature": {
+    "Animals & Nature": "Hayvanlar ve Doğa"
+  },
+  "Appearance": {
+    "Appearance": "Dış görünüş"
+  },
+  "Auto": {
+    "Auto": "Otomatik"
+  },
+  "Auto (UI / System)": {
+    "Auto (UI / System)": ""
+  },
+  "Clear All": {
+    "Clear All": "Tümünü Temizle"
+  },
+  "Clear History": {
+    "Clear History": "Geçmişi Temizle"
+  },
+  "Clear Recent History": {
+    "Clear Recent History": "Yakın Geçmişi Temizle"
+  },
+  "Clear Search": {
+    "Clear Search": ""
+  },
+  "Close Picker": {
+    "Close Picker": "Seçiciyi Kapat"
+  },
+  "Comfortable (560 px)": {
+    "Comfortable (560 px)": "Rahat (560 piksel)"
+  },
+  "Compact (500 px)": {
+    "Compact (500 px)": "Kompakt (500 piksel)"
+  },
+  "Confirm Queue": {
+    "Confirm Queue": ""
+  },
+  "Copied %1 to clipboard": {
+    "Copied %1 to clipboard": "%1 panoya kopyalandı"
+  },
+  "Copy": {
+    "Copy": "Kopyala"
+  },
+  "Copy Confirmation": {
+    "Copy Confirmation": "Onayı Kopyala"
+  },
+  "Copy and paste the selected emoji, or press Ctrl+Enter.": {
+    "Copy and paste the selected emoji, or press Ctrl+Enter.": ""
+  },
+  "Copy the selected emoji when the queue is empty.": {
+    "Copy the selected emoji when the queue is empty.": ""
+  },
+  "Copy to clipboard": {
+    "Copy to clipboard": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Dark": {
+    "Dark": ""
+  },
+  "Default": {
+    "Default": ""
+  },
+  "Default Action": {
+    "Default Action": ""
+  },
+  "Default Category": {
+    "Default Category": "Varsayılan Kategori"
+  },
+  "Discard the queue, or close the picker when the queue is empty.": {
+    "Discard the queue, or close the picker when the queue is empty.": ""
+  },
+  "Emoji catalog and inspiration.": {
+    "Emoji catalog and inspiration.": ""
+  },
+  "Emoji metadata.": {
+    "Emoji metadata.": ""
+  },
+  "Emojis Per Row": {
+    "Emojis Per Row": ""
+  },
+  "English is always searchable. Auto also loads your current UI or system language.": {
+    "English is always searchable. Auto also loads your current UI or system language.": ""
+  },
+  "English only": {
+    "English only": ""
+  },
+  "Escape": {
+    "Escape": ""
+  },
+  "Failed to copy emoji": {
+    "Failed to copy emoji": "Emoji kopyalanamadı"
+  },
+  "Feedback": {
+    "Feedback": "Geri bildirim"
+  },
+  "Flags": {
+    "Flags": "Bayraklar"
+  },
+  "Focus Grid": {
+    "Focus Grid": ""
+  },
+  "Food & Drink": {
+    "Food & Drink": "Yiyecek ve İçecek"
+  },
+  "Grid Navigation": {
+    "Grid Navigation": ""
+  },
+  "Hold Shift while clicking or pressing Enter to add emojis to the queue.": {
+    "Hold Shift while clicking or pressing Enter to add emojis to the queue.": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": "IPC Komutları"
+  },
+  "Large (620 px)": {
+    "Large (620 px)": "Büyük (620 piksel)"
+  },
+  "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": {
+    "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": ""
+  },
+  "Left-click / Enter": {
+    "Left-click / Enter": ""
+  },
+  "Light": {
+    "Light": ""
+  },
+  "Medium": {
+    "Medium": ""
+  },
+  "Medium-Dark": {
+    "Medium-Dark": ""
+  },
+  "Medium-Light": {
+    "Medium-Light": ""
+  },
+  "Multilingual emoji search annotations (Unicode-3.0).": {
+    "Multilingual emoji search annotations (Unicode-3.0).": ""
+  },
+  "No emoji found": {
+    "No emoji found": "Emoji bulunamadı"
+  },
+  "Objects": {
+    "Objects": "Nesneler"
+  },
+  "Open Picker": {
+    "Open Picker": "Seçiciyi Aç"
+  },
+  "Paste": {
+    "Paste": "Yapıştır"
+  },
+  "Paste at cursor": {
+    "Paste at cursor": ""
+  },
+  "Picker": {
+    "Picker": ""
+  },
+  "Picker Size": {
+    "Picker Size": "Seçici Boyutu"
+  },
+  "Press Backspace or Delete in the grid with an empty queue to reset search.": {
+    "Press Backspace or Delete in the grid with an empty queue to reset search.": ""
+  },
+  "Press Backspace to remove the last queued emoji.": {
+    "Press Backspace to remove the last queued emoji.": ""
+  },
+  "Press Down or Tab to move from the search box to the first emoji.": {
+    "Press Down or Tab to move from the search box to the first emoji.": ""
+  },
+  "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": {
+    "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": ""
+  },
+  "Queue Emojis": {
+    "Queue Emojis": ""
+  },
+  "Recent History": {
+    "Recent History": "Yakın Tarih"
+  },
+  "Recent History Size": {
+    "Recent History Size": "Yakın Geçmiş Boyutu"
+  },
+  "Recent emoji history cleared": {
+    "Recent emoji history cleared": "Son emoji geçmişi temizlendi"
+  },
+  "Recently Used": {
+    "Recently Used": "Son Kullanılanlar"
+  },
+  "Remove Queued": {
+    "Remove Queued": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search Language": {
+    "Search Language": ""
+  },
+  "Search emoji": {
+    "Search emoji": "Emoji ara"
+  },
+  "Search in %1": {
+    "Search in %1": ""
+  },
+  "Search results": {
+    "Search results": "Arama sonuçları"
+  },
+  "Skin Tone": {
+    "Skin Tone": ""
+  },
+  "Smileys & People": {
+    "Smileys & People": "Suratlar ve İnsanlar"
+  },
+  "Symbols": {
+    "Symbols": "Semboller"
+  },
+  "Toggle Picker": {
+    "Toggle Picker": "Seçiciyi Değiştir"
+  },
+  "Travel & Places": {
+    "Travel & Places": "Seyahat ve Yerler"
+  },
+  "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": {
+    "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": ""
+  }
+}

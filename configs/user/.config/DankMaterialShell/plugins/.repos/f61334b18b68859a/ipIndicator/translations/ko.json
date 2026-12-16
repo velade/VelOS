@@ -1,0 +1,161 @@
+{
+  "Bar Display": {
+    "Bar Display": "바 디스플레이"
+  },
+  "Behavior": {
+    "Behavior": "행동"
+  },
+  "City": {
+    "City": "도시"
+  },
+  "City + IP": {
+    "City + IP": "도시 + IP"
+  },
+  "Click any IP address in the popout to copy it to the clipboard.": {
+    "Click any IP address in the popout to copy it to the clipboard.": ""
+  },
+  "Copied to clipboard": {
+    "Copied to clipboard": ""
+  },
+  "Copy Address": {
+    "Copy Address": ""
+  },
+  "Copy IPv4": {
+    "Copy IPv4": ""
+  },
+  "Copy IPv6": {
+    "Copy IPv6": ""
+  },
+  "Country": {
+    "Country": "국가"
+  },
+  "Country + City": {
+    "Country + City": "국가 + 도시"
+  },
+  "Country + IP": {
+    "Country + IP": "국가 + IP"
+  },
+  "Default to Privacy Mode": {
+    "Default to Privacy Mode": "개인정보 보호 모드로 기본 설정"
+  },
+  "Disable Privacy Mode": {
+    "Disable Privacy Mode": ""
+  },
+  "Display Content": {
+    "Display Content": ""
+  },
+  "Enable Privacy Mode": {
+    "Enable Privacy Mode": ""
+  },
+  "Gateway": {
+    "Gateway": "게이트웨이"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IP Address": {
+    "IP Address": "IP 주소"
+  },
+  "IP Change Notifications": {
+    "IP Change Notifications": ""
+  },
+  "IPv4": {
+    "IPv4": ""
+  },
+  "IPv6": {
+    "IPv6": ""
+  },
+  "ISP": {
+    "ISP": "ISP"
+  },
+  "Icon Only": {
+    "Icon Only": "아이콘만"
+  },
+  "Interface": {
+    "Interface": "인터페이스"
+  },
+  "Latency": {
+    "Latency": "숨어 있음"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Local IP": {
+    "Local IP": "로컬 IP"
+  },
+  "Local Network": {
+    "Local Network": "로컬 네트워크"
+  },
+  "Location": {
+    "Location": "위치"
+  },
+  "Manually force an IP and location refresh.": {
+    "Manually force an IP and location refresh.": ""
+  },
+  "Middle-click the pill or click the eye icon in the popout to hide IP details.": {
+    "Middle-click the pill or click the eye icon in the popout to hide IP details.": ""
+  },
+  "Notify when public IP or ISP changes.": {
+    "Notify when public IP or ISP changes.": ""
+  },
+  "Open the IP details popout from the bar pill.": {
+    "Open the IP details popout from the bar pill.": ""
+  },
+  "Popout Content": {
+    "Popout Content": ""
+  },
+  "Privacy Mode": {
+    "Privacy Mode": ""
+  },
+  "Public Connection": {
+    "Public Connection": "공용 연결"
+  },
+  "Refresh Interval": {
+    "Refresh Interval": "새로 고침 간격"
+  },
+  "Refresh Network Info": {
+    "Refresh Network Info": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Show IPv4": {
+    "Show IPv4": ""
+  },
+  "Show IPv6": {
+    "Show IPv6": ""
+  },
+  "Show ISP": {
+    "Show ISP": "ISP 표시"
+  },
+  "Show Latency": {
+    "Show Latency": "지연 시간 표시"
+  },
+  "Show Local Gateway": {
+    "Show Local Gateway": "로컬 게이트웨이 표시"
+  },
+  "Show Local IP": {
+    "Show Local IP": "로컬 IP 표시"
+  },
+  "Show Local IP in Bar": {
+    "Show Local IP in Bar": ""
+  },
+  "Show Local Interface": {
+    "Show Local Interface": "로컬 인터페이스 표시"
+  },
+  "Show Location": {
+    "Show Location": "위치 표시"
+  },
+  "Show Public IP in Bar": {
+    "Show Public IP in Bar": ""
+  },
+  "Use Country Flag as Icon": {
+    "Use Country Flag as Icon": "국가 국기를 아이콘으로 사용"
+  },
+  "VPN:": {
+    "VPN:": ""
+  },
+  "min": {
+    "min": "분"
+  }
+}

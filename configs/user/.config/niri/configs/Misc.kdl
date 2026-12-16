@@ -1,0 +1,16 @@
+// ----------------------
+// 雜項配置（Misc）
+// ----------------------
+xwayland-satellite {
+    // off
+    path "xwayland-satellite"
+}
+
+hotkey-overlay {
+    skip-at-startup
+    hide-not-bound
+}
+
+config-notification {
+    disable-failed
+}

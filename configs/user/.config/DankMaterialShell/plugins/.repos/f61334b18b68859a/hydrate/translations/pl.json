@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "Zachowanie"
+  },
+  "Daily Target": {
+    "Daily Target": "Dzienny cel"
+  },
+  "Display Mode": {
+    "Display Mode": "Tryb wyświetlania"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "Pełny (zalogowany / cel)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "Jak często ikona zmienia się, przypominając o konieczności picia."
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "Cele nawodnienia"
+  },
+  "Icon Only": {
+    "Icon Only": "Tylko ikona"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "Tylko zalogowany"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "Procent"
+  },
+  "Progress Bar": {
+    "Progress Bar": "Pasek postępu"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "Interwał przypomnienia"
+  },
+  "Reset Progress": {
+    "Reset Progress": "Zresetuj postęp"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "Tekst + pasek"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "min"
+  },
+  "ml": {
+    "ml": "ml"
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="assets/slide-base.css" />
+  <style>
+    .boot-layout {
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+    .text-col { flex: 0.95; min-width: 0; }
+    .media-col { flex: 1.25; height: 100%; }
+    .feat-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .feat-row {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #e9f2e7;
+      font-size: 13px;
+      color: #264023;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide boot-layout">
+    <div class="text-col">
+      <p class="eyebrow" style="color: #2e6b27;">REFACTORED STARTUP</p>
+      <h1 data-i18n="s06_title">全面重構的自啟動與登入載入體驗</h1>
+      <p class="lead" data-i18n="s06_lead">
+        登入後直到桌面元件與桌布完全載入前的短暫空窗，由專屬 Splash 畫面優雅過渡，徹底告別黑屏與畫面殘缺閃爍；搭配更穩固的自啟動架構，一切開機步驟都在背景井然有序地完成。
+      </p>
+      <div class="feat-list">
+        <div class="feat-row" data-i18n-html="s06_f1"><b>無縫登入過渡（Splash）</b>：遮蔽桌面與桌布載入前的黑屏與閃爍</div>
+        <div class="feat-row" data-i18n-html="s06_f2"><b>系統級執行權限支援</b>：背景服務與系統工具穩定可靠地啟動</div>
+        <div class="feat-row" data-i18n-html="s06_f3"><b>完整圖形化配置</b>：滑鼠勾選即可直覺管理所有開機自啟動項目</div>
+      </div>
+    </div>
+    <div class="media-col">
+      <div class="media-frame">
+        <img class="tilt-right" src="assets/9.png" alt="開機啟動與圖形化配置" />
+      </div>
+    </div>
+  </div>
+  <script src="assets/slides-i18n.js"></script>
+</body>
+</html>

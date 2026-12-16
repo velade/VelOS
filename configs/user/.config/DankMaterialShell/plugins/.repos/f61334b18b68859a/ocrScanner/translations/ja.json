@@ -1,0 +1,68 @@
+{
+  "Auto-copy to Clipboard": {
+    "Auto-copy to Clipboard": "クリップボードに自動コピー"
+  },
+  "Behavior": {
+    "Behavior": "行動"
+  },
+  "Clear Image & Text": {
+    "Clear Image & Text": ""
+  },
+  "Copy Text": {
+    "Copy Text": "テキストをコピーする"
+  },
+  "Drag an image onto the pill to extract its text.": {
+    "Drag an image onto the pill to extract its text.": ""
+  },
+  "Drop Image": {
+    "Drop Image": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Install the required packages:": {
+    "Install the required packages:": "必要なパッケージをインストールします。"
+  },
+  "Installation": {
+    "Installation": "インストール"
+  },
+  "Keep results when closed": {
+    "Keep results when closed": "閉じても結果を保持する"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "No image scanned yet": {
+    "No image scanned yet": "画像はまだスキャンされていません"
+  },
+  "Perform a quick scan or open recent results.": {
+    "Perform a quick scan or open recent results.": ""
+  },
+  "Recognition Languages": {
+    "Recognition Languages": "認識言語"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Save Text": {
+    "Save Text": "テキストの保存"
+  },
+  "Scan Clipboard": {
+    "Scan Clipboard": "クリップボードをスキャン"
+  },
+  "Screenshot": {
+    "Screenshot": ""
+  },
+  "Select File": {
+    "Select File": "ファイルの選択"
+  },
+  "Show popout on right-click": {
+    "Show popout on right-click": "右クリックでポップアウトを表示"
+  },
+  "Start a new screen scan from the pill.": {
+    "Start a new screen scan from the pill.": ""
+  },
+  "Text will appear here...": {
+    "Text will appear here...": "ここにテキストが表示されます..."
+  }
+}

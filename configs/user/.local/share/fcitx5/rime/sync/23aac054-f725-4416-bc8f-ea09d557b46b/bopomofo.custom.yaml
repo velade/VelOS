@@ -1,0 +1,8 @@
+patch:
+  # 支援聲母縮寫快速輸入（如輸入 ㄐ ㄊ 自動聯想 今天）
+  "speller/algebra":
+    - erase/^([a-z]+)\d$/
+    - xform/^([a-z]+)$/$1/
+  # 啟用行內顯示預編輯注音符號
+  "style/inline_preedit": true
+  "translator/dictionary": bopomofo.extended

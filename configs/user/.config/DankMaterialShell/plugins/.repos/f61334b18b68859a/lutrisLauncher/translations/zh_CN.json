@@ -1,0 +1,68 @@
+{
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
+  },
+  "Can't hide favorites": {
+    "Can't hide favorites": "无法隐藏收藏夹"
+  },
+  "Clear Filters": {
+    "Clear Filters": "清除过滤器"
+  },
+  "Close": {
+    "Close": "关闭"
+  },
+  "DD / MM / YYYY": {
+    "DD / MM / YYYY": "日/月/年"
+  },
+  "Display Options": {
+    "Display Options": "显示选项"
+  },
+  "Hide": {
+    "Hide": "隐藏"
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Last Played Format": {
+    "Last Played Format": "最后播放格式"
+  },
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "MM / DD / YYYY": {
+    "MM / DD / YYYY": "月/日/年"
+  },
+  "No matches for '": {
+    "No matches for '": "没有匹配项 '"
+  },
+  "Plays:": {
+    "Plays:": "播放："
+  },
+  "Relative time": {
+    "Relative time": "相对时间"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Synchronizing with Lutris...": {
+    "Synchronizing with Lutris...": "正在与 Lutris 同步..."
+  },
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
+  },
+  "Unhide": {
+    "Unhide": "取消隐藏"
+  },
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
+  },
+  "YYYY - MM - DD": {
+    "YYYY - MM - DD": "年 - 月 - 日"
+  },
+  "Your library is empty": {
+    "Your library is empty": "你的图书馆是空的"
+  }
+}

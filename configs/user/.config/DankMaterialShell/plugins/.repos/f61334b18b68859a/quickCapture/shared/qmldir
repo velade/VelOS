@@ -1,0 +1,4 @@
+module dms.common
+ColorSettingPlus 1.0 ColorSettingPlus.qml
+CopyBox 1.0 CopyBox.qml
+singleton M3E 1.0 M3E.qml

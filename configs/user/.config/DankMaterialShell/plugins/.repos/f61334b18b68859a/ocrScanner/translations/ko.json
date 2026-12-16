@@ -1,0 +1,68 @@
+{
+  "Auto-copy to Clipboard": {
+    "Auto-copy to Clipboard": "클립보드에 자동 복사"
+  },
+  "Behavior": {
+    "Behavior": "행동"
+  },
+  "Clear Image & Text": {
+    "Clear Image & Text": ""
+  },
+  "Copy Text": {
+    "Copy Text": "텍스트 복사"
+  },
+  "Drag an image onto the pill to extract its text.": {
+    "Drag an image onto the pill to extract its text.": ""
+  },
+  "Drop Image": {
+    "Drop Image": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Install the required packages:": {
+    "Install the required packages:": "필수 패키지를 설치합니다:"
+  },
+  "Installation": {
+    "Installation": "설치"
+  },
+  "Keep results when closed": {
+    "Keep results when closed": "종료 시 결과 유지"
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "No image scanned yet": {
+    "No image scanned yet": "아직 스캔한 이미지가 없습니다."
+  },
+  "Perform a quick scan or open recent results.": {
+    "Perform a quick scan or open recent results.": ""
+  },
+  "Recognition Languages": {
+    "Recognition Languages": "인식 언어"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Save Text": {
+    "Save Text": "텍스트 저장"
+  },
+  "Scan Clipboard": {
+    "Scan Clipboard": "클립보드 스캔"
+  },
+  "Screenshot": {
+    "Screenshot": ""
+  },
+  "Select File": {
+    "Select File": "파일 선택"
+  },
+  "Show popout on right-click": {
+    "Show popout on right-click": "마우스 오른쪽 버튼 클릭 시 팝아웃 표시"
+  },
+  "Start a new screen scan from the pill.": {
+    "Start a new screen scan from the pill.": ""
+  },
+  "Text will appear here...": {
+    "Text will appear here...": "여기에 텍스트가 표시됩니다..."
+  }
+}

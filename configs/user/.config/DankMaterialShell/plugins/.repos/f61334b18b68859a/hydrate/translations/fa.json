@@ -1,0 +1,68 @@
+{
+  "Behavior": {
+    "Behavior": "رفتار"
+  },
+  "Daily Target": {
+    "Daily Target": "هدف روزانه"
+  },
+  "Display Mode": {
+    "Display Mode": "حالت نمایش"
+  },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
+  "Full (Logged / Goal)": {
+    "Full (Logged / Goal)": "کامل (ثبت شده / هدف)"
+  },
+  "How often the icon shifts to remind you to drink.": {
+    "How often the icon shifts to remind you to drink.": "هر چند وقت یکبار نماد تغییر می کند تا نوشیدنی را به شما یادآوری کند."
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Hydration Goals": {
+    "Hydration Goals": "اهداف هیدراتاسیون"
+  },
+  "Icon Only": {
+    "Icon Only": "فقط نماد"
+  },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Logged Only": {
+    "Logged Only": "فقط وارد شده است"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
+  },
+  "Percentage": {
+    "Percentage": "درصد"
+  },
+  "Progress Bar": {
+    "Progress Bar": "نوار پیشرفت"
+  },
+  "Reminder Interval": {
+    "Reminder Interval": "فاصله یادآوری"
+  },
+  "Reset Progress": {
+    "Reset Progress": "بازنشانی پیشرفت"
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Text + Bar": {
+    "Text + Bar": "متن + نوار"
+  },
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
+  },
+  "min": {
+    "min": "دقیقه"
+  },
+  "ml": {
+    "ml": "میلی لیتر"
+  }
+}

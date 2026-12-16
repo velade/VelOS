@@ -1,0 +1,233 @@
+{
+  "Activities": {
+    "Activities": "Tevékenységek"
+  },
+  "All Languages": {
+    "All Languages": ""
+  },
+  "Animals & Nature": {
+    "Animals & Nature": "Állatok és természet"
+  },
+  "Appearance": {
+    "Appearance": "Megjelenés"
+  },
+  "Auto": {
+    "Auto": "Auto"
+  },
+  "Auto (UI / System)": {
+    "Auto (UI / System)": ""
+  },
+  "Clear All": {
+    "Clear All": "Összes törlése"
+  },
+  "Clear History": {
+    "Clear History": "Törölje az előzményeket"
+  },
+  "Clear Recent History": {
+    "Clear Recent History": "Legutóbbi előzmények törlése"
+  },
+  "Clear Search": {
+    "Clear Search": ""
+  },
+  "Close Picker": {
+    "Close Picker": "Zárja be a Pickert"
+  },
+  "Comfortable (560 px)": {
+    "Comfortable (560 px)": "Kényelmes (560 px)"
+  },
+  "Compact (500 px)": {
+    "Compact (500 px)": "Kompakt (500 px)"
+  },
+  "Confirm Queue": {
+    "Confirm Queue": ""
+  },
+  "Copied %1 to clipboard": {
+    "Copied %1 to clipboard": "%1 a vágólapra másolva"
+  },
+  "Copy": {
+    "Copy": "Másolat"
+  },
+  "Copy Confirmation": {
+    "Copy Confirmation": "Megerősítés másolása"
+  },
+  "Copy and paste the selected emoji, or press Ctrl+Enter.": {
+    "Copy and paste the selected emoji, or press Ctrl+Enter.": ""
+  },
+  "Copy the selected emoji when the queue is empty.": {
+    "Copy the selected emoji when the queue is empty.": ""
+  },
+  "Copy to clipboard": {
+    "Copy to clipboard": ""
+  },
+  "Credits": {
+    "Credits": ""
+  },
+  "Dark": {
+    "Dark": ""
+  },
+  "Default": {
+    "Default": ""
+  },
+  "Default Action": {
+    "Default Action": ""
+  },
+  "Default Category": {
+    "Default Category": "Alapértelmezett kategória"
+  },
+  "Discard the queue, or close the picker when the queue is empty.": {
+    "Discard the queue, or close the picker when the queue is empty.": ""
+  },
+  "Emoji catalog and inspiration.": {
+    "Emoji catalog and inspiration.": ""
+  },
+  "Emoji metadata.": {
+    "Emoji metadata.": ""
+  },
+  "Emojis Per Row": {
+    "Emojis Per Row": ""
+  },
+  "English is always searchable. Auto also loads your current UI or system language.": {
+    "English is always searchable. Auto also loads your current UI or system language.": ""
+  },
+  "English only": {
+    "English only": ""
+  },
+  "Escape": {
+    "Escape": ""
+  },
+  "Failed to copy emoji": {
+    "Failed to copy emoji": "Nem sikerült a hangulatjel másolása"
+  },
+  "Feedback": {
+    "Feedback": "Visszacsatolás"
+  },
+  "Flags": {
+    "Flags": "Zászlók"
+  },
+  "Focus Grid": {
+    "Focus Grid": ""
+  },
+  "Food & Drink": {
+    "Food & Drink": "Étel és ital"
+  },
+  "Grid Navigation": {
+    "Grid Navigation": ""
+  },
+  "Hold Shift while clicking or pressing Enter to add emojis to the queue.": {
+    "Hold Shift while clicking or pressing Enter to add emojis to the queue.": ""
+  },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "IPC Commands": {
+    "IPC Commands": "IPC parancsok"
+  },
+  "Large (620 px)": {
+    "Large (620 px)": "Nagy (620 px)"
+  },
+  "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": {
+    "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": ""
+  },
+  "Left-click / Enter": {
+    "Left-click / Enter": ""
+  },
+  "Light": {
+    "Light": ""
+  },
+  "Medium": {
+    "Medium": ""
+  },
+  "Medium-Dark": {
+    "Medium-Dark": ""
+  },
+  "Medium-Light": {
+    "Medium-Light": ""
+  },
+  "Multilingual emoji search annotations (Unicode-3.0).": {
+    "Multilingual emoji search annotations (Unicode-3.0).": ""
+  },
+  "No emoji found": {
+    "No emoji found": "Nem található hangulatjel"
+  },
+  "Objects": {
+    "Objects": "Objektumok"
+  },
+  "Open Picker": {
+    "Open Picker": "Nyissa meg a Pickert"
+  },
+  "Paste": {
+    "Paste": "Paszta"
+  },
+  "Paste at cursor": {
+    "Paste at cursor": ""
+  },
+  "Picker": {
+    "Picker": ""
+  },
+  "Picker Size": {
+    "Picker Size": "Kiválasztó mérete"
+  },
+  "Press Backspace or Delete in the grid with an empty queue to reset search.": {
+    "Press Backspace or Delete in the grid with an empty queue to reset search.": ""
+  },
+  "Press Backspace to remove the last queued emoji.": {
+    "Press Backspace to remove the last queued emoji.": ""
+  },
+  "Press Down or Tab to move from the search box to the first emoji.": {
+    "Press Down or Tab to move from the search box to the first emoji.": ""
+  },
+  "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": {
+    "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": ""
+  },
+  "Queue Emojis": {
+    "Queue Emojis": ""
+  },
+  "Recent History": {
+    "Recent History": "Legújabb történelem"
+  },
+  "Recent History Size": {
+    "Recent History Size": "Legutóbbi történelem mérete"
+  },
+  "Recent emoji history cleared": {
+    "Recent emoji history cleared": "A legutóbbi hangulatjel-előzmények törölve"
+  },
+  "Recently Used": {
+    "Recently Used": "Nemrég használt"
+  },
+  "Remove Queued": {
+    "Remove Queued": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search Language": {
+    "Search Language": ""
+  },
+  "Search emoji": {
+    "Search emoji": "Emoji keresése"
+  },
+  "Search in %1": {
+    "Search in %1": ""
+  },
+  "Search results": {
+    "Search results": "Keresési eredmények"
+  },
+  "Skin Tone": {
+    "Skin Tone": ""
+  },
+  "Smileys & People": {
+    "Smileys & People": "Smileys & People"
+  },
+  "Symbols": {
+    "Symbols": "Szimbólumok"
+  },
+  "Toggle Picker": {
+    "Toggle Picker": "Kapcsolja be a Pickert"
+  },
+  "Travel & Places": {
+    "Travel & Places": "Utazás és helyek"
+  },
+  "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": {
+    "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": ""
+  }
+}
