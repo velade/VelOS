@@ -27,7 +27,7 @@ Rectangle {
     property double createMaxEndBytes: 0
     property string createRole: "root"
     property string createFs: "ext4"
-    property int createSizeMiB: 1024
+    property int createSizeMiB: 1000
 
     signal closed()
 
@@ -286,10 +286,10 @@ Rectangle {
                                         onClicked: {
                                             dlg.createStartBytes = modelData.startBytes
                                             dlg.createMaxEndBytes = modelData.endBytes
-                                            var maxMiB = Math.floor((modelData.endBytes - modelData.startBytes) / 1048576)
-                                            dlg.createRole = maxMiB <= 2048 ? "efi" : "root"
+                                            var maxMiB = Math.floor((modelData.endBytes - modelData.startBytes) / 1000000)
+                                            dlg.createRole = maxMiB <= 2000 ? "efi" : "root"
                                             dlg.createFs = dlg.createRole === "efi" ? "fat32" : "ext4"
-                                            dlg.createSizeMiB = dlg.createRole === "efi" ? Math.min(1024, maxMiB) : maxMiB
+                                            dlg.createSizeMiB = dlg.createRole === "efi" ? Math.min(1000, maxMiB) : maxMiB
                                             dlg.showCreateForm = true
                                         }
                                     }
@@ -432,10 +432,10 @@ Rectangle {
                                 Text { Layout.preferredWidth: 112; text: I18n.tr(I18n.lang, "pm_role"); color: M3Theme.textOnSurfaceVariant; font.family: M3Theme.uiFont; font.pixelSize: 12 }
                                 Repeater {
                                     model: [
-                                        { id: "efi", label: "EFI (/boot)", fs: "fat32", defMiB: 1024 },
+                                        { id: "efi", label: "EFI (/boot)", fs: "fat32", defMiB: 1000 },
                                         { id: "root", label: "Root (/)", fs: "ext4", defMiB: 0 },
                                         { id: "home", label: "/home", fs: "ext4", defMiB: 0 },
-                                        { id: "swap", label: "Swap", fs: "linux-swap", defMiB: 4096 }
+                                        { id: "swap", label: "Swap", fs: "linux-swap", defMiB: 4000 }
                                     ]
                                     delegate: M3Button {
                                         text: modelData.label
@@ -446,7 +446,7 @@ Rectangle {
                                         onClicked: {
                                             dlg.createRole = modelData.id
                                             dlg.createFs = modelData.fs
-                                            var maxMiB = Math.floor((dlg.createMaxEndBytes - dlg.createStartBytes) / 1048576)
+                                            var maxMiB = Math.floor((dlg.createMaxEndBytes - dlg.createStartBytes) / 1000000)
                                             if (modelData.defMiB > 0) dlg.createSizeMiB = Math.min(modelData.defMiB, maxMiB)
                                             else dlg.createSizeMiB = maxMiB
                                         }
@@ -481,7 +481,7 @@ Rectangle {
                                     text: String(dlg.createSizeMiB)
                                     onTextEdited: {
                                         var v = parseInt(text)
-                                        var maxMiB = Math.floor((dlg.createMaxEndBytes - dlg.createStartBytes) / 1048576)
+                                        var maxMiB = Math.floor((dlg.createMaxEndBytes - dlg.createStartBytes) / 1000000)
                                         if (!isNaN(v) && v > 0) dlg.createSizeMiB = Math.min(v, maxMiB)
                                     }
                                 }
@@ -491,7 +491,7 @@ Rectangle {
                                     tonal: true
                                     implicitHeight: 34
                                     Layout.preferredWidth: 114
-                                    onClicked: dlg.createSizeMiB = Math.floor((dlg.createMaxEndBytes - dlg.createStartBytes) / 1048576)
+                                    onClicked: dlg.createSizeMiB = Math.floor((dlg.createMaxEndBytes - dlg.createStartBytes) / 1000000)
                                 }
                             }
 
@@ -505,7 +505,7 @@ Rectangle {
                                     implicitHeight: 34
                                     placeholderText: "10240"
                                     function applyReserve() {
-                                        var maxMiB = Math.floor((dlg.createMaxEndBytes - dlg.createStartBytes) / 1048576)
+                                        var maxMiB = Math.floor((dlg.createMaxEndBytes - dlg.createStartBytes) / 1000000)
                                         var resMiB = parseInt(reserveField.text)
                                         if (!isNaN(resMiB) && resMiB >= 0 && resMiB < maxMiB) {
                                             dlg.createSizeMiB = maxMiB - resMiB
@@ -535,7 +535,7 @@ Rectangle {
                                     implicitHeight: 34
                                     implicitWidth: Math.max(108, implicitContentWidth + 28)
                                     onClicked: {
-                                        var endB = Math.min(dlg.createMaxEndBytes, dlg.createStartBytes + dlg.createSizeMiB * 1048576)
+                                        var endB = Math.min(dlg.createMaxEndBytes, dlg.createStartBytes + dlg.createSizeMiB * 1000000)
                                         var res = backend.create_partition(dlg.currentDisk, dlg.createStartBytes, endB, dlg.createRole, dlg.createFs)
                                         dlg.statusError = !res.ok
                                         dlg.statusMsg = res.ok ? (res.path + " " + I18n.tr(I18n.lang, "pm_created")) : res.error

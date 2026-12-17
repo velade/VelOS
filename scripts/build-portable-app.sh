@@ -10,9 +10,10 @@ rm -rf "$REPO_ROOT/.build-portable-app"
 mkdir -p "$STAGE_DIR" "$OUT_DIR"
 
 cp -r "$REPO_ROOT/tools/portable-creator/"* "$STAGE_DIR/"
-cp -r "$REPO_ROOT/installer" "$STAGE_DIR/"
-cp -r "$REPO_ROOT/packages" "$STAGE_DIR/"
-cp -r "$REPO_ROOT/configs" "$STAGE_DIR/"
+mkdir -p "$STAGE_DIR/installer/qml"
+for qml_sub in theme components i18n assets; do
+    cp -r "$REPO_ROOT/installer/qml/$qml_sub" "$STAGE_DIR/installer/qml/"
+done
 echo "$BUILD_VER" > "$STAGE_DIR/BUILD_VERSION"
 chmod -R a+rX "$STAGE_DIR"
 chmod +x "$STAGE_DIR/app.py" "$STAGE_DIR/launch-linux.sh"

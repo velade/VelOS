@@ -112,13 +112,13 @@ Item {
 
     property double portableAvailGiB: {
         var reserveBytes = (root.installConfig.installMode === "usb_ventoy" && root.installConfig.usbCopyIso)
-            ? (4 * 1024 * 1024 * 1024)
-            : (1 * 1024 * 1024 * 1024)
+            ? (4 * 1000 * 1000 * 1000)
+            : (1 * 1000 * 1000 * 1000)
         if (root.installConfig.installMode === "usb_ventoy") {
             for (var i = 0; i < backend.usbDisks.length; i++) {
                 if (backend.usbDisks[i].path === root.installConfig.disk) {
                     var usable = backend.usbDisks[i].sizeBytes * 0.99 - reserveBytes
-                    return Math.max(0, Math.floor(usable / (1024 * 1024 * 1024)))
+                    return Math.max(0, Math.floor(usable / (1000 * 1000 * 1000)))
                 }
             }
             return 0
@@ -127,7 +127,7 @@ Item {
             for (var j = 0; j < backend.vtoyTargets.length; j++) {
                 if (backend.vtoyTargets[j].mountPoint === root.installConfig.vtoyMount) {
                     var avail = backend.vtoyTargets[j].availBytes * 0.99 - reserveBytes
-                    return Math.max(0, Math.floor(avail / (1024 * 1024 * 1024)))
+                    return Math.max(0, Math.floor(avail / (1000 * 1000 * 1000)))
                 }
             }
             return 0
@@ -628,7 +628,7 @@ Item {
                         spacing: 8
 
                         Text {
-                            text: I18n.tr(I18n.lang, "vtoy_size_label") + " — " + root.installConfig.vtoySizeGib + " GiB"
+                            text: I18n.tr(I18n.lang, "vtoy_size_label") + " — " + root.installConfig.vtoySizeGib + " GB"
                             color: M3Theme.primary
                             font.family: M3Theme.uiFont
                             font.pixelSize: 12

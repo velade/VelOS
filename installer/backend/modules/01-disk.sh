@@ -111,7 +111,7 @@ ENVEOF
     fi
 
     mkdir -p "$VTOY_IMG_DIR"
-    report_progress 7 "正在建立 ${VTOY_SIZE_GIB} GiB 固定大小 .vhd.vtoy 虛擬磁碟..."
+    report_progress 7 "正在建立 ${VTOY_SIZE_GIB} GB 固定大小 .vhd.vtoy 虛擬磁碟..."
     python3 "$INSTALLER_DIR/backend/lib/vhd_helper.py" create-vhd "$VTOY_IMG_PATH" "$VTOY_SIZE_GIB"
 
     LOOP_DEV=$(losetup -f --show -P "$VTOY_IMG_PATH")

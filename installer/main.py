@@ -14,12 +14,12 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtWebEngineQuick import QtWebEngineQuick
 
-MIN_REQUIRED_BYTES = 32 * 1024 ** 3  # 32 GiB 最低安裝空間門檻（系統安裝後約 21+ GiB）
+MIN_REQUIRED_BYTES = 32 * 1000 ** 3  # 32 GB (SI) 最低安裝空間門檻（系統安裝後約 21+ GB）
 
 
 def _recommend_vtoy_gib(avail_bytes):
-    # 預留 Ventoy EFI (32 MiB) + exFAT 中繼資料/對齊開銷 (約 1 GiB + 1%)
-    usable_gib = int((avail_bytes * 0.99 - 1024 * 1024 * 1024) // (1024 ** 3))
+    # 預留 Ventoy EFI (32 MB) + exFAT 中繼資料/對齊開銷 (約 1 GB + 1%)
+    usable_gib = int((avail_bytes * 0.99 - 1000 ** 3) // (1000 ** 3))
     for tier in (256, 128, 64, 32):
         if usable_gib >= tier:
             return tier
@@ -27,14 +27,14 @@ def _recommend_vtoy_gib(avail_bytes):
 
 
 def _format_size(size_bytes):
-    if size_bytes >= 1024 ** 4:
-        return f"{size_bytes / (1024 ** 4):.1f} TiB"
-    if size_bytes >= 1024 ** 3:
-        return f"{size_bytes / (1024 ** 3):.1f} GiB"
-    if size_bytes >= 1024 ** 2:
-        return f"{size_bytes / (1024 ** 2):.1f} MiB"
-    if size_bytes >= 1024:
-        return f"{size_bytes / 1024:.1f} KiB"
+    if size_bytes >= 1000 ** 4:
+        return f"{size_bytes / (1000 ** 4):.1f} TB"
+    if size_bytes >= 1000 ** 3:
+        return f"{size_bytes / (1000 ** 3):.1f} GB"
+    if size_bytes >= 1000 ** 2:
+        return f"{size_bytes / (1000 ** 2):.1f} MB"
+    if size_bytes >= 1000:
+        return f"{size_bytes / 1000:.1f} KB"
     return f"{size_bytes} B"
 
 
@@ -318,13 +318,13 @@ class InstallerBackend(QObject):
                 buf = mmap.mmap(-1, 4096)
                 buf.write(os.urandom(4096))
 
-                if test_mnt and shutil.disk_usage(test_mnt).free >= 64 * 1024 * 1024:
+                if test_mnt and shutil.disk_usage(test_mnt).free >= 64 * 1000 * 1000:
                     tmp_file = Path(test_mnt) / ".velos_speed_test.tmp"
-                    file_bytes = 32 * 1024 * 1024
+                    file_bytes = 32 * 1000 * 1000
                     blocks = file_bytes // 4096
-                    # 預先寫入 32 MiB 暫存檔
+                    # 預先寫入 32 MB 暫存檔
                     with open(tmp_file, "wb") as tf:
-                        chunk = b"\x5a" * (1024 * 1024)
+                        chunk = b"\x5a" * (1000 * 1000)
                         for _ in range(32):
                             tf.write(chunk)
                         tf.flush()
@@ -345,7 +345,7 @@ class InstallerBackend(QObject):
                         os.readv(fd, [buf])
                         reads += 1
                     r_elapsed = max(0.1, time.monotonic() - t0)
-                    read_mbs = (reads * 4096) / (1024 * 1024) / r_elapsed
+                    read_mbs = (reads * 4096) / (1000 * 1000) / r_elapsed
 
                     # 4K 隨機寫入（2.5 秒）
                     t1 = time.monotonic()
@@ -357,7 +357,7 @@ class InstallerBackend(QObject):
                         writes += 1
                     os.fsync(fd)
                     w_elapsed = max(0.1, time.monotonic() - t1)
-                    write_mbs = (writes * 4096) / (1024 * 1024) / w_elapsed
+                    write_mbs = (writes * 4096) / (1000 * 1000) / w_elapsed
 
                     if getattr(self, "_active_bench_disk", "") != disk_path:
                         return
@@ -376,7 +376,7 @@ class InstallerBackend(QObject):
                 # 2. 若為空白未格式化隨身碟或空間不足，自動退回純唯讀裸裝置測速
                 out = subprocess.check_output(["blockdev", "--getsize64", disk_path], text=True).strip()
                 disk_bytes = int(out)
-                max_blocks = max(1, min(disk_bytes, 2 * 1024 ** 3) // 4096)
+                max_blocks = max(1, min(disk_bytes, 2 * 1000 ** 3) // 4096)
                 flags = os.O_RDONLY | getattr(os, "O_DIRECT", 0)
                 fd = os.open(disk_path, flags)
                 t0 = time.monotonic()
@@ -387,7 +387,7 @@ class InstallerBackend(QObject):
                     os.readv(fd, [buf])
                     reads += 1
                 elapsed = max(0.1, time.monotonic() - t0)
-                read_mbs = (reads * 4096) / (1024 * 1024) / elapsed
+                read_mbs = (reads * 4096) / (1000 * 1000) / elapsed
 
                 if getattr(self, "_active_bench_disk", "") != disk_path:
                     return
@@ -545,8 +545,8 @@ class InstallerBackend(QObject):
                 size_b = int(fields[3].rstrip("B") or 0)
                 fs = fields[4].strip()
                 if fs == "free":
-                    # 忽略小於 2 MiB 的對齊縫隙
-                    if size_b < 2 * 1024 * 1024:
+                    # 忽略小於 2 MB 的對齊縫隙
+                    if size_b < 2 * 1000 * 1000:
                         continue
                     items.append({
                         "isFree": True,
@@ -622,7 +622,7 @@ class InstallerBackend(QObject):
         if aligned_start < mib:
             aligned_start = mib
         if end_bytes <= aligned_start + mib:
-            return {"ok": False, "error": "可用空間過小（至少需大於 2 MiB）"}
+            return {"ok": False, "error": "可用空間過小（至少需大於 2 MB）"}
 
         before_nums = {
             item["number"] for item in self.get_disk_layout(disk_path).get("items", [])

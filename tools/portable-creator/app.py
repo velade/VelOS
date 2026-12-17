@@ -53,7 +53,7 @@ def _find_uefi_fw(qemu_bin: str) -> str:
 
 
 def _append_vhd_footer(raw_path: Path, size_gib: int):
-    size_bytes = int(size_gib) * 1024 * 1024 * 1024
+    size_bytes = int(size_gib) * 1000 * 1000 * 1000
     total_sectors = size_bytes // 512
     spt, heads = 63, 16
     cyls = min(65535, total_sectors // (spt * heads))
@@ -124,7 +124,7 @@ class LauncherBackend(QObject):
             while not p.exists() and p != p.parent:
                 p = p.parent
             free_b = shutil.disk_usage(p).free
-            return max(0, int((free_b - 512 * 1024 * 1024) // (1024 ** 3)))
+            return max(0, int((free_b - 500 * 1000 * 1000) // (1000 ** 3)))
         except Exception:
             return 0
 
@@ -150,13 +150,13 @@ class LauncherBackend(QObject):
                     if d.get("type") != "disk" or (d.get("tran") or "").lower() != "usb":
                         continue
                     name = d.get("name", "")
-                    gib = int(d.get("size") or 0) / (1024 ** 3)
+                    gib = int(d.get("size") or 0) / (1000 ** 3)
                     model = (d.get("model") or "USB Drive").strip()
                     path = f"/dev/{name}"
                     mounts = [ch["mountpoint"] for ch in (d.get("children", []) or []) if ch.get("mountpoint")]
                     items.append({
                         "path": path,
-                        "label": f"{path} — {model} ({gib:.1f} GiB) [USB]",
+                        "label": f"{path} — {model} ({gib:.1f} GB) [USB]",
                         "mounted": len(mounts) > 0,
                         "mountInfo": ", ".join(mounts),
                     })
@@ -174,12 +174,12 @@ class LauncherBackend(QObject):
                     raw = [raw]
                 for d in raw:
                     num = d.get("Number")
-                    gib = int(d.get("Size") or 0) / (1024 ** 3)
+                    gib = int(d.get("Size") or 0) / (1000 ** 3)
                     model = d.get("FriendlyName") or "USB Drive"
                     path = rf"\\.\PhysicalDrive{num}"
                     items.append({
                         "path": path,
-                        "label": f"Disk {num} — {model} ({gib:.1f} GiB) [USB]",
+                        "label": f"Disk {num} — {model} ({gib:.1f} GB) [USB]",
                         "mounted": True,
                         "mountInfo": f"Disk {num}",
                     })
@@ -426,7 +426,7 @@ rmdir /mnt/velos-usb-inst || true
                 self.taskFinished.emit(False, "請先選擇有效的 VelOS-*.iso 映像檔。")
                 return
             if size_gib < 32:
-                self.taskFinished.emit(False, "隨身系統映像大小不可小於 32 GiB。")
+                self.taskFinished.emit(False, "隨身系統映像大小不可小於 32 GB。")
                 return
 
             qemu, cleanup_info, err = self._ensure_qemu()
@@ -439,7 +439,7 @@ rmdir /mnt/velos-usb-inst || true
             raw_tmp = target_dir / "VelOS-Portable.raw.tmp"
             final_vtoy = target_dir / "VelOS-Portable.vhd.vtoy"
             with open(raw_tmp, "wb") as f:
-                f.truncate(int(size_gib) * 1024 * 1024 * 1024)
+                f.truncate(int(size_gib) * 1000 * 1000 * 1000)
 
             cmd, notice = self._build_qemu_cmd(qemu, iso_p, f"file={raw_tmp},format=raw,if=virtio", "vhd")
             self.taskStatus.emit(True, f"已啟動安裝視窗，完成後將自動封裝為 VelOS-Portable.vhd.vtoy...{notice}")

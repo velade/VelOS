@@ -90,7 +90,7 @@ def _vhd_chs(total_sectors):
 
 
 def create_fixed_vhd(path_str, size_gib):
-    size_bytes = int(size_gib) * 1024 * 1024 * 1024
+    size_bytes = int(size_gib) * 1000 * 1000 * 1000
     total_sectors = size_bytes // 512
 
     footer = bytearray(512)
@@ -114,8 +114,8 @@ def create_fixed_vhd(path_str, size_gib):
 
     p = Path(path_str)
     p.parent.mkdir(parents=True, exist_ok=True)
-    # exFAT 不支援稀疏檔案，必須實際寫入零區塊；以 16 MiB 分塊寫入並即時回報進度，避免畫面看似卡死
-    chunk_size = 16 * 1024 * 1024
+    # exFAT 不支援稀疏檔案，必須實際寫入零區塊；以 10 MB 分塊寫入並即時回報進度，避免畫面看似卡死
+    chunk_size = 10 * 1000 * 1000
     zero_chunk = b"\x00" * chunk_size
     total_chunks = size_bytes // chunk_size
     report_every = max(1, total_chunks // 40)
@@ -124,9 +124,9 @@ def create_fixed_vhd(path_str, size_gib):
         for idx in range(total_chunks):
             f.write(zero_chunk)
             if (idx + 1) % report_every == 0 or (idx + 1) == total_chunks:
-                done_gib = ((idx + 1) * chunk_size) / (1024 ** 3)
+                done_gib = ((idx + 1) * chunk_size) / (1000 ** 3)
                 pct = int(((idx + 1) * 100) / total_chunks)
-                print(f"PROGRESS:7:正在建立 .vhd.vtoy 虛擬磁碟 ({done_gib:.1f} / {size_gib} GiB, {pct}%)...", flush=True)
+                print(f"PROGRESS:7:正在建立 .vhd.vtoy 虛擬磁碟 ({done_gib:.1f} / {size_gib} GB, {pct}%)...", flush=True)
         rem = size_bytes % chunk_size
         if rem:
             f.write(b"\x00" * rem)
