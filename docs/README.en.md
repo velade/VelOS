@@ -163,16 +163,18 @@ No need to hunt for Rufus, balenaEtcher, or CLI disk-writing commands. Run **Vel
   <img src="assets/vdi-en.png" width="85%" alt="VelOS Portable & Installer Creator UI" />
 </p>
 
-### Create Installer USB (Recommended Default)
-The **fastest, zero-hassle** way to prepare a VelOS installation drive:
-- **No VM or Extra Tools Required**: Works without QEMU or third-party flashing tools—just plug in a USB drive and start.
-- **Automated Ventoy & Theme Setup**: Downloads the latest Ventoy, applies the custom VelOS boot theme, copies the ISO to `/ventoy/Images/ISO/VelOS.iso`, and generates localized boot menu entries.
-- **Safety Guards**: Only lists external USB drives (internal disks are excluded) and confirms before unmounting/formatting.
-- **Plug & Install**: Boot from the finished USB drive to launch the full native VelOS installer (supporting Local Drive, OEM Pre-install, and Portable modes).
-
-### Advanced Portable Modes
-- **Create Portable USB (`VelOS Portable`)**: Deploy a full portable VelOS directly onto a high-speed USB drive (checks for local QEMU and offers on-demand temporary setup if missing).
-- **Create `.vhd.vtoy` Virtual Image**: Build a fixed-size `.vhd.vtoy` disk image in any folder and copy it to an existing Ventoy USB later—no need to wipe the whole drive.
+### 4-in-1 Multi-Select Workflow
+The **fastest, zero-hassle** way to deploy or carry VelOS:
+- **Automatic ISO Detection & Download**: No need to hunt for ISOs manually—clicking Start automatically uses any matching ISO in the tool's folder, or downloads the latest GitHub Release with a live progress bar and Cancel button.
+- **Mix & Match Checkboxes**: Select any combination of tasks in one go:
+  - **Add "Install VelOS" Entry (Recommended)**: Copies `/ventoy/Images/ISO/VelOS.iso` without a VM so you can boot straight into the full native VelOS installer (Local Drive, OEM, or Portable mode).
+  - **Install VelOS-Portable to USB**: Deploys `/ventoy/Images/System/VelOS-Portable.vhd.vtoy` on your USB drive and places "Boot VelOS Portable" first in the Ventoy boot menu (offers temporary QEMU setup if missing).
+  - **Create / Recreate Image**: Builds a fixed-size `.vhd.vtoy` virtual image at your chosen path, or boots an existing `.vhd.vtoy` directly into the installer.
+  - **Add "Arch/VelOS Rescue" Entry**: Downloads the latest official `archlinux.iso` to `/ventoy/Images/ISO/archlinux.iso` as a system rescue entry.
+- **Smart Ventoy Detection & Data Protection**:
+  - Lists external USB drives only (internal disks are excluded).
+  - **Never formats existing Ventoy drives**: Preserves all existing files, themes, and settings—only adding your selected entries and icons, with an optional non-destructive Ventoy upgrade prompt when an update is available.
+  - **New USB drives**: Requires two consecutive confirmation dialogs before initializing, then deploys the latest Ventoy and the VelOS boot theme automatically.
 
 ---
 

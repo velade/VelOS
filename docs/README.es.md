@@ -152,16 +152,18 @@ Sin necesidad de buscar Rufus, balenaEtcher ni comandos complejos: ejecuta **Cre
   <img src="assets/vdi-es.png" width="85%" alt="Creador de VelOS Portable y USB Instalador" />
 </p>
 
-### Crear USB Instalador (Recomendado)
-La forma **más rápida y sencilla** de preparar tu unidad de instalación de VelOS:
-- **Sin VM ni herramientas externas**: funciona sin QEMU ni grabadores de terceros.
-- **Configuración automática de Ventoy y tema**: descarga Ventoy, aplica el tema de arranque VelOS, copia la ISO en `/ventoy/Images/ISO/VelOS.iso` y genera el menú multilingüe.
-- **Protección de seguridad**: solo muestra unidades USB externas (protege los discos internos) y pide confirmación antes de formatear.
-- **Listo para instalar**: arranca desde el USB para usar el instalador nativo completo.
-
-### Modos portátiles avanzados
-- **Crear USB Portable (`VelOS Portable`)**: instala VelOS Portable completo en un USB rápido (descarga QEMU temporalmente si falta previa confirmación).
-- **Crear imagen `.vhd.vtoy`**: genera un disco virtual de tamaño fijo en la carpeta elegida para copiarlo luego a un USB con Ventoy.
+### Flujo multiselección 4 en 1
+La forma **más rápida y sencilla** de instalar o llevar VelOS contigo:
+- **Detección y descarga automática de ISO**: sin buscar archivos manualmente; al iniciar detecta cualquier ISO local o descarga la última Release de GitHub con barra de progreso y botón de cancelar.
+- **Opciones combinables en una sola ejecución**:
+  - **Añadir entrada «Instalar VelOS» (Recomendado)**: copia `/ventoy/Images/ISO/VelOS.iso` para arrancar directamente el instalador nativo completo.
+  - **Instalar VelOS-Portable en USB**: crea `/ventoy/Images/System/VelOS-Portable.vhd.vtoy` y lo coloca primero en el menú de Ventoy (instala QEMU temporalmente si falta).
+  - **Crear / recrear imagen**: genera una imagen `.vhd.vtoy` de tamaño fijo o abre una imagen existente directamente en el instalador.
+  - **Añadir entrada «Mantenimiento Arch/VelOS»**: descarga automáticamente la ISO oficial `archlinux.iso` en `/ventoy/Images/ISO/archlinux.iso`.
+- **Detección inteligente de Ventoy y protección de datos**:
+  - Solo muestra unidades USB externas.
+  - **Nunca formatea unidades con Ventoy instalado**: conserva tus archivos, temas y ajustes, añadiendo únicamente las entradas e iconos seleccionados (con actualización sin pérdida si hay nueva versión).
+  - **Unidades nuevas**: solicita doble confirmación antes de formatear y aplica automáticamente el tema de arranque de VelOS.
 
 ---
 

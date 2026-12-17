@@ -152,16 +152,18 @@ Plus besoin de chercher Rufus, balenaEtcher ou des commandes complexes : lancez 
   <img src="assets/vdi-fr.png" width="85%" alt="Créateur VelOS Portable & Clé d'installation" />
 </p>
 
-### Créer une clé d'installation (Recommandé)
-La méthode la **plus rapide et sans effort** pour préparer votre clé USB VelOS :
-- **Sans VM ni outil tiers** : fonctionne sans QEMU ni logiciel de flashage externe.
-- **Configuration Ventoy & thème automatisée** : télécharge Ventoy, applique le thème VelOS, copie l'ISO vers `/ventoy/Images/ISO/VelOS.iso` et génère le menu multilingue.
-- **Sécurité intégrée** : liste uniquement les clés USB externes (disques internes protégés) et demande confirmation avant formatage.
-- **Prête à installer** : démarrez sur la clé pour accéder à l'installateur natif complet.
-
-### Modes avancés Portable
-- **Créer clé Portable (`VelOS Portable`)** : installe un VelOS Portable complet sur une clé USB rapide (télécharge QEMU temporairement si absent après confirmation).
-- **Créer image `.vhd.vtoy`** : génère un disque virtuel de taille fixe dans le dossier de votre choix pour le copier sur une clé Ventoy existante.
+### Flux multi-sélection 4-en-1
+La méthode la **plus rapide et sans effort** pour installer ou emporter VelOS :
+- **Détection et téléchargement automatique de l'ISO** : inutile de chercher l'ISO manuellement ; au démarrage, l'outil détecte une ISO locale ou télécharge la dernière Release GitHub avec barre de progression et bouton Annuler.
+- **Options combinables à la carte** :
+  - **Ajouter l'entrée « Installer VelOS » (Recommandé)** : copie `/ventoy/Images/ISO/VelOS.iso` pour démarrer directement sur l'installateur natif complet.
+  - **Installer VelOS-Portable sur USB** : déploie `/ventoy/Images/System/VelOS-Portable.vhd.vtoy` et place « Démarrer VelOS Portable » en tête du menu Ventoy (installe QEMU temporairement si besoin).
+  - **Créer / recréer une image** : génère une image `.vhd.vtoy` de taille fixe ou ouvre directement une image existante dans l'installateur.
+  - **Ajouter l'entrée « Maintenance Arch/VelOS »** : télécharge automatiquement l'ISO officielle `archlinux.iso` vers `/ventoy/Images/ISO/archlinux.iso`.
+- **Détection Ventoy intelligente et protection des données** :
+  - Liste uniquement les clés USB externes.
+  - **Ne formate jamais une clé Ventoy existante** : conserve vos fichiers, thèmes et réglages, ajoute uniquement les entrées et icônes choisies (avec mise à niveau Ventoy sans perte si disponible).
+  - **Nouvelles clés USB** : double confirmation avant formatage, puis déploiement automatique du thème de démarrage VelOS.
 
 ---
 
