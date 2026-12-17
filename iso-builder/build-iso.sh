@@ -14,17 +14,19 @@ PROFILE_DIR="$REPO_ROOT/iso-builder/profile"
 WORK_DIR="$REPO_ROOT/.build-work"
 OUT_DIR="$REPO_ROOT/out"
 TARGET_OPT="$PROFILE_DIR/airootfs/opt/velos-installer"
-BUILD_VER="$(date +'%Y.%m.%d-%H%M')"
+if [[ "$RELEASE_MODE" == "true" ]]; then
+    BUILD_VER="${BUILD_VER:-$(date +'%Y.%m.%d-%H%M')}"
+else
+    BUILD_VER="${BUILD_VER:-test}"
+fi
 
 echo "==> 1. 清理舊的建置暫存與同步目錄 (版本: $BUILD_VER | 正式發布模式: $RELEASE_MODE)..."
 rm -rf "$WORK_DIR" "$TARGET_OPT" "$PROFILE_DIR/airootfs/usr/share/icons/Bibata-Material-Deep-Blue"
 mkdir -p "$TARGET_OPT" "$OUT_DIR" "$PROFILE_DIR/airootfs/etc"
 
-echo "==> 2. 同步最新 installer、packages 與 configs 至 ISO 映像內..."
+echo "==> 2. 同步最新 installer 與 packages 至 ISO 映像內（configs 與 optional-assets 將於安裝時從 Stable 分支拉取）..."
 cp -r "$REPO_ROOT/installer" "$TARGET_OPT/"
 cp -r "$REPO_ROOT/packages" "$TARGET_OPT/"
-cp -r "$REPO_ROOT/configs" "$TARGET_OPT/"
-[[ -d "$REPO_ROOT/optional-assets" ]] && cp -r "$REPO_ROOT/optional-assets" "$TARGET_OPT/"
 if [[ -d "/usr/share/icons/Bibata-Material-Deep-Blue" ]]; then
     mkdir -p "$PROFILE_DIR/airootfs/usr/share/icons"
     cp -r "/usr/share/icons/Bibata-Material-Deep-Blue" "$PROFILE_DIR/airootfs/usr/share/icons/"

@@ -179,8 +179,9 @@ fi
 # 同步 dms-greeter 快取目錄並修正路徑與權限（此時 greetd 已安裝，greeter 用戶已存在）
 if arch-chroot "$TARGET_MOUNT" id "greeter" >/dev/null 2>&1; then
     mkdir -p "$TARGET_MOUNT/var/cache/dms-greeter"
-    if [[ -d "$REPO_ROOT/configs/system/var/cache/dms-greeter" ]]; then
-        rsync -a --delete --exclude='.cache/' --exclude='users/' "$REPO_ROOT/configs/system/var/cache/dms-greeter/" "$TARGET_MOUNT/var/cache/dms-greeter/"
+    CONFIGS_DIR="${VELOS_CONFIGS_DIR:-$REPO_ROOT/configs}"
+    if [[ -d "$CONFIGS_DIR/system/var/cache/dms-greeter" ]]; then
+        rsync -a --delete --exclude='.cache/' --exclude='users/' "$CONFIGS_DIR/system/var/cache/dms-greeter/" "$TARGET_MOUNT/var/cache/dms-greeter/"
     fi
     if [[ "$INSTALL_MODE" != "oem" ]]; then
         # 強制重建 /var/cache/dms-greeter 內所有指向 /home/* 或 __VELOS_USER__ 的軟連結

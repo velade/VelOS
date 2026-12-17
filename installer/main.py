@@ -8,6 +8,7 @@ import json
 import shutil
 import threading
 import subprocess
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from PySide6.QtCore import QObject, Signal, Slot, Property, QProcess, QTimer
 from PySide6.QtGui import QGuiApplication
@@ -45,6 +46,7 @@ class InstallerBackend(QObject):
     usbBenchmarkFinished = Signal(bool, float, float, str, str)
     partitionsChanged = Signal()
     networkStatusChanged = Signal()
+    mirrorStatusChanged = Signal()
     timezoneDetected = Signal(str)
     progressChanged = Signal(int, str)
     logReceived = Signal(str)
@@ -58,6 +60,16 @@ class InstallerBackend(QObject):
         self._partitions = []
         self._recommended_disk_index = 0
         self._network_ok = False
+        self._network_state = "testing"
+        self._arch_mirror_state = "idle"
+        self._arch_mirror_desc = ""
+        self._aur_mirror_state = "idle"
+        self._aur_mirror_desc = ""
+        self._github_mirror_state = "idle"
+        self._github_mirror_desc = ""
+        self._best_arch_mirror = ""
+        self._best_aur_url = "https://aur.archlinux.org"
+        self._best_github_mirror = ""
         self._tz_detected = False
         self._is_live = os.environ.get("VELOS_LIVE_ISO") == "1"
         self._process = None
@@ -128,6 +140,46 @@ class InstallerBackend(QObject):
     @Property(bool, notify=networkStatusChanged)
     def networkOk(self):
         return self._network_ok
+
+    @Property(str, notify=mirrorStatusChanged)
+    def networkState(self):
+        return self._network_state
+
+    @Property(str, notify=mirrorStatusChanged)
+    def archMirrorState(self):
+        return self._arch_mirror_state
+
+    @Property(str, notify=mirrorStatusChanged)
+    def archMirrorDesc(self):
+        return self._arch_mirror_desc
+
+    @Property(str, notify=mirrorStatusChanged)
+    def aurMirrorState(self):
+        return self._aur_mirror_state
+
+    @Property(str, notify=mirrorStatusChanged)
+    def aurMirrorDesc(self):
+        return self._aur_mirror_desc
+
+    @Property(str, notify=mirrorStatusChanged)
+    def githubMirrorState(self):
+        return self._github_mirror_state
+
+    @Property(str, notify=mirrorStatusChanged)
+    def githubMirrorDesc(self):
+        return self._github_mirror_desc
+
+    @Property(str, notify=mirrorStatusChanged)
+    def bestArchMirror(self):
+        return self._best_arch_mirror
+
+    @Property(str, notify=mirrorStatusChanged)
+    def bestAurUrl(self):
+        return self._best_aur_url
+
+    @Property(str, notify=mirrorStatusChanged)
+    def bestGithubMirror(self):
+        return self._best_github_mirror
 
     @Slot(result="QVariantList")
     def get_timezones(self):
@@ -703,9 +755,181 @@ class InstallerBackend(QObject):
         self.refresh_partitions()
         return {"ok": True, "error": ""}
 
+    def _fmt_speed(self, bps):
+        if bps >= 1_000_000:
+            return f"{bps / 1_000_000:.1f} MB/s"
+        return f"{max(1, int(bps / 1000))} KB/s"
+
+    def _probe_download(self, url, timeout=4):
+        try:
+            cmd = [
+                "curl", "-fsSL", "--connect-timeout", "3", "--max-time", str(timeout),
+                "--speed-time", "2", "--speed-limit", "512",
+                "-o", "/dev/null",
+                "-w", "%{size_download} %{time_total} %{time_starttransfer}", url,
+            ]
+            res = subprocess.run(cmd, capture_output=True, text=True)
+            # exit 0 (下完) 或 exit 28 (達 max-time 截斷但已有大量資料傳輸) 皆可計算真實吞吐量
+            if res.returncode in (0, 28) and res.stdout.strip():
+                parts = res.stdout.strip().split()
+                if len(parts) >= 3:
+                    size_b = float(parts[0])
+                    t_total = float(parts[1])
+                    t_start = float(parts[2])
+                    xfer_t = max(0.02, t_total - t_start)
+                    if size_b > 4096:
+                        return size_b / xfer_t
+        except Exception:
+            pass
+        return None
+
+    def _probe_stable_speed(self, url, timeout=4):
+        # 連續兩次短時下載測速以兼顧速度與穩定性（取較低值懲罰波動過大節點）
+        s1 = self._probe_download(url, timeout=timeout)
+        if s1 is None:
+            return None
+        s2 = self._probe_download(url, timeout=timeout)
+        if s2 is None:
+            return None
+        return min(s1, s2) * 0.6 + ((s1 + s2) / 2.0) * 0.4
+
+    def _run_mirror_tests(self):
+        # 步驟 2：Arch Linux 鏡像站下載速度與穩定性測試
+        self._arch_mirror_state = "testing"
+        self._arch_mirror_desc = ""
+        self._aur_mirror_state = "idle"
+        self._aur_mirror_desc = ""
+        self._github_mirror_state = "idle"
+        self._github_mirror_desc = ""
+        self.mirrorStatusChanged.emit()
+
+        arch_candidates = [
+            ("TUNA 清華", "https://mirrors.tuna.tsinghua.edu.cn/archlinux"),
+            ("USTC 中科大", "https://mirrors.ustc.edu.cn/archlinux"),
+            ("Aliyun 阿里雲", "https://mirrors.aliyun.com/archlinux"),
+            ("BFSU 北外", "https://mirrors.bfsu.edu.cn/archlinux"),
+            ("NJU 南大", "https://mirror.nju.edu.cn/archlinux"),
+            ("Arch Geo", "https://geo.mirror.pkgbuild.com"),
+            ("Rackspace", "https://mirror.rackspace.com/archlinux"),
+        ]
+        arch_quick = []
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            futs = {
+                pool.submit(self._probe_download, f"{base_url}/extra/os/x86_64/extra.db", 3): (name, base_url)
+                for name, base_url in arch_candidates
+            }
+            for fut in as_completed(futs):
+                name, base_url = futs[fut]
+                bps = fut.result()
+                if bps is not None:
+                    arch_quick.append((bps, name, base_url))
+
+        arch_results = []
+        if arch_quick:
+            arch_quick.sort(key=lambda x: x[0], reverse=True)
+            # 並行對前三快候選進行穩定性複測
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                re_futs = {
+                    pool.submit(self._probe_download, f"{base_url}/extra/os/x86_64/extra.db", 3): (bps1, name, base_url)
+                    for bps1, name, base_url in arch_quick[:3]
+                }
+                for fut in as_completed(re_futs):
+                    bps1, name, base_url = re_futs[fut]
+                    bps2 = fut.result()
+                    score = (min(bps1, bps2) * 0.6 + ((bps1 + bps2) / 2.0) * 0.4) if bps2 else (bps1 * 0.5)
+                    arch_results.append((score, name, base_url))
+            for bps1, name, base_url in arch_quick[3:]:
+                arch_results.append((bps1 * 0.8, name, base_url))
+
+        if arch_results:
+            arch_results.sort(key=lambda x: x[0], reverse=True)
+            best_bps, best_name, best_url = arch_results[0]
+            self._best_arch_mirror = best_url
+            self._arch_mirror_state = "ok"
+            self._arch_mirror_desc = f"{best_name} ({self._fmt_speed(best_bps)})"
+            if os.geteuid() == 0:
+                try:
+                    lines = ["## VelOS Installer Auto-Ranked Mirrorlist"]
+                    for b, n, u in arch_results:
+                        lines.append(f"# {n} ({self._fmt_speed(b)})")
+                        lines.append(f"Server = {u}/$repo/os/$arch")
+                    Path("/etc/pacman.d/mirrorlist").write_text("\n".join(lines) + "\n", encoding="utf-8")
+                except Exception:
+                    pass
+        else:
+            self._arch_mirror_state = "error"
+            self._arch_mirror_desc = ""
+        self.mirrorStatusChanged.emit()
+
+        # 步驟 3：AUR 倉庫下載速度與穩定性測試
+        self._aur_mirror_state = "testing"
+        self.mirrorStatusChanged.emit()
+        aur_bps = self._probe_stable_speed("https://aur.archlinux.org/packages-meta-ext-v1.json.gz", timeout=4)
+        if aur_bps is None:
+            aur_bps = self._probe_download("https://aur.archlinux.org/packages.gz", timeout=4)
+        if aur_bps is None:
+            aur_bps = self._probe_download("https://aur.archlinux.org/rpc/v5/info?arg[]=yay-bin", timeout=3)
+        if aur_bps is not None:
+            self._best_aur_url = "https://aur.archlinux.org"
+            self._aur_mirror_state = "ok"
+            self._aur_mirror_desc = f"AUR ({self._fmt_speed(aur_bps)})"
+        else:
+            self._aur_mirror_state = "error"
+            self._aur_mirror_desc = ""
+        self.mirrorStatusChanged.emit()
+
+        # 步驟 4：GitHub 直連與加速節點下載速度與穩定性測試
+        self._github_mirror_state = "testing"
+        self.mirrorStatusChanged.emit()
+        test_file = "https://github.com/velade/VelOS/archive/refs/heads/Stable.tar.gz"
+        test_fallback = "https://github.com/velade/VelOS/releases/download/v2026.12.16-2129/VelOS-Desktop-Installer-2026.12.16-2129.zip"
+        gh_candidates = [
+            ("Direct", ""),
+            ("ghfast.top", "https://ghfast.top"),
+            ("gh-proxy.com", "https://gh-proxy.com"),
+            ("ghproxy.net", "https://ghproxy.net"),
+            ("mirror.ghproxy", "https://mirror.ghproxy.com"),
+        ]
+        def _probe_gh(item):
+            name, prefix = item
+            p_url = f"{prefix}/{test_file}" if prefix else test_file
+            bps = self._probe_stable_speed(p_url, timeout=6)
+            if bps is None:
+                fb_url = f"{prefix}/{test_fallback}" if prefix else test_fallback
+                bps = self._probe_download(fb_url, timeout=6)
+            if bps is not None:
+                # 若直連與代理速度接近，略微偏好直連避免第三方轉發波動
+                score = bps * 1.15 if prefix == "" else bps
+                return (score, bps, name, prefix)
+            return None
+
+        gh_results = []
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            for res in pool.map(_probe_gh, gh_candidates):
+                if res is not None:
+                    gh_results.append(res)
+
+        if gh_results:
+            gh_results.sort(key=lambda x: x[0], reverse=True)
+            _, best_bps, best_name, best_prefix = gh_results[0]
+            self._best_github_mirror = best_prefix
+            self._github_mirror_state = "ok"
+            self._github_mirror_desc = f"{best_name} ({self._fmt_speed(best_bps)})"
+        else:
+            self._best_github_mirror = ""
+            self._github_mirror_state = "error"
+            self._github_mirror_desc = ""
+        self.mirrorStatusChanged.emit()
+
     @Slot()
     def check_network(self):
         def _worker():
+            self._network_state = "testing"
+            self._arch_mirror_state = "idle"
+            self._aur_mirror_state = "idle"
+            self._github_mirror_state = "idle"
+            self.mirrorStatusChanged.emit()
+
             ok = False
             for url in ["http://archlinux.org", "https://tsinghua.edu.cn"]:
                 try:
@@ -721,19 +945,23 @@ class InstallerBackend(QObject):
             if self._network_ok != ok:
                 self._network_ok = ok
                 self.networkStatusChanged.emit()
-            if ok and not self._tz_detected:
-                for tz_url in ["http://ip-api.com" + "/line/?fields=timezone", "https://ipapi.co" + "/timezone/"]:
-                    try:
-                        tz_out = subprocess.check_output(
-                            ["curl", "-fsS", "--connect-timeout", "3", tz_url],
-                            text=True
-                        ).strip()
-                        if "/" in tz_out and len(tz_out) < 40:
-                            self._tz_detected = True
-                            self.timezoneDetected.emit(tz_out)
-                            break
-                    except Exception:
-                        pass
+            self._network_state = "ok" if ok else "error"
+            self.mirrorStatusChanged.emit()
+            if ok:
+                if not self._tz_detected:
+                    for tz_url in ["http://ip-api.com" + "/line/?fields=timezone", "https://ipapi.co" + "/timezone/"]:
+                        try:
+                            tz_out = subprocess.check_output(
+                                ["curl", "-fsS", "--connect-timeout", "3", tz_url],
+                                text=True
+                            ).strip()
+                            if "/" in tz_out and len(tz_out) < 40:
+                                self._tz_detected = True
+                                self.timezoneDetected.emit(tz_out)
+                                break
+                        except Exception:
+                            pass
+                self._run_mirror_tests()
         threading.Thread(target=_worker, daemon=True).start()
 
     @Slot(result="QVariantList")
@@ -755,6 +983,21 @@ class InstallerBackend(QObject):
             lines = log_p.read_text(encoding="utf-8", errors="replace").splitlines()
             return "\n".join(lines[-35:])
         return "無可用日誌記錄"
+
+    @Slot(str, result="QVariantMap")
+    def export_install_log(self, dest_dir=""):
+        try:
+            target_dir = Path(dest_dir.strip()) if dest_dir.strip() else Path.home()
+            target_dir.mkdir(parents=True, exist_ok=True)
+            out_path = target_dir / f"velos-install-{time.strftime('%Y%m%d-%H%M%S')}.log"
+            src_log = Path("/tmp/velos-install.log")
+            if src_log.exists():
+                shutil.copy2(src_log, out_path)
+            else:
+                out_path.write_text("\n".join(self._log_buffer), encoding="utf-8")
+            return {"ok": True, "path": str(out_path)}
+        except Exception as e:
+            return {"ok": False, "error": str(e)}
 
     @Property(int, notify=progressChanged)
     def currentPercent(self):

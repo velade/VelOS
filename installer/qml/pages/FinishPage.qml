@@ -1,12 +1,29 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Dialogs
 import "../theme"
 import "../components"
 import "../i18n"
 
 Item {
+    id: finishPage
     property bool installSuccess: true
+    property string exportStatusMsg: ""
+    property bool exportStatusOk: false
+
+    FolderDialog {
+        id: exportLogDialog
+        title: I18n.tr(I18n.lang, "log_export_dlg")
+        onAccepted: {
+            var dir = selectedFolder.toString().replace(/^file:\/\//, "")
+            var res = backend.export_install_log(dir)
+            finishPage.exportStatusOk = !!res.ok
+            finishPage.exportStatusMsg = res.ok
+                ? I18n.tr(I18n.lang, "log_exported").replace("%1", res.path)
+                : (res.error || "Export failed")
+        }
+    }
 
     ColumnLayout {
         anchors.fill: parent
@@ -130,11 +147,29 @@ Item {
             }
         }
 
+        Text {
+            visible: !installSuccess && finishPage.exportStatusMsg !== ""
+            text: finishPage.exportStatusMsg
+            color: finishPage.exportStatusOk ? M3Theme.primary : M3Theme.danger
+            font.family: M3Theme.uiFont
+            font.pixelSize: 12
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            Layout.fillWidth: true
+        }
+
         Item { Layout.fillHeight: installSuccess }
 
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
             spacing: 16
+            M3Button {
+                visible: !installSuccess
+                text: I18n.tr(I18n.lang, "btn_export_log")
+                filled: false
+                tonal: true
+                onClicked: exportLogDialog.open()
+            }
             M3Button {
                 visible: !installSuccess
                 text: I18n.tr(I18n.lang, "btn_retry")

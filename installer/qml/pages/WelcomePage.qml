@@ -338,65 +338,165 @@ Item {
             }
         }
 
-        // 網路狀態表面卡片
+        // 網路與四段式線路優選卡片（單一膠囊進度條含四段光條）
         Rectangle {
+            id: netOptCard
             Layout.fillWidth: true
             Layout.maximumWidth: 680
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredHeight: 58
+            Layout.preferredHeight: 74
             radius: M3Theme.radiusLarge
-            color: (backend ? backend.networkOk : false) ? M3Theme.successContainer : M3Theme.dangerContainer
 
-            RowLayout {
+            property bool allReady: backend
+                ? (backend.networkOk
+                    && backend.archMirrorState === "ok"
+                    && backend.aurMirrorState === "ok"
+                    && backend.githubMirrorState === "ok")
+                : false
+            property bool netFailed: backend ? backend.networkState === "error" : false
+            property string failedMirrorsText: {
+                if (!backend) return ""
+                var list = []
+                if (backend.archMirrorState === "error") list.push(I18n.tr(I18n.lang, "mirror_name_arch"))
+                if (backend.aurMirrorState === "error") list.push(I18n.tr(I18n.lang, "mirror_name_aur"))
+                if (backend.githubMirrorState === "error") list.push(I18n.tr(I18n.lang, "mirror_name_gh"))
+                return list.join(" / ")
+            }
+            property bool hasError: netFailed || failedMirrorsText !== ""
+
+            color: allReady
+                ? M3Theme.successContainer
+                : (hasError ? M3Theme.dangerContainer : M3Theme.surfaceContainerHigh)
+
+            property color fgColor: allReady
+                ? M3Theme.textOnSuccessContainer
+                : (hasError ? M3Theme.textOnDangerContainer : M3Theme.textOnSurface)
+
+            ColumnLayout {
                 anchors.fill: parent
                 anchors.leftMargin: 18
                 anchors.rightMargin: 14
-                spacing: 12
+                anchors.topMargin: 10
+                anchors.bottomMargin: 10
+                spacing: 8
 
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 12
+
+                    Rectangle {
+                        width: 10; height: 10; radius: 5
+                        color: netOptCard.allReady
+                            ? M3Theme.textOnSuccessContainer
+                            : (netOptCard.hasError ? M3Theme.textOnDangerContainer : M3Theme.primary)
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignVCenter
+                        spacing: 2
+                        Text {
+                            Layout.fillWidth: true
+                            text: netOptCard.allReady
+                                ? I18n.tr(I18n.lang, "net_ready_title")
+                                : (netOptCard.netFailed
+                                    ? I18n.tr(I18n.lang, "net_err_title")
+                                    : (netOptCard.failedMirrorsText !== ""
+                                        ? I18n.tr(I18n.lang, "mirror_err_title").replace("%1", netOptCard.failedMirrorsText)
+                                        : I18n.tr(I18n.lang, "net_optimizing_title")))
+                            color: netOptCard.fgColor
+                            font.family: M3Theme.uiFont
+                            font.pixelSize: 13
+                            font.weight: Font.DemiBold
+                            elide: Text.ElideRight
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            text: netOptCard.allReady && backend
+                                ? (backend.archMirrorDesc + "  ·  " + backend.aurMirrorDesc + "  ·  " + backend.githubMirrorDesc)
+                                : (netOptCard.netFailed
+                                    ? I18n.tr(I18n.lang, "net_err_desc")
+                                    : (netOptCard.failedMirrorsText !== ""
+                                        ? I18n.tr(I18n.lang, "mirror_err_desc")
+                                        : I18n.tr(I18n.lang, "net_optimizing_desc")))
+                            color: netOptCard.fgColor
+                            opacity: 0.85
+                            font.family: M3Theme.uiFont
+                            font.pixelSize: 11
+                            elide: Text.ElideRight
+                        }
+                    }
+
+                    M3Button {
+                        text: I18n.tr(I18n.lang, "btn_recheck")
+                        filled: false
+                        tonal: true
+                        enabled: true
+                        implicitHeight: 32
+                        Layout.alignment: Qt.AlignVCenter
+                        onClicked: backend.check_network()
+                    }
+                }
+
+                // 細條膠囊進度條：內含四段光條（無步驟文字）
                 Rectangle {
-                    width: 10; height: 10; radius: 5
-                    color: (backend ? backend.networkOk : false) ? M3Theme.textOnSuccessContainer : M3Theme.textOnDangerContainer
-                    Layout.alignment: Qt.AlignVCenter
-                }
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 6
+                    radius: 3
+                    color: M3Theme.isDark ? "#26ffffff" : "#1a000000"
 
-                ColumnLayout {
-                    Layout.alignment: Qt.AlignVCenter
-                    spacing: 2
-                    Text {
-                        text: (backend ? backend.networkOk : false) ? I18n.tr(I18n.lang, "net_ok_title") : I18n.tr(I18n.lang, "net_err_title")
-                        color: (backend ? backend.networkOk : false) ? M3Theme.textOnSuccessContainer : M3Theme.textOnDangerContainer
-                        font.family: M3Theme.uiFont
-                        font.pixelSize: 13
-                        font.weight: Font.DemiBold
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.margins: 1
+                        spacing: 4
+
+                        Repeater {
+                            model: [
+                                backend ? backend.networkState : "idle",
+                                backend ? backend.archMirrorState : "idle",
+                                backend ? backend.aurMirrorState : "idle",
+                                backend ? backend.githubMirrorState : "idle"
+                            ]
+                            delegate: Rectangle {
+                                id: segBar
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                                radius: 2
+                                color: modelData === "ok"
+                                    ? (M3Theme.isDark ? "#4ade80" : "#22c55e")
+                                    : (modelData === "error"
+                                        ? M3Theme.danger
+                                        : (modelData === "testing"
+                                            ? M3Theme.primary
+                                            : "transparent"))
+                                opacity: modelData === "testing" ? 1.0 : 1.0
+                                Behavior on color { ColorAnimation { duration: 220 } }
+
+                                SequentialAnimation on opacity {
+                                    running: modelData === "testing"
+                                    loops: Animation.Infinite
+                                    onRunningChanged: if (!running) segBar.opacity = 1.0
+                                    NumberAnimation { from: 1.0; to: 0.25; duration: 600; easing.type: Easing.InOutSine }
+                                    NumberAnimation { from: 0.25; to: 1.0; duration: 600; easing.type: Easing.InOutSine }
+                                }
+                            }
+                        }
                     }
-                    Text {
-                        text: (backend ? backend.networkOk : false) ? I18n.tr(I18n.lang, "net_ok_desc") : I18n.tr(I18n.lang, "net_err_desc")
-                        color: (backend ? backend.networkOk : false) ? M3Theme.textOnSuccessContainer : M3Theme.textOnDangerContainer
-                        opacity: 0.85
-                        font.family: M3Theme.uiFont
-                        font.pixelSize: 11
-                    }
-                }
-
-                Item { Layout.fillWidth: true }
-
-                M3Button {
-                    text: I18n.tr(I18n.lang, "btn_recheck")
-                    filled: false
-                    tonal: true
-                    enabled: true
-                    implicitHeight: 34
-                    Layout.alignment: Qt.AlignVCenter
-                    onClicked: backend.check_network()
                 }
             }
         }
 
-        // 置中「開始設定」主按鈕
+        // 置中「開始設定」主按鈕（須網路與三步驟鏡像站皆測試通過才能繼續）
         M3Button {
             text: I18n.tr(I18n.lang, "btn_start")
             filled: true
-            enabled: (backend ? backend.networkOk : false)
+            enabled: backend
+                ? (backend.networkOk
+                    && backend.archMirrorState === "ok"
+                    && backend.aurMirrorState === "ok"
+                    && backend.githubMirrorState === "ok")
+                : false
             implicitWidth: 200
             implicitHeight: 44
             Layout.alignment: Qt.AlignHCenter

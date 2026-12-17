@@ -75,8 +75,8 @@ Item {
                     },
                     {
                         mode: "vtoy_image",
-                        titleKey: "mode_vtoy_title",
-                        descKey: "mode_vtoy_desc",
+                        titleKey: (isDesktopTool && backend.desktopLauncherMode === "vhd") ? "mode_vtoy_desktop_title" : "mode_vtoy_title",
+                        descKey: (isDesktopTool && backend.desktopLauncherMode === "vhd") ? "mode_vtoy_desktop_desc" : "mode_vtoy_desc",
                         iconPath: iconImageFilePath,
                         available: !isDesktopTool || backend.desktopLauncherMode === "vhd",
                         badgeKey: (!isDesktopTool || backend.desktopLauncherMode === "vhd") ? "mode_go" : "mode_boot_only"

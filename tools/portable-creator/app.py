@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """VelOS Desktop Tool — Material 3 QML launcher (Windows & Linux x86_64).
-- Default mode: Create VelOS Installer USB (Ventoy + VelOS.iso, no QEMU required).
-- Portable modes: Dynamically detect or temporarily install QEMU, and clean up only if installed by us.
+- Downloads latest VelOS Release ISO (single .iso or split .iso.7z.*) on demand with progress & cancel.
+- Supports multi-select USB Ventoy setup (VelOS Installer, VelOS Portable VHD, Arch Rescue) with non-destructive Ventoy detection/upgrade.
+- Supports local VHD image creation or booting existing .vhd.vtoy images in QEMU.
 """
 import json
 import os
@@ -22,6 +23,64 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 APP_DIR = Path(__file__).resolve().parent
+VELOS_RELEASE_API = "https://api.github.com/repos/velade/VelOS/releases/latest"
+VENTOY_RELEASE_API = "https://api.github.com/repos/ventoy/Ventoy/releases/latest"
+ARCH_ISO_URLS = [
+    "https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso",
+    "https://mirror.rackspace.com/archlinux/iso/latest/archlinux-x86_64.iso",
+]
+
+VHD_LOCALE_TEXT = {
+    "zh_TW": {
+        "portable_alias": "啟動 VelOS Portable",
+        "iso_alias": "安裝 VelOS",
+        "arch_alias": "維護 Arch/VelOS",
+    },
+    "zh_CN": {
+        "portable_alias": "启动 VelOS Portable",
+        "iso_alias": "安装 VelOS",
+        "arch_alias": "维护 Arch/VelOS",
+    },
+    "en_US": {
+        "portable_alias": "Boot VelOS Portable",
+        "iso_alias": "Install VelOS",
+        "arch_alias": "Maintain Arch/VelOS",
+    },
+    "ja_JP": {
+        "portable_alias": "VelOS Portable を起動",
+        "iso_alias": "VelOS をインストール",
+        "arch_alias": "Arch/VelOS メンテナンス",
+    },
+    "ko_KR": {
+        "portable_alias": "VelOS Portable 부팅",
+        "iso_alias": "VelOS 설치",
+        "arch_alias": "Arch/VelOS 유지보수",
+    },
+    "de_DE": {
+        "portable_alias": "VelOS Portable starten",
+        "iso_alias": "VelOS installieren",
+        "arch_alias": "Arch/VelOS Wartung",
+    },
+    "fr_FR": {
+        "portable_alias": "Démarrer VelOS Portable",
+        "iso_alias": "Installer VelOS",
+        "arch_alias": "Maintenance Arch/VelOS",
+    },
+    "es_ES": {
+        "portable_alias": "Iniciar VelOS Portable",
+        "iso_alias": "Instalar VelOS",
+        "arch_alias": "Mantenimiento Arch/VelOS",
+    },
+    "ru_RU": {
+        "portable_alias": "Загрузить VelOS Portable",
+        "iso_alias": "Установить VelOS",
+        "arch_alias": "Обслуживание Arch/VelOS",
+    },
+}
+
+
+class CancelledError(Exception):
+    pass
 
 
 def _find_system_qemu() -> str:
@@ -52,8 +111,8 @@ def _find_uefi_fw(qemu_bin: str) -> str:
     return ""
 
 
-def _append_vhd_footer(raw_path: Path, size_gib: int):
-    size_bytes = int(size_gib) * 1000 * 1000 * 1000
+def _append_vhd_footer(raw_path: Path, size_gb: int):
+    size_bytes = int(size_gb) * 1000 * 1000 * 1000
     total_sectors = size_bytes // 512
     spt, heads = 63, 16
     cyls = min(65535, total_sectors // (spt * heads))
@@ -77,27 +136,150 @@ def _append_vhd_footer(raw_path: Path, size_gib: int):
         f.write(footer)
 
 
+def _setup_ventoy_config(
+    mnt_dir: Path,
+    lang: str = "zh_TW",
+    has_portable: bool = False,
+    has_velos: bool = False,
+    has_arch: bool = False,
+    preserve_existing: bool = False,
+):
+    ventoy_dir = mnt_dir / "ventoy"
+    ventoy_dir.mkdir(parents=True, exist_ok=True)
+    vjson_path = ventoy_dir / "ventoy.json"
+
+    cfg = {}
+    if vjson_path.is_file():
+        try:
+            cfg = json.loads(vjson_path.read_text(encoding="utf-8"))
+        except Exception:
+            cfg = {}
+
+    loc = VHD_LOCALE_TEXT.get(lang, VHD_LOCALE_TEXT["en_US"])
+    portable_rel = "/ventoy/Images/System/VelOS-Portable.vhd.vtoy"
+    velos_rel = "/ventoy/Images/ISO/VelOS.iso"
+    arch_rel = "/ventoy/Images/ISO/archlinux.iso"
+
+    if not preserve_existing:
+        # Fresh Ventoy install: check files on disk and apply full VelOS config & theme
+        if (mnt_dir / portable_rel.lstrip("/")).is_file():
+            has_portable = True
+        if (mnt_dir / velos_rel.lstrip("/")).is_file():
+            has_velos = True
+        if (mnt_dir / arch_rel.lstrip("/")).is_file():
+            has_arch = True
+
+        controls = cfg.get("control", [])
+        ctrl_map = {}
+        for item in controls:
+            if isinstance(item, dict):
+                ctrl_map.update(item)
+        ctrl_map.setdefault("VTOY_WIN11_BYPASS_CHECK", "0")
+        ctrl_map.setdefault("VTOY_WIN11_BYPASS_NRO", "0")
+        ctrl_map["VTOY_LINUX_REMOUNT"] = "1"
+        ctrl_map.setdefault("VTOY_SECONDARY_BOOT_MENU", "0")
+        ctrl_map["VTOY_MENU_LANGUAGE"] = lang
+        ctrl_map["VTOY_DEFAULT_SEARCH_ROOT"] = "/ventoy/Images"
+        cfg["control"] = [{k: v} for k, v in ctrl_map.items()]
+
+        cfg["theme"] = {
+            "file": "/ventoy/vel_theme/theme.txt",
+            "gfxmode": "max",
+            "fonts": [
+                "/ventoy/PingFangTC-Regular.otf"
+            ],
+        }
+
+    ordered_items = []
+    if has_portable:
+        ordered_items.append((portable_rel, loc["portable_alias"], "velos"))
+    if has_velos:
+        ordered_items.append((velos_rel, loc["iso_alias"], "velos"))
+    if has_arch:
+        ordered_items.append((arch_rel, loc["arch_alias"], "archcraft"))
+
+    managed_rels = {rel for rel, _, _ in ordered_items}
+    managed_names = {Path(rel).name for rel, _, _ in ordered_items}
+    old_aliases = [e for e in cfg.get("menu_alias", []) if e.get("image") not in managed_rels]
+    old_classes = [e for e in cfg.get("menu_class", []) if e.get("key") not in managed_names]
+
+    if preserve_existing:
+        # Put VelOS Portable first if selected; append other newly selected items while preserving user entries
+        new_head = [{"image": rel, "alias": al} for rel, al, _ in ordered_items if rel == portable_rel]
+        new_tail = [{"image": rel, "alias": al} for rel, al, _ in ordered_items if rel != portable_rel]
+        cfg["menu_alias"] = new_head + old_aliases + new_tail
+        cfg["menu_class"] = old_classes + [{"key": Path(rel).name, "class": cls} for rel, _, cls in ordered_items]
+        if isinstance(cfg.get("image_list"), list):
+            existing_imgs = list(cfg["image_list"])
+            for rel, _, _ in ordered_items:
+                if rel not in existing_imgs:
+                    if rel == portable_rel:
+                        existing_imgs.insert(0, rel)
+                    else:
+                        existing_imgs.append(rel)
+            cfg["image_list"] = existing_imgs
+    else:
+        old_imgs = [x for x in cfg.get("image_list", []) if x not in managed_rels]
+        cfg["menu_alias"] = [{"image": rel, "alias": al} for rel, al, _ in ordered_items] + old_aliases
+        cfg["menu_class"] = [{"key": Path(rel).name, "class": cls} for rel, _, cls in ordered_items] + old_classes
+        cfg["image_list"] = [rel for rel, _, _ in ordered_items] + old_imgs
+
+    vjson_path.write_text(json.dumps(cfg, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Copy Ventoy theme/font (fresh install) or only missing icons into user's configured theme (existing Ventoy)
+    for src_root in (APP_DIR / "ventoy", APP_DIR.parent.parent / "configs" / "ventoy"):
+        if not src_root.is_dir():
+            continue
+        if not preserve_existing:
+            src_theme = src_root / "vel_theme"
+            dst_theme = ventoy_dir / "vel_theme"
+            if src_theme.is_dir() and not dst_theme.exists():
+                shutil.copytree(src_theme, dst_theme)
+            src_font = src_root / "PingFangTC-Regular.otf"
+            dst_font = ventoy_dir / "PingFangTC-Regular.otf"
+            if src_font.is_file() and not dst_font.exists():
+                shutil.copy2(src_font, dst_font)
+        else:
+            theme_cfg = cfg.get("theme")
+            theme_file = theme_cfg.get("file", "") if isinstance(theme_cfg, dict) else ""
+            if theme_file:
+                icons_dir = (mnt_dir / theme_file.lstrip("/")).parent / "icons"
+                icons_dir.mkdir(parents=True, exist_ok=True)
+                src_icons = src_root / "vel_theme" / "icons"
+                needed_icons = set()
+                if has_portable or has_velos:
+                    needed_icons.add("velos.png")
+                if has_arch:
+                    needed_icons.add("archcraft.png")
+                for icon_name in needed_icons:
+                    src_icon = src_icons / icon_name
+                    dst_icon = icons_dir / icon_name
+                    if src_icon.is_file() and not dst_icon.exists():
+                        shutil.copy2(src_icon, dst_icon)
+        break
+
+
+def _ver_tuple(ver_str: str) -> tuple[int, ...]:
+    nums = re.findall(r"\d+", ver_str or "")
+    return tuple(int(x) for x in nums) if nums else (0,)
+
+
 class LauncherBackend(QObject):
     usbDisksChanged = Signal()
-    taskStatus = Signal(bool, str)       # (busy, message)
-    taskFinished = Signal(bool, str)     # (ok, message)
+    taskStatus = Signal(bool, str)                # (busy, message)
+    taskFinished = Signal(bool, str)              # (ok, message)
+    downloadProgress = Signal(float, str)         # (0.0..1.0, detail)
+    ventoyCheckResult = Signal(bool, str, bool, str)  # (has_ventoy, installed_ver, has_update, latest_ver)
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self._usb_disks = []
+        self._cancel_event = threading.Event()
         self.refresh_usb_disks()
 
     @Property(str, constant=True)
     def osName(self):
         return platform.system()
-
-    @Property(str, constant=True)
-    def defaultIso(self):
-        for search_dir in (APP_DIR, APP_DIR.parent, Path.cwd()):
-            isos = sorted(search_dir.glob("velos*.iso"), reverse=True)
-            if isos:
-                return str(isos[0])
-        return ""
 
     @Property(str, constant=True)
     def defaultVhdDir(self):
@@ -117,10 +299,21 @@ class LauncherBackend(QObject):
     def has_system_qemu(self):
         return bool(_find_system_qemu())
 
+    @Slot(str, result=bool)
+    def is_existing_vhd_file(self, path_str):
+        p = Path((path_str or "").strip())
+        return p.is_file() and p.name.endswith((".vhd.vtoy", ".vhd"))
+
+    @Slot()
+    def cancel_task(self):
+        self._cancel_event.set()
+
     @Slot(str, result=int)
     def get_folder_avail_gib(self, folder_path):
         try:
             p = Path(folder_path.strip() or str(Path.home()))
+            if p.is_file():
+                p = p.parent
             while not p.exists() and p != p.parent:
                 p = p.parent
             free_b = shutil.disk_usage(p).free
@@ -150,13 +343,13 @@ class LauncherBackend(QObject):
                     if d.get("type") != "disk" or (d.get("tran") or "").lower() != "usb":
                         continue
                     name = d.get("name", "")
-                    gib = int(d.get("size") or 0) / (1000 ** 3)
+                    gb = int(d.get("size") or 0) / (1000 ** 3)
                     model = (d.get("model") or "USB Drive").strip()
                     path = f"/dev/{name}"
                     mounts = [ch["mountpoint"] for ch in (d.get("children", []) or []) if ch.get("mountpoint")]
                     items.append({
                         "path": path,
-                        "label": f"{path} — {model} ({gib:.1f} GB) [USB]",
+                        "label": f"{path} — {model} ({gb:.1f} GB) [USB]",
                         "mounted": len(mounts) > 0,
                         "mountInfo": ", ".join(mounts),
                     })
@@ -174,12 +367,12 @@ class LauncherBackend(QObject):
                     raw = [raw]
                 for d in raw:
                     num = d.get("Number")
-                    gib = int(d.get("Size") or 0) / (1000 ** 3)
+                    gb = int(d.get("Size") or 0) / (1000 ** 3)
                     model = d.get("FriendlyName") or "USB Drive"
                     path = rf"\\.\PhysicalDrive{num}"
                     items.append({
                         "path": path,
-                        "label": f"Disk {num} — {model} ({gib:.1f} GB) [USB]",
+                        "label": f"Disk {num} — {model} ({gb:.1f} GB) [USB]",
                         "mounted": True,
                         "mountInfo": f"Disk {num}",
                     })
@@ -187,6 +380,103 @@ class LauncherBackend(QObject):
                 pass
         self._usb_disks = items
         self.usbDisksChanged.emit()
+
+    def _detect_ventoy_linux(self, disk_path: str) -> tuple[bool, str]:
+        """Detect if VTOYEFI exists on disk_path and try to read its Ventoy version."""
+        try:
+            out = subprocess.check_output(
+                ["lsblk", "-J", "-o", "NAME,PATH,PARTLABEL,LABEL,MOUNTPOINT", disk_path],
+                text=True
+            )
+            data = json.loads(out)
+            children = []
+            for blk in data.get("blockdevices", []):
+                children.extend(blk.get("children") or [])
+            vtoy_part = None
+            for ch in children:
+                plabel = (ch.get("partlabel") or "").upper()
+                label = (ch.get("label") or "").upper()
+                if plabel == "VTOYEFI" or label == "VTOYEFI":
+                    vtoy_part = ch
+                    break
+            if not vtoy_part:
+                return False, ""
+
+            mnt = vtoy_part.get("mountpoint")
+            mounted_here = False
+            if not mnt:
+                r = subprocess.run(
+                    ["udisksctl", "mount", "-b", vtoy_part["path"], "--no-user-interaction"],
+                    capture_output=True, text=True
+                )
+                if r.returncode == 0:
+                    m = re.search(r"at\s+(/[^\s.]+)", r.stdout)
+                    if m:
+                        mnt = m.group(1)
+                        mounted_here = True
+
+            ver = ""
+            if mnt:
+                for rel_file in ("ventoy/version", "grub/grub.cfg"):
+                    fp = Path(mnt) / rel_file
+                    if fp.is_file():
+                        txt = fp.read_text(encoding="utf-8", errors="ignore")
+                        if rel_file == "ventoy/version":
+                            ver = txt.strip().splitlines()[0].strip()
+                            break
+                        m = re.search(r'VENTOY_VERSION\s*=\s*"?([0-9.]+)"?', txt)
+                        if m:
+                            ver = m.group(1)
+                            break
+                if mounted_here:
+                    subprocess.run(["udisksctl", "unmount", "-b", vtoy_part["path"]], capture_output=True)
+            return True, ver
+        except Exception:
+            return False, ""
+
+    @Slot(str)
+    def inspect_usb_ventoy(self, disk_path):
+        def _worker():
+            if not disk_path:
+                self.ventoyCheckResult.emit(False, "", False, "")
+                return
+            has_vtoy = False
+            inst_ver = ""
+            if platform.system() == "Linux":
+                has_vtoy, inst_ver = self._detect_ventoy_linux(disk_path)
+            elif platform.system() == "Windows":
+                try:
+                    num = re.search(r"(\d+)$", disk_path)
+                    if num:
+                        out = subprocess.check_output(
+                            ["powershell", "-NoProfile", "-Command",
+                             f"Get-Partition -DiskNumber {num.group(1)} | Get-Volume | Select-Object FileSystemLabel | ConvertTo-Json"],
+                            text=True
+                        )
+                        if "VTOYEFI" in out.upper():
+                            has_vtoy = True
+                except Exception:
+                    pass
+
+            latest_ver = ""
+            has_update = False
+            if has_vtoy:
+                try:
+                    req = urllib.request.Request(
+                        VENTOY_RELEASE_API,
+                        headers={"User-Agent": "VelOS-Desktop-Launcher"}
+                    )
+                    with urllib.request.urlopen(req, timeout=10) as resp:
+                        rel = json.loads(resp.read().decode("utf-8"))
+                    latest_ver = (rel.get("tag_name") or "").lstrip("vV")
+                    if inst_ver and latest_ver and _ver_tuple(latest_ver) > _ver_tuple(inst_ver):
+                        has_update = True
+                except Exception:
+                    pass
+
+            self.ventoyCheckResult.emit(has_vtoy, inst_ver, has_update, latest_ver)
+
+        threading.Thread(target=_worker, daemon=True).start()
 
     def _unmount_usb(self, disk_path: str) -> tuple[bool, str]:
         if platform.system() != "Linux":
@@ -204,11 +494,162 @@ class LauncherBackend(QObject):
         except Exception as e:
             return False, str(e)
 
+    def _download_file(self, url: str, dest: Path, label: str, base_done: int = 0, grand_total: int = 0) -> int:
+        import time
+        req = urllib.request.Request(url, headers={"User-Agent": "VelOS-Desktop-Launcher"})
+        tmp = dest.with_suffix(dest.suffix + ".part")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            file_total = int(resp.headers.get("Content-Length") or 0)
+            eff_total = grand_total or file_total
+            done = 0
+            t0 = time.monotonic()
+            with open(tmp, "wb") as f:
+                while True:
+                    if self._cancel_event.is_set():
+                        raise CancelledError("使用者已取消下載")
+                    chunk = resp.read(131072)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    done += len(chunk)
+                    elapsed = max(0.1, time.monotonic() - t0)
+                    speed_mb = (done / (1000 * 1000)) / elapsed
+                    overall_done = base_done + done
+                    frac = min(1.0, overall_done / eff_total) if eff_total > 0 else 0.0
+                    done_mb = overall_done / (1000 * 1000)
+                    tot_mb = eff_total / (1000 * 1000)
+                    detail = f"{label} ({done_mb:.1f} / {tot_mb:.1f} MB · {speed_mb:.1f} MB/s)" if eff_total > 0 else f"{label} ({done_mb:.1f} MB)"
+                    self.downloadProgress.emit(frac, detail)
+        tmp.replace(dest)
+        return done
+
+    @staticmethod
+    def _find_local_iso(prefix: str) -> Path | None:
+        for search_dir in (APP_DIR, APP_DIR.parent, Path.cwd()):
+            if not search_dir.is_dir():
+                continue
+            matches = sorted(
+                (
+                    p for p in search_dir.iterdir()
+                    if p.is_file()
+                    and p.name.lower().startswith(prefix)
+                    and p.name.lower().endswith(".iso")
+                    and p.stat().st_size > 100 * 1000 * 1000
+                ),
+                key=lambda p: p.name,
+                reverse=True,
+            )
+            if matches:
+                return matches[0]
+        return None
+
+    def _download_velos_iso(self) -> Path:
+        local_iso = self._find_local_iso("velos")
+        if local_iso:
+            self.downloadProgress.emit(1.0, f"已自動識別本機映像：{local_iso.name}")
+            return local_iso
+
+        self.taskStatus.emit(True, "正在從 GitHub 取得最新 VelOS Release 資訊...")
+        req = urllib.request.Request(VELOS_RELEASE_API, headers={"User-Agent": "VelOS-Desktop-Launcher"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            rel = json.loads(resp.read().decode("utf-8"))
+
+        tag = rel.get("tag_name") or "latest"
+        assets = rel.get("assets", [])
+        cached_iso = APP_DIR / f"velos-{tag}.iso"
+
+        iso_asset = next((a for a in assets if a["name"].endswith(".iso")), None)
+        split_assets = sorted(
+            [a for a in assets if ".iso.7z." in a["name"]],
+            key=lambda a: a["name"]
+        )
+
+        if iso_asset:
+            expected_size = int(iso_asset.get("size") or 0)
+            if cached_iso.is_file() and (expected_size == 0 or cached_iso.stat().st_size == expected_size):
+                self.downloadProgress.emit(1.0, f"已使用本機映像：{cached_iso.name}")
+                return cached_iso
+            self.taskStatus.emit(True, f"正在下載 {iso_asset['name']}...")
+            self._download_file(iso_asset["browser_download_url"], cached_iso, iso_asset["name"], 0, expected_size)
+            return cached_iso
+
+        if split_assets:
+            if cached_iso.is_file() and cached_iso.stat().st_size > 100 * 1000 * 1000:
+                self.downloadProgress.emit(1.0, f"已使用本機映像：{cached_iso.name}")
+                return cached_iso
+
+            seven_z = shutil.which("7z") or shutil.which("7zz") or shutil.which("7za")
+            if not seven_z and platform.system() == "Windows":
+                for c in (r"C:\Program Files\7-Zip\7z.exe", r"C:\Program Files (x86)\7-Zip\7z.exe"):
+                    if Path(c).is_file():
+                        seven_z = c
+                        break
+            if not seven_z:
+                raise RuntimeError("偵測到分段壓縮 ISO，請先安裝 7-Zip (p7zip / 7z) 後再試。")
+
+            grand_total = sum(int(a.get("size") or 0) for a in split_assets)
+            base_done = 0
+            part_paths = []
+            for a in split_assets:
+                p = APP_DIR / a["name"]
+                sz = int(a.get("size") or 0)
+                part_paths.append(p)
+                if p.is_file() and sz > 0 and p.stat().st_size == sz:
+                    base_done += sz
+                    continue
+                self.taskStatus.emit(True, f"正在下載 {a['name']}...")
+                self._download_file(a["browser_download_url"], p, a["name"], base_done, grand_total)
+                base_done += sz
+
+            if self._cancel_event.is_set():
+                raise CancelledError("使用者已取消下載")
+
+            self.taskStatus.emit(True, "正在合併並解壓縮 VelOS ISO...")
+            extract_dir = APP_DIR / f".extract-{tag}"
+            shutil.rmtree(extract_dir, ignore_errors=True)
+            extract_dir.mkdir(parents=True, exist_ok=True)
+            subprocess.check_call([seven_z, "x", "-y", f"-o{extract_dir}", str(part_paths[0])])
+            extracted_isos = list(extract_dir.glob("*.iso"))
+            if not extracted_isos:
+                raise RuntimeError("解壓縮後找不到 .iso 檔案。")
+            extracted_isos[0].replace(cached_iso)
+            shutil.rmtree(extract_dir, ignore_errors=True)
+            for p in part_paths:
+                p.unlink(missing_ok=True)
+            return cached_iso
+
+        raise RuntimeError(f"Release {tag} 中找不到可用的 .iso 或 .iso.7z.* 資源。")
+
+    def _download_arch_iso(self) -> Path:
+        local_arch = self._find_local_iso("archlinux")
+        if local_arch:
+            self.downloadProgress.emit(1.0, f"已自動識別本機映像：{local_arch.name}")
+            return local_arch
+
+        dest = APP_DIR / "archlinux-x86_64.iso"
+        last_err = None
+        for url in ARCH_ISO_URLS:
+            try:
+                head_req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "VelOS-Desktop-Launcher"})
+                remote_len = 0
+                try:
+                    with urllib.request.urlopen(head_req, timeout=10) as hr:
+                        remote_len = int(hr.headers.get("Content-Length") or 0)
+                except Exception:
+                    pass
+                if dest.is_file() and remote_len > 0 and dest.stat().st_size == remote_len:
+                    self.downloadProgress.emit(1.0, "已使用快取：archlinux-x86_64.iso")
+                    return dest
+                self.taskStatus.emit(True, "正在下載官方 Arch Linux 網路安裝鏡像...")
+                self._download_file(url, dest, "archlinux-x86_64.iso", 0, remote_len)
+                return dest
+            except CancelledError:
+                raise
+            except Exception as e:
+                last_err = e
+        raise RuntimeError(f"下載 Arch Linux 官方鏡像失敗：{last_err}")
+
     def _ensure_qemu(self) -> tuple[str, dict | None, str]:
-        """Return (qemu_path, cleanup_info_or_None, error_msg).
-        If QEMU is already installed on the system, cleanup_info is None (never uninstall).
-        If missing on Linux/Windows, installs temporarily and returns cleanup_info.
-        """
         existing = _find_system_qemu()
         if existing:
             return existing, None, ""
@@ -297,169 +738,213 @@ class LauncherBackend(QObject):
             cmd.extend(["-accel", "whpx,kernel-irqchip=off", "-accel", "tcg"])
         return cmd, notice
 
-    @Slot(str, str)
-    def create_installer_usb(self, iso_path, disk_path):
-        """Mode 1 (Default): Write Ventoy + VelOS.iso directly to USB without QEMU."""
-        def _worker():
-            iso_p = Path(iso_path.strip())
-            if not iso_path.strip() or not iso_p.is_file():
-                self.taskFinished.emit(False, "請先選擇有效的 VelOS-*.iso 映像檔。")
-                return
-            if not disk_path:
-                self.taskFinished.emit(False, "請先選擇一支目標 USB 隨身碟。")
-                return
+    def _run_qemu_with_vhd(self, iso_p: Path, target_vtoy: Path, size_gb: int, mode_tag: str):
+        qemu, cleanup_info, err = self._ensure_qemu()
+        if not qemu:
+            raise RuntimeError(err)
 
-            if platform.system() != "Linux":
-                self.taskFinished.emit(False, "Windows 端免 QEMU 直寫 Ventoy 請使用官方 Ventoy2Disk.exe 選擇該隨身碟後將 VelOS.iso 複製到 /ventoy/Images/ISO/VelOS.iso。")
-                return
+        try:
+            if target_vtoy.is_file():
+                drive_arg = f"file={target_vtoy},format=vpc,if=virtio"
+                cmd, notice = self._build_qemu_cmd(qemu, iso_p, drive_arg, mode_tag)
+                self.taskStatus.emit(True, f"已開啟現有映像並啟動安裝精靈...{notice}")
+                proc = subprocess.Popen(cmd)
+                rc = proc.wait()
+                if rc != 0:
+                    raise RuntimeError(f"QEMU 已結束（退出碼 {rc}）")
+            else:
+                target_vtoy.parent.mkdir(parents=True, exist_ok=True)
+                raw_tmp = target_vtoy.with_name("VelOS-Portable.raw.tmp")
+                with open(raw_tmp, "wb") as f:
+                    f.truncate(int(size_gb) * 1000 * 1000 * 1000)
 
-            ok_umount, um_err = self._unmount_usb(disk_path)
-            if not ok_umount:
-                self.taskFinished.emit(False, um_err)
-                return
-
-            try:
-                self.taskStatus.emit(True, "正在從 GitHub 取得最新版 Ventoy...")
-                req = urllib.request.Request(
-                    "https://api.github.com/repos/ventoy/Ventoy/releases/latest",
-                    headers={"User-Agent": "VelOS-Desktop-Launcher"}
-                )
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    rel = json.loads(resp.read().decode("utf-8"))
-                url = next((a["browser_download_url"] for a in rel.get("assets", []) if a["name"].endswith("linux.tar.gz")), "")
-                if not url:
-                    self.taskFinished.emit(False, "無法取得最新版 Ventoy 下載連結。")
-                    return
-
-                vtoy_tmp = Path("/tmp/velos-ventoy-dl")
-                shutil.rmtree(vtoy_tmp, ignore_errors=True)
-                vtoy_tmp.mkdir(parents=True, exist_ok=True)
-                tgz = vtoy_tmp / "ventoy.tar.gz"
-                urllib.request.urlretrieve(url, tgz)
-                subprocess.check_call(["tar", "-xzf", str(tgz), "-C", str(vtoy_tmp)])
-
-                self.taskStatus.emit(True, f"正在格式化隨身碟 {disk_path} 並寫入 Ventoy + VelOS.iso...")
-                data_part = f"{disk_path}p1" if ("nvme" in disk_path or "mmcblk" in disk_path) else f"{disk_path}1"
-                script = f"""
-set -euo pipefail
-VTOY_SCRIPT=$(find "{vtoy_tmp}" -maxdepth 3 -type f -name "Ventoy2Disk.sh" | head -n1)
-(cd "$(dirname "$VTOY_SCRIPT")" && printf 'y\\ny\\n' | bash ./Ventoy2Disk.sh -I -g "{disk_path}")
-partprobe "{disk_path}" && sleep 2
-mkdir -p /mnt/velos-usb-inst
-mount "{data_part}" /mnt/velos-usb-inst
-mkdir -p /mnt/velos-usb-inst/ventoy/Images/ISO
-cp -f "{iso_p}" /mnt/velos-usb-inst/ventoy/Images/ISO/VelOS.iso
-sync
-umount /mnt/velos-usb-inst
-rmdir /mnt/velos-usb-inst || true
-"""
-                r = subprocess.run(["pkexec", "bash", "-c", script], capture_output=True, text=True)
-                if r.returncode != 0:
-                    self.taskFinished.emit(False, f"寫入失敗：{r.stderr.strip() or r.stdout.strip()}")
-                    return
-                self.taskFinished.emit(True, f"VelOS 安裝碟已製作完成！（{disk_path}）\n重開機從該隨身碟啟動即可安裝 VelOS。")
-            except Exception as e:
-                self.taskFinished.emit(False, f"製作安裝碟失敗：{e}")
-
-        threading.Thread(target=_worker, daemon=True).start()
-
-    @Slot(str, str)
-    def launch_usb_portable_mode(self, iso_path, disk_path):
-        def _worker():
-            iso_p = Path(iso_path.strip())
-            if not iso_path.strip() or not iso_p.is_file():
-                self.taskFinished.emit(False, "請先選擇有效的 VelOS-*.iso 映像檔。")
-                return
-            if not disk_path:
-                self.taskFinished.emit(False, "請先選擇一支目標 USB 隨身碟。")
-                return
-
-            ok_umount, um_err = self._unmount_usb(disk_path)
-            if not ok_umount:
-                self.taskFinished.emit(False, um_err)
-                return
-
-            qemu, cleanup_info, err = self._ensure_qemu()
-            if not qemu:
-                self.taskFinished.emit(False, err)
-                return
-
-            cmd, notice = self._build_qemu_cmd(qemu, iso_p, f"file={disk_path},format=raw,if=virtio", "usb")
-            self.taskStatus.emit(True, f"正在安裝視窗執行 VelOS 隨身系統安裝...{notice}")
-            try:
-                sys_name = platform.system()
-                if sys_name == "Linux" and hasattr(os, "geteuid") and os.geteuid() != 0:
-                    env_vars = [
-                        f"{k}={os.environ[k]}"
-                        for k in ("DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS")
-                        if k in os.environ
-                    ]
-                    proc = subprocess.Popen(["pkexec", "env", *env_vars, *cmd])
-                elif sys_name == "Windows":
-                    import ctypes
-                    if not ctypes.windll.shell32.IsUserAnAdmin():
-                        arg_str = " ".join(f'"{a}"' for a in cmd[1:])
-                        proc = subprocess.Popen([
-                            "powershell", "-NoProfile", "-Command",
-                            f"Start-Process -FilePath '{cmd[0]}' -ArgumentList '{arg_str}' -Verb RunAs -Wait"
-                        ])
-                    else:
-                        proc = subprocess.Popen(cmd)
-                else:
-                    proc = subprocess.Popen(cmd)
-                proc.wait()
-                self.taskFinished.emit(True, "隨身系統安裝視窗已結束。")
-            except Exception as e:
-                self.taskFinished.emit(False, f"啟動失敗：{e}")
-            finally:
-                if cleanup_info:
-                    self.taskStatus.emit(True, "正在清理臨時安裝的 QEMU 環境...")
-                    self._cleanup_temp_qemu(cleanup_info)
-
-        threading.Thread(target=_worker, daemon=True).start()
-
-    @Slot(str, str, int)
-    def launch_vhd_mode(self, iso_path, out_dir, size_gib):
-        def _worker():
-            iso_p = Path(iso_path.strip())
-            if not iso_path.strip() or not iso_p.is_file():
-                self.taskFinished.emit(False, "請先選擇有效的 VelOS-*.iso 映像檔。")
-                return
-            if size_gib < 32:
-                self.taskFinished.emit(False, "隨身系統映像大小不可小於 32 GB。")
-                return
-
-            qemu, cleanup_info, err = self._ensure_qemu()
-            if not qemu:
-                self.taskFinished.emit(False, err)
-                return
-
-            target_dir = Path(out_dir.strip() or self.defaultVhdDir)
-            target_dir.mkdir(parents=True, exist_ok=True)
-            raw_tmp = target_dir / "VelOS-Portable.raw.tmp"
-            final_vtoy = target_dir / "VelOS-Portable.vhd.vtoy"
-            with open(raw_tmp, "wb") as f:
-                f.truncate(int(size_gib) * 1000 * 1000 * 1000)
-
-            cmd, notice = self._build_qemu_cmd(qemu, iso_p, f"file={raw_tmp},format=raw,if=virtio", "vhd")
-            self.taskStatus.emit(True, f"已啟動安裝視窗，完成後將自動封裝為 VelOS-Portable.vhd.vtoy...{notice}")
-            try:
+                drive_arg = f"file={raw_tmp},format=raw,if=virtio"
+                cmd, notice = self._build_qemu_cmd(qemu, iso_p, drive_arg, mode_tag)
+                self.taskStatus.emit(True, f"已啟動安裝視窗，完成後將自動封裝為 {target_vtoy.name}...{notice}")
                 proc = subprocess.Popen(cmd)
                 rc = proc.wait()
                 if rc == 0 and raw_tmp.exists():
-                    _append_vhd_footer(raw_tmp, size_gib)
-                    if final_vtoy.exists():
-                        final_vtoy.unlink()
-                    raw_tmp.rename(final_vtoy)
-                    self.taskFinished.emit(True, f"已完成並封裝為 Ventoy 映像：{final_vtoy}")
+                    _append_vhd_footer(raw_tmp, size_gb)
+                    if target_vtoy.exists():
+                        target_vtoy.unlink()
+                    raw_tmp.rename(target_vtoy)
                 else:
-                    self.taskFinished.emit(False, f"安裝視窗已結束（退出碼 {rc}），暫存檔保留於：{raw_tmp}")
+                    raise RuntimeError(f"安裝視窗已結束（退出碼 {rc}），暫存檔保留於：{raw_tmp}")
+        finally:
+            if cleanup_info:
+                self.taskStatus.emit(True, "正在清理臨時安裝的 QEMU 環境...")
+                self._cleanup_temp_qemu(cleanup_info)
+
+    def _download_ventoy_linux(self) -> Path:
+        self.taskStatus.emit(True, "正在從 GitHub 取得最新版 Ventoy...")
+        req = urllib.request.Request(VENTOY_RELEASE_API, headers={"User-Agent": "VelOS-Desktop-Launcher"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            rel = json.loads(resp.read().decode("utf-8"))
+        url = next((a["browser_download_url"] for a in rel.get("assets", []) if a["name"].endswith("linux.tar.gz")), "")
+        if not url:
+            raise RuntimeError("無法取得最新版 Ventoy 下載連結。")
+
+        vtoy_tmp = Path("/tmp/velos-ventoy-dl")
+        shutil.rmtree(vtoy_tmp, ignore_errors=True)
+        vtoy_tmp.mkdir(parents=True, exist_ok=True)
+        tgz = vtoy_tmp / "ventoy.tar.gz"
+        self._download_file(url, tgz, "Ventoy", 0, 0)
+        subprocess.check_call(["tar", "-xzf", str(tgz), "-C", str(vtoy_tmp)])
+        return vtoy_tmp
+
+    @Slot(str, bool, bool, bool, bool, str, int, str, bool)
+    def run_workflow(
+        self,
+        disk_path,
+        opt_velos,
+        opt_portable,
+        opt_vhd,
+        opt_arch,
+        vhd_path_or_dir,
+        vhd_size_gb,
+        vtoy_lang,
+        upgrade_ventoy,
+    ):
+        def _worker():
+            self._cancel_event.clear()
+            try:
+                if not any((opt_velos, opt_portable, opt_vhd, opt_arch)):
+                    self.taskFinished.emit(False, "請至少勾選一項要執行的工作。")
+                    return
+
+                need_usb = opt_velos or opt_portable or opt_arch
+                if need_usb and not disk_path:
+                    self.taskFinished.emit(False, "請先選擇一支目標 USB 隨身碟。")
+                    return
+
+                velos_iso = None
+                arch_iso = None
+                if opt_velos or opt_portable or opt_vhd:
+                    velos_iso = self._download_velos_iso()
+                if opt_arch:
+                    arch_iso = self._download_arch_iso()
+
+                if self._cancel_event.is_set():
+                    raise CancelledError("使用者已取消任務")
+
+                results = []
+
+                if need_usb:
+                    if platform.system() != "Linux":
+                        raise RuntimeError("Windows 端請先使用官方 Ventoy2Disk.exe 準備隨身碟後再複製 ISO。")
+
+                    has_vtoy, _ = self._detect_ventoy_linux(disk_path)
+                    data_part = f"{disk_path}p1" if ("nvme" in disk_path or "mmcblk" in disk_path) else f"{disk_path}1"
+
+                    if not has_vtoy or upgrade_ventoy:
+                        # Try user-space udisksctl unmount first; any remaining mounts are handled inside the single pkexec block
+                        self._unmount_usb(disk_path)
+                        vtoy_tmp = self._download_ventoy_linux()
+                        flag = "-u" if has_vtoy else "-I -g"
+                        action_txt = "無損更新 Ventoy" if has_vtoy else f"格式化隨身碟 {disk_path} 並安裝 Ventoy"
+                        self.taskStatus.emit(True, f"正在{action_txt}...")
+                        vtoy_script = f"""
+set -euo pipefail
+for p in $(lsblk -ln -o PATH,MOUNTPOINT "{disk_path}" | awk 'NF>=2{{print $1}}'); do
+    umount "$p" 2>/dev/null || true
+done
+VTOY_SCRIPT=$(find "{vtoy_tmp}" -maxdepth 3 -type f -name "Ventoy2Disk.sh" | head -n1)
+(cd "$(dirname "$VTOY_SCRIPT")" && printf 'y\\ny\\n' | bash ./Ventoy2Disk.sh {flag} "{disk_path}")
+partprobe "{disk_path}" && udevadm settle 2>/dev/null || sleep 2
+"""
+                        r = subprocess.run(["pkexec", "bash", "-c", vtoy_script], capture_output=True, text=True)
+                        if r.returncode != 0:
+                            raise RuntimeError(f"Ventoy 操作失敗：{r.stderr.strip() or r.stdout.strip()}")
+
+                    # Mount data partition via udisksctl (no pkexec prompt) or reuse existing mountpoint
+                    mnt_dir = None
+                    mounted_via_pkexec = False
+                    cur_mnt = subprocess.check_output(["lsblk", "-no", "MOUNTPOINT", data_part], text=True).strip()
+                    if cur_mnt:
+                        mnt_dir = Path(cur_mnt.splitlines()[0].strip())
+                    else:
+                        r_ud = subprocess.run(
+                            ["udisksctl", "mount", "-b", data_part, "--no-user-interaction"],
+                            capture_output=True, text=True
+                        )
+                        if r_ud.returncode == 0:
+                            m = re.search(r"at\s+(/[^\n]+)", r_ud.stdout)
+                            if m:
+                                mnt_dir = Path(m.group(1).strip().rstrip("."))
+                        if not mnt_dir:
+                            mnt_dir = Path("/mnt/velos-usb-inst")
+                            uid, gid = os.getuid(), os.getgid()
+                            mnt_script = f"""
+set -euo pipefail
+mkdir -p "{mnt_dir}"
+mount -o uid={uid},gid={gid} "{data_part}" "{mnt_dir}" 2>/dev/null || mount "{data_part}" "{mnt_dir}"
+"""
+                            r_mnt = subprocess.run(["pkexec", "bash", "-c", mnt_script], capture_output=True, text=True)
+                            if r_mnt.returncode != 0:
+                                raise RuntimeError(f"掛載隨身碟資料區失敗：{r_mnt.stderr.strip()}")
+                            mounted_via_pkexec = True
+
+                    try:
+                        if opt_velos and velos_iso:
+                            self.taskStatus.emit(True, "正在複製 VelOS.iso 到隨身碟...")
+                            iso_dir = mnt_dir / "ventoy" / "Images" / "ISO"
+                            iso_dir.mkdir(parents=True, exist_ok=True)
+                            shutil.copy2(velos_iso, iso_dir / "VelOS.iso")
+                            results.append("已寫入「安裝 VelOS」(/ventoy/Images/ISO/VelOS.iso)")
+
+                        if opt_arch and arch_iso:
+                            self.taskStatus.emit(True, "正在複製 archlinux.iso 到隨身碟...")
+                            iso_dir = mnt_dir / "ventoy" / "Images" / "ISO"
+                            iso_dir.mkdir(parents=True, exist_ok=True)
+                            shutil.copy2(arch_iso, iso_dir / "archlinux.iso")
+                            results.append("已寫入「維護 Arch/VelOS」(/ventoy/Images/ISO/archlinux.iso)")
+
+                        if opt_portable and velos_iso:
+                            sys_dir = mnt_dir / "ventoy" / "Images" / "System"
+                            sys_dir.mkdir(parents=True, exist_ok=True)
+                            usb_vtoy = sys_dir / "VelOS-Portable.vhd.vtoy"
+                            avail_gb = self.get_folder_avail_gib(str(sys_dir))
+                            use_gb = min(int(vhd_size_gb or 32), max(32, avail_gb)) if not usb_vtoy.is_file() else 32
+                            self._run_qemu_with_vhd(velos_iso, usb_vtoy, use_gb, "vhd")
+                            results.append("已建立「啟動 VelOS Portable」(/ventoy/Images/System/VelOS-Portable.vhd.vtoy)")
+
+                        _setup_ventoy_config(
+                            mnt_dir,
+                            lang=vtoy_lang or "zh_TW",
+                            has_portable=opt_portable,
+                            has_velos=opt_velos,
+                            has_arch=opt_arch,
+                            preserve_existing=has_vtoy,
+                        )
+                        subprocess.run(["sync"], check=False)
+                    finally:
+                        if mounted_via_pkexec:
+                            subprocess.run(
+                                ["pkexec", "bash", "-c", f'umount "{mnt_dir}" && rmdir "{mnt_dir}" || true'],
+                                capture_output=True
+                            )
+                        else:
+                            subprocess.run(["udisksctl", "unmount", "-b", data_part], capture_output=True)
+
+                if opt_vhd and velos_iso:
+                    raw_path = Path((vhd_path_or_dir or "").strip() or self.defaultVhdDir)
+                    if self.is_existing_vhd_file(str(raw_path)):
+                        target_vtoy = raw_path
+                    elif raw_path.name.endswith(".vhd.vtoy"):
+                        target_vtoy = raw_path
+                    else:
+                        target_vtoy = raw_path / "VelOS-Portable.vhd.vtoy"
+
+                    if not target_vtoy.is_file() and int(vhd_size_gb or 32) < 32:
+                        raise RuntimeError("隨身系統映像大小不可小於 32 GB。")
+                    self._run_qemu_with_vhd(velos_iso, target_vtoy, int(vhd_size_gb or 32), "vhd")
+                    results.append(f"隨身系統映像已就緒：{target_vtoy}")
+
+                self.taskFinished.emit(True, "\n".join(results) or "作業完成。")
+            except CancelledError as ce:
+                self.taskFinished.emit(False, str(ce))
             except Exception as e:
-                self.taskFinished.emit(False, f"封裝 VHD 失敗：{e}")
-            finally:
-                if cleanup_info:
-                    self.taskStatus.emit(True, "正在清理臨時安裝的 QEMU 環境...")
-                    self._cleanup_temp_qemu(cleanup_info)
+                self.taskFinished.emit(False, f"執行失敗：{e}")
 
         threading.Thread(target=_worker, daemon=True).start()
 

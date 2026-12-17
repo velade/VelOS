@@ -14,18 +14,12 @@ layer-shell-qt5
 qt6ct-kde
 qt5-quickcontrols
 
-# 專屬字體、游標與主題
+# 專屬字體與游標主題
 ttf-lxgw-neo-xihei-code
 ttf-lxgw-neo-xihei-plus
 ttf-lxgw-neo-xihei-screen
 fonts-apple
-bibata-cursor-theme
 bibata-material-cursor-theme-bin
-catppuccin-cursors-mocha
-catppuccin-gtk-theme-mocha
-chromeos-gtk-theme-git
-adapta-gtk-theme-colorpack
-kvantum-theme-catppuccin-git
 
 # 系統核心輔助與韌體
 mkinitcpio-numlock

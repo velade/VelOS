@@ -69,11 +69,12 @@ if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; the
 
     report_progress 5 "正在部署 Ventoy 主題與配置..."
     mkdir -p "$VTOY_BASE_DIR"
-    if [[ -d "$REPO_ROOT/configs/ventoy/vel_theme" ]]; then
-        cp -rf "$REPO_ROOT/configs/ventoy/vel_theme" "$VTOY_BASE_DIR/"
+    CONFIGS_DIR="${VELOS_CONFIGS_DIR:-$REPO_ROOT/configs}"
+    if [[ -d "$CONFIGS_DIR/ventoy/vel_theme" ]]; then
+        cp -rf "$CONFIGS_DIR/ventoy/vel_theme" "$VTOY_BASE_DIR/"
     fi
-    if [[ -f "$REPO_ROOT/configs/ventoy/PingFangTC-Regular.otf" ]]; then
-        cp -f "$REPO_ROOT/configs/ventoy/PingFangTC-Regular.otf" "$VTOY_BASE_DIR/"
+    if [[ -f "$CONFIGS_DIR/ventoy/PingFangTC-Regular.otf" ]]; then
+        cp -f "$CONFIGS_DIR/ventoy/PingFangTC-Regular.otf" "$VTOY_BASE_DIR/"
     fi
 
     if [[ "$INSTALL_MODE" == "vtoy_image" ]]; then

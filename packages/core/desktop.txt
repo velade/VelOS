@@ -63,9 +63,7 @@ noto-fonts-cjk
 ttf-jetbrains-mono-nerd
 ttf-nerd-fonts-symbols
 ttf-nerd-fonts-symbols-mono
-adapta-gtk-theme
 adw-gtk-theme
-kvantum-theme-materia
 papirus-icon-theme
 plymouth
 qt6-multimedia

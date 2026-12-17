@@ -64,26 +64,33 @@ fetch_github_release_url() {
             "https://api.github.com/repos/${repo}/releases/latest" 2>/dev/null \
             | jq -r --arg re "$asset_regex" '.assets[] | select(.name | test($re)) | .browser_download_url' \
             | head -n1 || true)
-        if [[ -n "$url" && "$url" != "null" ]]; then
-            printf '%s\n' "$url"
-            return 0
+        if [[ -z "$url" || "$url" == "null" ]]; then
+            # 備援方案：若 GitHub API 限流或暫時無法存取，改從 releases/latest 跳轉與 expanded_assets 解析
+            local gh_base="https://github.com"
+            [[ -n "${GITHUB_MIRROR:-}" ]] && gh_base="${GITHUB_MIRROR%/}/https://github.com"
+            local latest_eff tag rel_path
+            latest_eff=$(curl -fsSLI --connect-timeout 10 --max-time 20 -o /dev/null -w '%{url_effective}' \
+                "${gh_base}/${repo}/releases/latest" 2>/dev/null || true)
+            tag="${latest_eff##*/}"
+            if [[ -n "$tag" && "$tag" != "latest" ]]; then
+                rel_path=$(curl -fsSL --connect-timeout 10 --max-time 30 \
+                    "${gh_base}/${repo}/releases/expanded_assets/${tag}" 2>/dev/null \
+                    | grep -oE "/${repo}/releases/download/[^\"]+" \
+                    | grep -E "$asset_regex" \
+                    | head -n1 || true)
+                if [[ -n "$rel_path" ]]; then
+                    url="https://github.com${rel_path}"
+                fi
+            fi
         fi
 
-        # 備援方案：若 GitHub API 限流或暫時無法存取，改從 releases/latest 跳轉與 expanded_assets 解析
-        local latest_eff tag rel_path
-        latest_eff=$(curl -fsSLI --connect-timeout 10 --max-time 20 -o /dev/null -w '%{url_effective}' \
-            "https://github.com/${repo}/releases/latest" 2>/dev/null || true)
-        tag="${latest_eff##*/}"
-        if [[ -n "$tag" && "$tag" != "latest" ]]; then
-            rel_path=$(curl -fsSL --connect-timeout 10 --max-time 30 \
-                "https://github.com/${repo}/releases/expanded_assets/${tag}" 2>/dev/null \
-                | grep -oE "/${repo}/releases/download/[^\"]+" \
-                | grep -E "$asset_regex" \
-                | head -n1 || true)
-            if [[ -n "$rel_path" ]]; then
-                printf 'https://github.com%s\n' "$rel_path"
-                return 0
+        if [[ -n "$url" && "$url" != "null" ]]; then
+            if [[ -n "${GITHUB_MIRROR:-}" && "$url" == https://github.com/* ]]; then
+                printf '%s/%s\n' "${GITHUB_MIRROR%/}" "$url"
+            else
+                printf '%s\n' "$url"
             fi
+            return 0
         fi
 
         if (( attempt == max_attempts )); then
@@ -100,6 +107,99 @@ export -f fetch_github_release_url
 
 INSTALL_MODE=$(jq -r '.install_mode // "local"' "$CONFIG_FILE")
 USB_INSTALL_SYS=$(jq -r '.usb_install_system // true' "$CONFIG_FILE")
+INSTALL_WALLPAPERS=$(jq -r '.install_wallpapers // true' "$CONFIG_FILE")
+export GITHUB_MIRROR="$(jq -r '.github_mirror // ""' "$CONFIG_FILE")"
+export AUR_URL="$(jq -r '.aur_url // "https://aur.archlinux.org"' "$CONFIG_FILE")"
+
+_gh_prefix="${GITHUB_MIRROR%/}"
+if [[ -n "$_gh_prefix" ]]; then
+    VELOS_REMOTE_REPO_URL="${VELOS_REMOTE_REPO_URL:-${_gh_prefix}/https://github.com/velade/VelOS.git}"
+    VELOS_REMOTE_BRANCH="${VELOS_REMOTE_BRANCH:-Stable}"
+    VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-${_gh_prefix}/https://github.com/velade/VelOS/archive/refs/heads/${VELOS_REMOTE_BRANCH}.tar.gz}"
+else
+    VELOS_REMOTE_REPO_URL="${VELOS_REMOTE_REPO_URL:-https://github.com/velade/VelOS.git}"
+    VELOS_REMOTE_BRANCH="${VELOS_REMOTE_BRANCH:-Stable}"
+    VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-https://github.com/velade/VelOS/archive/refs/heads/${VELOS_REMOTE_BRANCH}.tar.gz}"
+fi
+VELOS_REMOTE_DIR="/tmp/velos-remote-repo"
+export VELOS_CONFIGS_DIR="$REPO_ROOT/configs"
+export VELOS_ASSETS_DIR="$REPO_ROOT/optional-assets"
+
+ensure_remote_configs() {
+    local quiet="${1:-0}"
+    if [[ -d "$REPO_ROOT/configs/system" && -d "$REPO_ROOT/configs/user" ]]; then
+        export VELOS_CONFIGS_DIR="$REPO_ROOT/configs"
+        export VELOS_ASSETS_DIR="$REPO_ROOT/optional-assets"
+        return 0
+    fi
+
+    if [[ -d "$VELOS_REMOTE_DIR/configs/system" && -d "$VELOS_REMOTE_DIR/configs/user" ]]; then
+        if [[ "$INSTALL_WALLPAPERS" != "true" || -d "$VELOS_REMOTE_DIR/optional-assets/Wallpapers" ]]; then
+            export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
+            export VELOS_ASSETS_DIR="$VELOS_REMOTE_DIR/optional-assets"
+            return 0
+        fi
+    fi
+
+    [[ "$quiet" != "1" ]] && report_progress 2 "正在從 ${VELOS_REMOTE_BRANCH} 穩定分支拉取系統與桌面配置..."
+    rm -rf "$VELOS_REMOTE_DIR"
+    mkdir -p "$VELOS_REMOTE_DIR"
+
+    local sparse_dirs=("configs")
+    local tar_wildcards=("*/configs/*")
+    if [[ "$INSTALL_WALLPAPERS" == "true" ]]; then
+        sparse_dirs+=("optional-assets")
+        tar_wildcards+=("*/optional-assets/*")
+    fi
+
+    if command -v git >/dev/null 2>&1; then
+        if retry_cmd git clone --depth=1 --branch "$VELOS_REMOTE_BRANCH" --single-branch --filter=blob:none --sparse \
+            "$VELOS_REMOTE_REPO_URL" "$VELOS_REMOTE_DIR"; then
+            if retry_cmd git -C "$VELOS_REMOTE_DIR" sparse-checkout set "${sparse_dirs[@]}"; then
+                if [[ -d "$VELOS_REMOTE_DIR/configs/system" && -d "$VELOS_REMOTE_DIR/configs/user" ]]; then
+                    export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
+                    export VELOS_ASSETS_DIR="$VELOS_REMOTE_DIR/optional-assets"
+                    return 0
+                fi
+            fi
+        fi
+    fi
+
+    echo "[備援] 改用歸檔壓縮包拉取 ${VELOS_REMOTE_BRANCH} 分支配置..." >&2
+    rm -rf "$VELOS_REMOTE_DIR"
+    mkdir -p "$VELOS_REMOTE_DIR"
+    local archive_tmp="/tmp/velos-stable-configs.tar.gz"
+    retry_cmd curl -fL --connect-timeout 15 --speed-time 30 --speed-limit 1024 \
+        "$VELOS_REMOTE_ARCHIVE_URL" -o "$archive_tmp"
+    tar -xzf "$archive_tmp" -C "$VELOS_REMOTE_DIR" --strip-components=1 --wildcards "${tar_wildcards[@]}"
+    rm -f "$archive_tmp"
+
+    if [[ ! -d "$VELOS_REMOTE_DIR/configs/system" || ! -d "$VELOS_REMOTE_DIR/configs/user" ]]; then
+        echo "錯誤：無法從 ${VELOS_REMOTE_BRANCH} 分支取得系統配置檔案。" >&2
+        exit 1
+    fi
+
+    export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
+    export VELOS_ASSETS_DIR="$VELOS_REMOTE_DIR/optional-assets"
+}
+
+REMOTE_FETCH_PID=""
+if [[ ! -d "$REPO_ROOT/configs/system" || ! -d "$REPO_ROOT/configs/user" ]]; then
+    export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
+    export VELOS_ASSETS_DIR="$VELOS_REMOTE_DIR/optional-assets"
+    if [[ "$PHASE" == "base" || "$PHASE" == "all" ]]; then
+        if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; then
+            # 隨身碟 / vtoy 模式在 01-disk.sh 即需用到 configs/ventoy
+            ensure_remote_configs 0
+        else
+            # 本機 / OEM 模式：在 01-disk + 02-base (pacstrap) 期間於背景並行拉取配置
+            ensure_remote_configs 1 > /tmp/velos-remote-fetch.log 2>&1 &
+            REMOTE_FETCH_PID=$!
+        fi
+    else
+        ensure_remote_configs 0
+    fi
+fi
 
 case "$PHASE" in
     base)
@@ -117,12 +217,26 @@ case "$PHASE" in
 esac
 
 for mod in "${MODULES[@]}"; do
+    if [[ "$mod" == "03-system-config.sh" && -n "$REMOTE_FETCH_PID" ]]; then
+        if ! wait "$REMOTE_FETCH_PID"; then
+            cat /tmp/velos-remote-fetch.log >&2 || true
+            exit 1
+        fi
+        REMOTE_FETCH_PID=""
+    fi
     MOD_PATH="$INSTALLER_DIR/backend/modules/$mod"
     if [[ -f "$MOD_PATH" ]]; then
         echo "==> 執行模組: $mod"
         bash "$MOD_PATH"
     fi
 done
+
+if [[ -n "$REMOTE_FETCH_PID" ]]; then
+    if ! wait "$REMOTE_FETCH_PID"; then
+        cat /tmp/velos-remote-fetch.log >&2 || true
+        exit 1
+    fi
+fi
 
 if [[ "$PHASE" != "base" ]]; then
     sync

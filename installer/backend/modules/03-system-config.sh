@@ -18,9 +18,11 @@ fi
 
 report_progress 50 "正在套用 VelOS 系統級配置與時區語系..."
 
+CONFIGS_DIR="${VELOS_CONFIGS_DIR:-$REPO_ROOT/configs}"
+
 # 複製系統級配置覆蓋層
-if [[ -d "$REPO_ROOT/configs/system" ]]; then
-    rsync -a --chown=root:root "$REPO_ROOT/configs/system/" "$TARGET_MOUNT/"
+if [[ -d "$CONFIGS_DIR/system" ]]; then
+    rsync -a --chown=root:root "$CONFIGS_DIR/system/" "$TARGET_MOUNT/"
 fi
 
 
@@ -138,10 +140,16 @@ if ! grep -qE '^[@#]includedir /etc/sudoers.d' "$TARGET_MOUNT/etc/sudoers"; then
 fi
 
 # 確保 VelOS 品牌 os-release 不被預設 arch 覆蓋（依 Arch 標準以 /usr/lib/os-release 為本體並軟連結至 /etc/os-release），並修正 dms-greeter 快取擁有者
-if [[ -f "$REPO_ROOT/configs/system/etc/os-release" ]]; then
-    cp -f "$REPO_ROOT/configs/system/etc/os-release" "$TARGET_MOUNT/usr/lib/os-release"
+if [[ -f "$CONFIGS_DIR/system/etc/os-release" ]]; then
+    cp -f "$CONFIGS_DIR/system/etc/os-release" "$TARGET_MOUNT/usr/lib/os-release"
     ln -sf /usr/lib/os-release "$TARGET_MOUNT/etc/os-release"
 fi
+# 同步安裝時測速選定的最佳鏡像站設定至目標系統
+cp -f /etc/pacman.d/mirrorlist "$TARGET_MOUNT/etc/pacman.d/mirrorlist" 2>/dev/null || true
+cat << MIRROREOF > "$TARGET_MOUNT/etc/velos-mirrors.conf"
+GITHUB_MIRROR="${GITHUB_MIRROR:-}"
+AUR_URL="${AUR_URL:-https://aur.archlinux.org}"
+MIRROREOF
 if [[ -d "$TARGET_MOUNT/var/cache/dms-greeter" ]]; then
     arch-chroot "$TARGET_MOUNT" chown -R greeter:greeter /var/cache/dms-greeter 2>/dev/null || true
 fi

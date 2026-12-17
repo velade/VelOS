@@ -12,54 +12,63 @@ VHD_LOCALE_TEXT = {
         "timeout": "選擇的項目將在 %d 秒後啟動",
         "alias": "啟動 VelOS Portable",
         "iso_alias": "安裝 VelOS",
+        "arch_alias": "維護 Arch/VelOS",
     },
     "zh_CN": {
         "prompt": "选择一个项目来启动",
         "timeout": "选择的项目将在 %d 秒后启动",
         "alias": "启动 VelOS Portable",
         "iso_alias": "安装 VelOS",
+        "arch_alias": "维护 Arch/VelOS",
     },
     "en_US": {
         "prompt": "Select an OS to boot",
         "timeout": "Selected item will boot in %d seconds",
         "alias": "Boot VelOS Portable",
         "iso_alias": "Install VelOS",
+        "arch_alias": "Arch/VelOS Rescue",
     },
     "ja_JP": {
         "prompt": "起動する OS を選択してください",
         "timeout": "%d 秒後に起動します",
         "alias": "VelOS Portable を起動",
         "iso_alias": "VelOS をインストール",
+        "arch_alias": "Arch/VelOS メンテナンス",
     },
     "ko_KR": {
         "prompt": "부팅할 항목을 선택하세요",
         "timeout": "%d초 후 선택한 항목이 부팅됩니다",
         "alias": "VelOS Portable 시작",
         "iso_alias": "VelOS 설치",
+        "arch_alias": "Arch/VelOS 복구",
     },
     "de_DE": {
         "prompt": "Betriebssystem zum Starten wählen",
         "timeout": "Ausgewählter Eintrag startet in %d Sekunden",
         "alias": "VelOS Portable starten",
         "iso_alias": "VelOS installieren",
+        "arch_alias": "Arch/VelOS Wartung",
     },
     "fr_FR": {
         "prompt": "Sélectionnez un système à démarrer",
         "timeout": "Démarrage dans %d secondes",
         "alias": "Démarrer VelOS Portable",
         "iso_alias": "Installer VelOS",
+        "arch_alias": "Maintenance Arch/VelOS",
     },
     "es_ES": {
         "prompt": "Seleccione un sistema para iniciar",
         "timeout": "Iniciando en %d segundos",
         "alias": "Iniciar VelOS Portable",
         "iso_alias": "Instalar VelOS",
+        "arch_alias": "Mantenimiento Arch/VelOS",
     },
     "ru_RU": {
         "prompt": "Выберите систему для загрузки",
         "timeout": "Выбранный пункт запустится через %d сек.",
         "alias": "Запустить VelOS Portable",
         "iso_alias": "Установить VelOS",
+        "arch_alias": "Восстановление Arch/VelOS",
     },
 }
 
@@ -135,7 +144,7 @@ def create_fixed_vhd(path_str, size_gib):
         os.fsync(f.fileno())
 
 
-def setup_ventoy(ventoy_dir_str, vtoy_lang, image_rel_path, install_sys=True, copy_iso=False, iso_rel_path="/ventoy/Images/ISO/VelOS.iso"):
+def setup_ventoy(ventoy_dir_str, vtoy_lang, image_rel_path, install_sys=True, copy_iso=False, iso_rel_path="/ventoy/Images/ISO/VelOS.iso", copy_arch=False, arch_rel_path="/ventoy/Images/ISO/archlinux.iso"):
     vdir = Path(ventoy_dir_str)
     vdir.mkdir(parents=True, exist_ok=True)
 
@@ -168,26 +177,34 @@ def setup_ventoy(ventoy_dir_str, vtoy_lang, image_rel_path, install_sys=True, co
         "fonts": ["/ventoy/PingFangTC-Regular.otf"],
     }
 
-    if install_sys or copy_iso:
+    if install_sys or copy_iso or copy_arch:
         aliases = list(cfg.get("menu_alias", []))
         classes = list(cfg.get("menu_class", []))
         img_list = list(cfg.get("image_list", []))
 
-        def _upsert(rel, alias_txt):
-            nonlocal aliases, classes, img_list
-            name = Path(rel).name
-            aliases = [a for a in aliases if a.get("image") != rel] + [{"image": rel, "alias": alias_txt}]
-            classes = [c for c in classes if c.get("key") != name] + [{"key": name, "class": "velos"}]
-            img_list = [x for x in img_list if x != rel] + [rel]
-
+        ordered_items = []
         if install_sys:
-            _upsert(image_rel_path, texts["alias"])
+            ordered_items.append((image_rel_path, texts["alias"]))
+        elif any(a.get("image") == image_rel_path for a in aliases):
+            # 若原先已有 VelOS Portable 項目，確保其仍維持在 menu_alias 第一位
+            existing_alias = next((a.get("alias") for a in aliases if a.get("image") == image_rel_path), texts["alias"])
+            ordered_items.append((image_rel_path, existing_alias))
         if copy_iso:
-            _upsert(iso_rel_path, texts["iso_alias"])
+            ordered_items.append((iso_rel_path, texts["iso_alias"]))
+        if copy_arch:
+            ordered_items.append((arch_rel_path, texts["arch_alias"]))
 
-        cfg["menu_alias"] = aliases
-        cfg["menu_class"] = classes
-        cfg["image_list"] = img_list
+        managed_rels = {rel for rel, _ in ordered_items}
+        other_aliases = [a for a in aliases if a.get("image") not in managed_rels]
+        other_classes = [c for c in classes if c.get("key") not in {Path(r).name for r in managed_rels}]
+        other_imgs = [x for x in img_list if x not in managed_rels]
+
+        cfg["menu_alias"] = [{"image": rel, "alias": al} for rel, al in ordered_items] + other_aliases
+        cfg["menu_class"] = [
+            {"key": Path(rel).name, "class": "archcraft" if "archlinux" in Path(rel).name.lower() else "velos"}
+            for rel, _ in ordered_items
+        ] + other_classes
+        cfg["image_list"] = [rel for rel, _ in ordered_items] + other_imgs
 
     json_path.write_text(json.dumps(cfg, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -271,6 +288,8 @@ if __name__ == "__main__":
         inst_sys = (sys.argv[5].lower() == "true") if len(sys.argv) > 5 else True
         copy_iso = (sys.argv[6].lower() == "true") if len(sys.argv) > 6 else False
         iso_rel = sys.argv[7] if len(sys.argv) > 7 else "/ventoy/Images/ISO/VelOS.iso"
-        setup_ventoy(sys.argv[2], sys.argv[3], sys.argv[4], inst_sys, copy_iso, iso_rel)
+        copy_arch = (sys.argv[8].lower() == "true") if len(sys.argv) > 8 else False
+        arch_rel = sys.argv[9] if len(sys.argv) > 9 else "/ventoy/Images/ISO/archlinux.iso"
+        setup_ventoy(sys.argv[2], sys.argv[3], sys.argv[4], inst_sys, copy_iso, iso_rel, copy_arch, arch_rel)
     else:
         raise SystemExit(f"Unknown command: {cmd}")

@@ -86,7 +86,9 @@ ApplicationWindow {
             "usb_install_system": cfgObj.usbInstallSystem, "usb_copy_iso": cfgObj.usbCopyIso,
             "filesystem": cfgObj.filesystem, "bootloader": cfgObj.bootloader,
             "hostname": cfgObj.hostname, "username": cfgObj.username,
-            "password": cfgObj.password, "install_wallpapers": cfgObj.installWallpapers
+            "password": cfgObj.password, "install_wallpapers": cfgObj.installWallpapers,
+            "github_mirror": (typeof backend !== "undefined" && backend) ? backend.bestGithubMirror : "",
+            "aur_url": (typeof backend !== "undefined" && backend) ? backend.bestAurUrl : "https://aur.archlinux.org"
         })
     }
 

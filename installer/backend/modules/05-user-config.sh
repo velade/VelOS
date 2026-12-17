@@ -13,8 +13,11 @@ for d in "${USER_DIRS[@]}"; do
     [[ "$INSTALL_MODE" != "oem" ]] && mkdir -p "$USER_HOME/$d"
 done
 
-if [[ -d "$REPO_ROOT/configs/user" ]]; then
-    rsync -a "$REPO_ROOT/configs/user/" "$TARGET_MOUNT/etc/skel/"
+CONFIGS_DIR="${VELOS_CONFIGS_DIR:-$REPO_ROOT/configs}"
+ASSETS_DIR="${VELOS_ASSETS_DIR:-$REPO_ROOT/optional-assets}"
+
+if [[ -d "$CONFIGS_DIR/user" ]]; then
+    rsync -a "$CONFIGS_DIR/user/" "$TARGET_MOUNT/etc/skel/"
 
     # 將模板內任何非目標固定路徑的軟連結泛化為 __VELOS_USER__（供日後新建使用者或 OEM OOBE 展開）
     python3 - "$TARGET_MOUNT/etc/skel" "__VELOS_USER__" << 'PYEOF'
@@ -37,7 +40,7 @@ for root_dir, dirs, files in os.walk(base_path):
 PYEOF
 
     if [[ "$INSTALL_MODE" != "oem" ]]; then
-        rsync -a "$REPO_ROOT/configs/user/" "$USER_HOME/"
+        rsync -a "$CONFIGS_DIR/user/" "$USER_HOME/"
 
         # 將模板佔位符 __VELOS_USER__ 與任何殘留的非目標家目錄路徑統一替換為當前安裝使用者
         find "$USER_HOME" -type f \( -name "*.conf" -o -name "*.json" -o -name "*.jsonc" -o -name "*.kdl" -o -name "*.toml" -o -name "*.zsh*" -o -name "*.ini" -o -name "*.sh" -o -name "*.qml" -o -name "*.desktop" -o -name "*.theme" -o -name "keyfile" \) \
@@ -66,10 +69,10 @@ fi
 
 # 部署可選預裝桌布包；OEM 模式寫入 /etc/skel 並以 __VELOS_USER__ 佔位，OOBE 建帳號後自動展開
 INSTALL_WALLPAPERS=$(jq -r '.install_wallpapers // true' "$CONFIG_FILE")
-if [[ "$INSTALL_WALLPAPERS" == "true" && -d "$REPO_ROOT/optional-assets/Wallpapers" ]]; then
+if [[ "$INSTALL_WALLPAPERS" == "true" && -d "$ASSETS_DIR/Wallpapers" ]]; then
     if [[ "$INSTALL_MODE" == "oem" ]]; then
         mkdir -p "$TARGET_MOUNT/etc/skel/Pictures/Wallpapers"
-        rsync -a "$REPO_ROOT/optional-assets/Wallpapers/" "$TARGET_MOUNT/etc/skel/Pictures/Wallpapers/"
+        rsync -a "$ASSETS_DIR/Wallpapers/" "$TARGET_MOUNT/etc/skel/Pictures/Wallpapers/"
         for sfile in "$TARGET_MOUNT/etc/skel/.local/state/session.json" "$TARGET_MOUNT/etc/skel/.local/state/DankMaterialShell/session.json" "$TARGET_MOUNT/etc/skel/.local/state/dms/session.json"; do
             if [[ -f "$sfile" ]]; then
                 jq --arg wp "/home/__VELOS_USER__/Pictures/Wallpapers" \
@@ -79,7 +82,7 @@ if [[ "$INSTALL_WALLPAPERS" == "true" && -d "$REPO_ROOT/optional-assets/Wallpape
         done
     else
         mkdir -p "$USER_HOME/Pictures/Wallpapers"
-        rsync -a "$REPO_ROOT/optional-assets/Wallpapers/" "$USER_HOME/Pictures/Wallpapers/"
+        rsync -a "$ASSETS_DIR/Wallpapers/" "$USER_HOME/Pictures/Wallpapers/"
         for sfile in "$USER_HOME/.local/state/session.json" "$USER_HOME/.local/state/DankMaterialShell/session.json" "$USER_HOME/.local/state/dms/session.json"; do
             if [[ -f "$sfile" ]]; then
                 jq --arg wp "/home/${USERNAME}/Pictures/Wallpapers" \

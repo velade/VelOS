@@ -13,7 +13,6 @@ USER:.gtkrc-2.0
 USER:.local/bin
 USER:.local/share/dankcal
 USER:.local/share/fcitx5
-USER:.local/share/icons
 USER:.local/share/nwg-look
 
 # === .config 應用程式與桌面環境配置 (USER) ===
