@@ -2,7 +2,7 @@
 # shellcheck disable=SC2034
 
 iso_name="velos"
-iso_label="VELOS_20261218"
+iso_label="VELOS_20261219"
 iso_publisher="VelOS Project"
 iso_application="VelOS Linux Install ISO"
 iso_version="test"

@@ -964,7 +964,6 @@
     "displayFontFamily": "PingFang TC",
     "textRenderType": 1,
     "textRenderQuality": 4,
-    "reduceMotion": true,
     "motionEffect": 2,
     "iconThemeDark": "dux-icons",
     "iconThemeLight": "Colloid-Light",
@@ -972,7 +971,7 @@
     "iconColorSource": "common",
     "iconFileStyle": "standard",
     "cursorSettings": {
-      "theme": "Bibata-Material-Sky-Blue",
+      "theme": "Bibata-Material-Moss",
       "size": 24,
       "niri": {
         "hideWhenTyping": true,
@@ -1240,7 +1239,7 @@
   "session": {
     "materialWallpapers": {},
     "materialWallpaperProfiles": {},
-    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/040.jpg",
+    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/007.jpg",
     "perMonitorWallpaper": false,
     "perModeWallpaper": false,
     "monitorWallpapers": {},

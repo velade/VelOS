@@ -119,12 +119,15 @@ Item {
         }
 
         ScrollView {
+            id: optScroll
             Layout.fillWidth: true
             Layout.fillHeight: true
             clip: true
+            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+            contentWidth: availableWidth
 
             ColumnLayout {
-                width: parent.width
+                width: optScroll.availableWidth
                 spacing: 10
 
                 Repeater {
@@ -250,7 +253,7 @@ Item {
                                 spacing: 8
 
                                 Repeater {
-                                    model: catBox.catItems
+                                    model: (catBox.expanded && catBox.catItems.length > 1) ? catBox.catItems : []
                                     delegate: M3OptionCard {
                                         Layout.fillWidth: true
                                         required property var modelData

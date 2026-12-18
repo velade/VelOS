@@ -85,12 +85,15 @@ elif [[ "$BOOT_ONLY" == true ]]; then
 else
     if [[ "$DO_CLEAN" == true ]]; then
         echo "==> 1. 清理舊的測試暫存檔（保留 local-repo）..."
-        if [[ "$KEEP_DISK" == true ]]; then
-            sudo rm -rf .build-work .build-aur out iso-builder/profile/airootfs/opt/velos-installer \
-                /tmp/velos-install.log /tmp/velos-install.json
-        else
-            sudo rm -rf .vm-test .build-work .build-aur out iso-builder/profile/airootfs/opt/velos-installer \
-                /tmp/velos-install.log /tmp/velos-install.json
+        CLEAN_TARGETS=(.build-work .build-aur out iso-builder/profile/airootfs/opt/velos-installer /tmp/velos-install.log /tmp/velos-install.json)
+        [[ "$KEEP_DISK" == false ]] && CLEAN_TARGETS+=(.vm-test)
+        rm -rf "${CLEAN_TARGETS[@]}" 2>/dev/null || true
+        if ls -d "${CLEAN_TARGETS[@]}" >/dev/null 2>&1; then
+            if sudo -n true 2>/dev/null; then
+                sudo rm -rf "${CLEAN_TARGETS[@]}"
+            else
+                pkexec rm -rf "${CLEAN_TARGETS[@]}"
+            fi
         fi
     else
         echo "==> 1. [已跳過] 清理舊測試暫存檔 (--no-clean)"
@@ -112,7 +115,11 @@ else
 
     if [[ "$DO_BUILD" == true ]]; then
         echo "==> 4. 打包測試版 ISO..."
-        sudo ./iso-builder/build-iso.sh
+        if sudo -n true 2>/dev/null; then
+            sudo ./iso-builder/build-iso.sh
+        else
+            pkexec "$REPO_ROOT/iso-builder/build-iso.sh"
+        fi
     else
         echo "==> 4. [已跳過] 打包測試版 ISO (--no-build)"
     fi

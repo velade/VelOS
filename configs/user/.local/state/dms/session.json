@@ -62,7 +62,8 @@
       "positions": {}
     }
   },
-  "updaterNotifiedUnix": 1797277285,
+  "updaterNotifiedUnix": 1797570285,
+  "updaterNotifiedCount": 26,
   "terminalOverride": "kitty",
   "wallpaperTransition": "random",
   "wallpaperCyclingEnabled": true,
@@ -101,7 +102,7 @@
   ],
   "showThirdPartyPlugins": true,
   "pluginBrowserInstalledFirst": true,
-  "lastPlayerIdentity": "Celluloid",
+  "lastPlayerIdentity": "Chrome",
   "notepadLastMode": "popout",
   "niriOutputSettings": {
     "HDMI-A-1": {
@@ -121,7 +122,6 @@
   },
   "islandFreePositions": {},
   "iconFoldersPresent": true,
-  "launcherLastQuery": "",
   "launcherQueryHistory": [],
   "showConfigReloadToast": false,
   "configVersion": 8

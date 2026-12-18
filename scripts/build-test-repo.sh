@@ -114,10 +114,14 @@ for pkg in $TARGET_PKGS; do
     if (( need_build )); then
         echo "---> 正在打包 ($reason): $pkg"
         old_file="${REPO_FILE[$pkg]:-}"
+        YAY_SUDO_OPT=()
+        if ! sudo -n true 2>/dev/null; then
+            YAY_SUDO_OPT=(--sudo pkexec)
+        fi
         if pacman -Qi "$pkg" >/dev/null 2>&1; then
-            PKGDEST="$LOCAL_REPO" BUILDDIR="$BUILD_TMP" yay -S --noconfirm --rebuild --answerdiff None --answerclean None --answeredit None --answerupgrade None "$pkg" < /dev/null || true
+            PKGDEST="$LOCAL_REPO" BUILDDIR="$BUILD_TMP" yay -S "${YAY_SUDO_OPT[@]}" --noconfirm --rebuild --answerdiff None --answerclean None --answeredit None --answerupgrade None "$pkg" < /dev/null || true
         else
-            PKGDEST="$LOCAL_REPO" BUILDDIR="$BUILD_TMP" yay -Sw --noconfirm --rebuild --answerdiff None --answerclean None --answeredit None --answerupgrade None "$pkg" < /dev/null || true
+            PKGDEST="$LOCAL_REPO" BUILDDIR="$BUILD_TMP" yay -Sw "${YAY_SUDO_OPT[@]}" --noconfirm --rebuild --answerdiff None --answerclean None --answeredit None --answerupgrade None "$pkg" < /dev/null || true
         fi
 
         # 確保成品包確實進入 local-repo/（例如官方源套件或 yay 快取已存在的套件）
