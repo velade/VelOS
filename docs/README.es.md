@@ -136,6 +136,10 @@ VelOS incluye su propio instalador gráfico diseñado para ofrecer una experienc
   </p>
 - **Gestor de particiones e instalación en paralelo**: admite GPT automático o particionado manual (Dual-Boot con cálculo de espacio reservado); tras confirmar disco y arranque, la base del sistema comienza a instalarse en segundo plano mientras configuras región y cuenta.
 
+  <p align="center">
+    <img src="assets/partmgr-es.png" width="85%" alt="Gestor de particiones integrado de VelOS" />
+  </p>
+
 ---
 
 ## Resumen de instalación

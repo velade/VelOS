@@ -147,6 +147,10 @@ VelOS features a custom-built graphical installer that delivers a cohesive, intu
   </p>
 - **Built-in Partition Manager & Parallel Acceleration**: Supports automatic GPT partitioning or manual dual-boot layouts (with built-in partition management and reserve-space calculation). Once disk & bootloader are confirmed, base packages begin installing in the background while you configure region and account settings.
 
+  <p align="center">
+    <img src="assets/partmgr-en.png" width="85%" alt="VelOS Built-in Partition Manager UI" />
+  </p>
+
 - **Cloud-Fetched Optional Components**: Managed independently in `optional-components/` (never bloating the ISO), fetched live from GitHub during installation. Apply curated presets per category in one click (Appearance, Windows/Wine & Gaming, Office, WeChat, Developer Suite, VMs, Security & Ops) or expand for fine-grained control—supported in OEM mode and inherited by future new users.
 
   <p align="center">

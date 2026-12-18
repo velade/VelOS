@@ -136,6 +136,10 @@ VelOS bringt einen eigens entwickelten grafischen Installer mit, der vom ersten 
   </p>
 - **Integrierter Partitionsmanager & Parallelbeschleunigung**: Unterstützt automatisches GPT oder manuelles Dual-Boot (inkl. Reservierungsberechnung); nach Bestätigung von Datenträger und Bootloader startet die Basisinstallation direkt im Hintergrund, während Region und Konto eingerichtet werden.
 
+  <p align="center">
+    <img src="assets/partmgr-de.png" width="85%" alt="VelOS Integrierter Partitionsmanager" />
+  </p>
+
 ---
 
 ## Installationsablauf im Überblick
