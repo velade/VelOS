@@ -25,29 +25,48 @@ if [[ ! -f "$OPT_DIR/manifest.json" ]]; then
             VELOS_REMOTE_BRANCH="Stable"
         fi
     fi
-    VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-https://github.com/velade/VelOS/archive/refs/heads/${VELOS_REMOTE_BRANCH}.tar.gz}"
+    VELOS_DIRECT_REPO_URL="https://github.com/velade/VelOS.git"
+    VELOS_DIRECT_ARCHIVE_URL="https://github.com/velade/VelOS/archive/refs/heads/${VELOS_REMOTE_BRANCH}.tar.gz"
+    VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-$VELOS_DIRECT_ARCHIVE_URL}"
     if [[ -n "${GITHUB_MIRROR:-}" ]]; then
-        VELOS_REMOTE_REPO_URL="${GITHUB_MIRROR}${VELOS_REMOTE_REPO_URL}"
-        VELOS_REMOTE_ARCHIVE_URL="${GITHUB_MIRROR}${VELOS_REMOTE_ARCHIVE_URL}"
+        GITHUB_MIRROR="${GITHUB_MIRROR%/}/"
+        VELOS_REMOTE_REPO_URL="${GITHUB_MIRROR}${VELOS_DIRECT_REPO_URL}"
+        VELOS_REMOTE_ARCHIVE_URL="${GITHUB_MIRROR}${VELOS_DIRECT_ARCHIVE_URL}"
     fi
 
     FETCHED="false"
     if command -v git >/dev/null 2>&1; then
-        if retry_cmd git clone --depth=1 --branch "$VELOS_REMOTE_BRANCH" --single-branch --filter=blob:none --sparse \
-            "$VELOS_REMOTE_REPO_URL" "$OPT_REMOTE_DIR" \
-            && retry_cmd git -C "$OPT_REMOTE_DIR" sparse-checkout set optional-components \
-            && [[ -f "$OPT_REMOTE_DIR/optional-components/manifest.json" ]]; then
-            OPT_DIR="$OPT_REMOTE_DIR/optional-components"
-            FETCHED="true"
-        fi
+        for repo_u in "$VELOS_REMOTE_REPO_URL" "$VELOS_DIRECT_REPO_URL"; do
+            rm -rf "$OPT_REMOTE_DIR"
+            mkdir -p "$OPT_REMOTE_DIR"
+            if env GIT_TERMINAL_PROMPT=0 GIT_HTTP_LOW_SPEED_LIMIT=1024 GIT_HTTP_LOW_SPEED_TIME=12 \
+                timeout 35 git clone --depth=1 --branch "$VELOS_REMOTE_BRANCH" --single-branch --filter=blob:none --sparse \
+                "$repo_u" "$OPT_REMOTE_DIR" \
+                && env GIT_TERMINAL_PROMPT=0 GIT_HTTP_LOW_SPEED_LIMIT=1024 GIT_HTTP_LOW_SPEED_TIME=12 \
+                timeout 25 git -C "$OPT_REMOTE_DIR" sparse-checkout set optional-components \
+                && [[ -f "$OPT_REMOTE_DIR/optional-components/manifest.json" ]]; then
+                OPT_DIR="$OPT_REMOTE_DIR/optional-components"
+                FETCHED="true"
+                break
+            fi
+        done
     fi
 
     if [[ "$FETCHED" != "true" ]]; then
         rm -rf "$OPT_REMOTE_DIR"
         mkdir -p "$OPT_REMOTE_DIR"
         OPT_TAR="/tmp/velos-optional-components.tar.gz"
-        retry_cmd curl -fL --connect-timeout 15 --speed-time 30 --speed-limit 1024 \
-            "$VELOS_REMOTE_ARCHIVE_URL" -o "$OPT_TAR"
+        dl_ok="false"
+        for arch_u in "$VELOS_REMOTE_ARCHIVE_URL" "$VELOS_DIRECT_ARCHIVE_URL"; do
+            if curl -fL --connect-timeout 15 --speed-time 25 --speed-limit 1024 "$arch_u" -o "$OPT_TAR"; then
+                dl_ok="true"
+                break
+            fi
+        done
+        if [[ "$dl_ok" != "true" ]]; then
+            retry_cmd curl -fL --connect-timeout 15 --speed-time 30 --speed-limit 1024 \
+                "$VELOS_DIRECT_ARCHIVE_URL" -o "$OPT_TAR"
+        fi
         tar -xzf "$OPT_TAR" -C "$OPT_REMOTE_DIR" --strip-components=1 --wildcards "*/optional-components/*"
         rm -f "$OPT_TAR"
         OPT_DIR="$OPT_REMOTE_DIR/optional-components"

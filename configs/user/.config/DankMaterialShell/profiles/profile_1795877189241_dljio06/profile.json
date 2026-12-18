@@ -971,7 +971,7 @@
     "iconColorSource": "common",
     "iconFileStyle": "standard",
     "cursorSettings": {
-      "theme": "Bibata-Material-Moss",
+      "theme": "Bibata-Material-Sky-Blue",
       "size": 24,
       "niri": {
         "hideWhenTyping": true,
@@ -1239,7 +1239,7 @@
   "session": {
     "materialWallpapers": {},
     "materialWallpaperProfiles": {},
-    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/007.jpg",
+    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/010.jpg",
     "perMonitorWallpaper": false,
     "perModeWallpaper": false,
     "monitorWallpapers": {},

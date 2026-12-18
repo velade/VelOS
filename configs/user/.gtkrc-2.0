@@ -3,9 +3,9 @@
 
 include "/home/velade/.gtkrc-2.0.mine"
 gtk-theme-name="adw-gtk3"
-gtk-icon-theme-name="dux-icons-dms-dfe9f155"
+gtk-icon-theme-name="dux-icons-dms-f6becb23"
 gtk-font-name="PingFang TC 11"
-gtk-cursor-theme-name="Bibata-Material-Moss"
+gtk-cursor-theme-name="Bibata-Material-Sky-Blue"
 gtk-cursor-theme-size=24
 gtk-toolbar-style=GTK_TOOLBAR_ICONS
 gtk-toolbar-icon-size=GTK_ICON_SIZE_LARGE_TOOLBAR

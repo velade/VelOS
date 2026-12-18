@@ -142,23 +142,25 @@ INSTALL_WALLPAPERS=$(jq -r '.install_wallpapers // true' "$CONFIG_FILE")
 export GITHUB_MIRROR="$(jq -r '.github_mirror // ""' "$CONFIG_FILE")"
 export AUR_URL="$(jq -r '.aur_url // "https://aur.archlinux.org"' "$CONFIG_FILE")"
 
+if [[ -z "${VELOS_REMOTE_BRANCH:-}" ]]; then
+    if [[ -f "$REPO_ROOT/REMOTE_BRANCH" ]]; then
+        VELOS_REMOTE_BRANCH="$(tr -d ' \t\r\n' < "$REPO_ROOT/REMOTE_BRANCH")"
+    elif [[ -f "$REPO_ROOT/BUILD_VERSION" && "$(tr -d ' \t\r\n' < "$REPO_ROOT/BUILD_VERSION")" == "test" ]]; then
+        VELOS_REMOTE_BRANCH="main"
+    else
+        VELOS_REMOTE_BRANCH="Stable"
+    fi
+fi
+
+VELOS_DIRECT_REPO_URL="https://github.com/velade/VelOS.git"
+VELOS_DIRECT_ARCHIVE_URL="https://github.com/velade/VelOS/archive/refs/heads/${VELOS_REMOTE_BRANCH}.tar.gz"
 _gh_prefix="${GITHUB_MIRROR%/}"
 if [[ -n "$_gh_prefix" ]]; then
-    VELOS_REMOTE_REPO_URL="${VELOS_REMOTE_REPO_URL:-${_gh_prefix}/https://github.com/velade/VelOS.git}"
-    VELOS_REMOTE_BRANCH="${VELOS_REMOTE_BRANCH:-Stable}"
-    VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-${_gh_prefix}/https://github.com/velade/VelOS/archive/refs/heads/${VELOS_REMOTE_BRANCH}.tar.gz}"
+    VELOS_REMOTE_REPO_URL="${VELOS_REMOTE_REPO_URL:-${_gh_prefix}/${VELOS_DIRECT_REPO_URL}}"
+    VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-${_gh_prefix}/${VELOS_DIRECT_ARCHIVE_URL}}"
 else
-    VELOS_REMOTE_REPO_URL="${VELOS_REMOTE_REPO_URL:-https://github.com/velade/VelOS.git}"
-    if [[ -z "${VELOS_REMOTE_BRANCH:-}" ]]; then
-        if [[ -f "$REPO_ROOT/REMOTE_BRANCH" ]]; then
-            VELOS_REMOTE_BRANCH="$(tr -d ' \t\r\n' < "$REPO_ROOT/REMOTE_BRANCH")"
-        elif [[ -f "$REPO_ROOT/BUILD_VERSION" && "$(tr -d ' \t\r\n' < "$REPO_ROOT/BUILD_VERSION")" == "test" ]]; then
-            VELOS_REMOTE_BRANCH="main"
-        else
-            VELOS_REMOTE_BRANCH="Stable"
-        fi
-    fi
-    VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-https://github.com/velade/VelOS/archive/refs/heads/${VELOS_REMOTE_BRANCH}.tar.gz}"
+    VELOS_REMOTE_REPO_URL="${VELOS_REMOTE_REPO_URL:-$VELOS_DIRECT_REPO_URL}"
+    VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-$VELOS_DIRECT_ARCHIVE_URL}"
 fi
 VELOS_REMOTE_DIR="/tmp/velos-remote-repo"
 export VELOS_CONFIGS_DIR="$REPO_ROOT/configs"
@@ -183,23 +185,38 @@ ensure_remote_configs() {
     local tar_wildcards=("*/configs/*")
 
     if command -v git >/dev/null 2>&1; then
-        if retry_cmd git clone --depth=1 --branch "$VELOS_REMOTE_BRANCH" --single-branch --filter=blob:none --sparse \
-            "$VELOS_REMOTE_REPO_URL" "$VELOS_REMOTE_DIR"; then
-            if retry_cmd git -C "$VELOS_REMOTE_DIR" sparse-checkout set "${sparse_dirs[@]}"; then
-                if [[ -d "$VELOS_REMOTE_DIR/configs/system" && -d "$VELOS_REMOTE_DIR/configs/user" ]]; then
-                    export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
-                    return 0
+        for repo_u in "$VELOS_REMOTE_REPO_URL" "$VELOS_DIRECT_REPO_URL"; do
+            rm -rf "$VELOS_REMOTE_DIR"
+            mkdir -p "$VELOS_REMOTE_DIR"
+            if env GIT_TERMINAL_PROMPT=0 GIT_HTTP_LOW_SPEED_LIMIT=1024 GIT_HTTP_LOW_SPEED_TIME=12 \
+                timeout 35 git clone --depth=1 --branch "$VELOS_REMOTE_BRANCH" --single-branch --filter=blob:none --sparse \
+                "$repo_u" "$VELOS_REMOTE_DIR"; then
+                if env GIT_TERMINAL_PROMPT=0 GIT_HTTP_LOW_SPEED_LIMIT=1024 GIT_HTTP_LOW_SPEED_TIME=12 \
+                    timeout 25 git -C "$VELOS_REMOTE_DIR" sparse-checkout set "${sparse_dirs[@]}"; then
+                    if [[ -d "$VELOS_REMOTE_DIR/configs/system" && -d "$VELOS_REMOTE_DIR/configs/user" ]]; then
+                        export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
+                        return 0
+                    fi
                 fi
             fi
-        fi
+        done
     fi
 
     echo "[備援] 改用歸檔壓縮包拉取 ${VELOS_REMOTE_BRANCH} 分支配置..." >&2
     rm -rf "$VELOS_REMOTE_DIR"
     mkdir -p "$VELOS_REMOTE_DIR"
     local archive_tmp="/tmp/velos-stable-configs.tar.gz"
-    retry_cmd curl -fL --connect-timeout 15 --speed-time 30 --speed-limit 1024 \
-        "$VELOS_REMOTE_ARCHIVE_URL" -o "$archive_tmp"
+    local dl_ok="false"
+    for arch_u in "$VELOS_REMOTE_ARCHIVE_URL" "$VELOS_DIRECT_ARCHIVE_URL"; do
+        if curl -fL --connect-timeout 15 --speed-time 25 --speed-limit 1024 "$arch_u" -o "$archive_tmp"; then
+            dl_ok="true"
+            break
+        fi
+    done
+    if [[ "$dl_ok" != "true" ]]; then
+        retry_cmd curl -fL --connect-timeout 15 --speed-time 30 --speed-limit 1024 \
+            "$VELOS_DIRECT_ARCHIVE_URL" -o "$archive_tmp"
+    fi
     tar -xzf "$archive_tmp" -C "$VELOS_REMOTE_DIR" --strip-components=1 --wildcards "${tar_wildcards[@]}"
     rm -f "$archive_tmp"
 
@@ -259,6 +276,9 @@ for mod in "${MODULES[@]}"; do
 done
 
 if [[ -n "$REMOTE_FETCH_PID" ]]; then
+    if kill -0 "$REMOTE_FETCH_PID" 2>/dev/null; then
+        report_progress 48 "正在等待系統配置自 GitHub (${VELOS_REMOTE_BRANCH}) 同步完成..."
+    fi
     if ! wait "$REMOTE_FETCH_PID"; then
         cat /tmp/velos-remote-fetch.log >&2 || true
         exit 1

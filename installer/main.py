@@ -909,20 +909,20 @@ class InstallerBackend(QObject):
         self._github_mirror_state = "testing"
         self.mirrorStatusChanged.emit()
         test_file = "https://github.com/velade/VelOS/archive/refs/heads/Stable.tar.gz"
-        test_fallback = "https://github.com/velade/VelOS/releases/download/v2026.12.16-2129/VelOS-Desktop-Installer-2026.12.16-2129.zip"
+        test_fallback = "https://raw.githubusercontent.com/velade/VelOS/Stable/optional-components/manifest.json"
         gh_candidates = [
             ("Direct", ""),
-            ("ghfast.top", "https://ghfast.top"),
-            ("gh-proxy.com", "https://gh-proxy.com"),
-            ("ghproxy.net", "https://ghproxy.net"),
-            ("mirror.ghproxy", "https://mirror.ghproxy.com"),
+            ("ghfast.top", "https://ghfast.top/"),
+            ("gh-proxy.com", "https://gh-proxy.com/"),
+            ("ghproxy.net", "https://ghproxy.net/"),
+            ("mirror.ghproxy", "https://mirror.ghproxy.com/"),
         ]
         def _probe_gh(item):
             name, prefix = item
-            p_url = f"{prefix}/{test_file}" if prefix else test_file
+            p_url = f"{prefix}{test_file}" if prefix else test_file
             bps = self._probe_stable_speed(p_url, timeout=6)
             if bps is None:
-                fb_url = f"{prefix}/{test_fallback}" if prefix else test_fallback
+                fb_url = f"{prefix}{test_fallback}" if prefix else test_fallback
                 bps = self._probe_download(fb_url, timeout=6)
             if bps is not None:
                 # 若直連與代理速度接近，略微偏好直連避免第三方轉發波動
@@ -937,8 +937,13 @@ class InstallerBackend(QObject):
                     gh_results.append(res)
 
         if gh_results:
-            gh_results.sort(key=lambda x: x[0], reverse=True)
-            _, best_bps, best_name, best_prefix = gh_results[0]
+            # 若 Direct 直連已達 500 KB/s 以上，優先使用官方直連以確保 git/API 相容性
+            direct_hit = next((r for r in gh_results if r[2] == "Direct" and r[1] >= 500 * 1000), None)
+            if direct_hit:
+                _, best_bps, best_name, best_prefix = direct_hit
+            else:
+                gh_results.sort(key=lambda x: x[0], reverse=True)
+                _, best_bps, best_name, best_prefix = gh_results[0]
             self._best_github_mirror = best_prefix
             self._github_mirror_state = "ok"
             self._github_mirror_desc = f"{best_name} ({self._fmt_speed(best_bps)})"
@@ -970,7 +975,8 @@ class InstallerBackend(QObject):
                 raw_url = f"https://raw.githubusercontent.com/velade/VelOS/{branch}/optional-components/manifest.json"
                 urls = []
                 if self._best_github_mirror:
-                    urls.append(f"{self._best_github_mirror}{raw_url}")
+                    p = self._best_github_mirror.rstrip("/") + "/"
+                    urls.append(f"{p}{raw_url}")
                 urls.append(raw_url)
                 for u in urls:
                     try:
