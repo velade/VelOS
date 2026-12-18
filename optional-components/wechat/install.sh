@@ -9,9 +9,17 @@ _pin_app_to_dock() {
         "$base_home/.local/state/DankMaterialShell/session.json" \
         "$base_home/.local/state/dms/session.json"; do
         if [[ -f "$sfile" ]]; then
+            # 依 host 順序置於 google-chrome（或替換後的瀏覽器）與編輯器之後、youtube 之前
             jq --arg app "$app_id" '
                 if (.dockPins? | has("dock")) then
-                    (if (.dockPins.dock | index($app)) == null then .dockPins.dock += [$app] else . end)
+                    .dockPins.dock |= (
+                        map(select(. != $app)) |
+                        if index("youtube") != null then
+                            .[0:index("youtube")] + [$app] + .[index("youtube"):]
+                        else
+                            . + [$app]
+                        end
+                    )
                 else . end
             ' "$sfile" > "${sfile}.tmp" && mv "${sfile}.tmp" "$sfile"
         fi

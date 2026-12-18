@@ -9,9 +9,18 @@ _pin_app_to_dock() {
         "$base_home/.local/state/DankMaterialShell/session.json" \
         "$base_home/.local/state/dms/session.json"; do
         if [[ -f "$sfile" ]]; then
+            # 依 host 順序置於 google-chrome 之後（且在 wechat / youtube 之前）
             jq --arg app "$app_id" '
                 if (.dockPins? | has("dock")) then
-                    (if (.dockPins.dock | index($app)) == null then .dockPins.dock += [$app] else . end)
+                    .dockPins.dock |= (
+                        map(select(. != $app)) |
+                        (index("wechat") // index("youtube")) as $pos |
+                        if $pos != null then
+                            .[0:$pos] + [$app] + .[$pos:]
+                        else
+                            . + [$app]
+                        end
+                    )
                 else . end
             ' "$sfile" > "${sfile}.tmp" && mv "${sfile}.tmp" "$sfile"
         fi

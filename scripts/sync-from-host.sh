@@ -113,6 +113,20 @@ for dms_set in "$REPO_ROOT/configs/user/.config/DankMaterialShell/settings.json"
     fi
 done
 
+# 2.7 同步並淨化 Google Chrome 預設外觀設定（僅保留使用系統邊框與主題模式，不含個人資料）
+CHROME_PREF="$HOME/.config/google-chrome/Default/Preferences"
+if [[ -f "$CHROME_PREF" ]]; then
+    mkdir -p "$REPO_ROOT/configs/user/.config/google-chrome/Default"
+    jq '{
+        browser: {
+            custom_chrome_frame: (if .browser | has("custom_chrome_frame") then .browser.custom_chrome_frame else false end),
+            theme: {
+                color_scheme2: (.browser.theme.color_scheme2 // 0)
+            }
+        }
+    }' "$CHROME_PREF" > "$REPO_ROOT/configs/user/.config/google-chrome/Default/Preferences"
+fi
+
 # 3. 導出 Gear Lever dconf 設定
 if command -v dconf >/dev/null 2>&1 && dconf dump /it/mijorus/gearlever/ | grep -q .; then
     mkdir -p "$REPO_ROOT/configs/user/.config/velos-dconf"
