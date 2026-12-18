@@ -33,14 +33,18 @@ fi
 RAW_AUR=$(
     {
         grep -vE '^\s*#|^\s*$' "$REPO_ROOT/packages/core/aur.txt" || true
-        [[ -n "$OPT_AUR" ]] && printf '%s\n' "$OPT_AUR"
+        if [[ -n "$OPT_AUR" ]]; then
+            printf '%s\n' "$OPT_AUR"
+        fi
     } | sort -u
 )
 
 ALL_NEEDED_AUR=$(
     {
         echo "yay-bin"
-        [[ -n "$RAW_AUR" ]] && printf '%s\n' "$RAW_AUR"
+        if [[ -n "$RAW_AUR" ]]; then
+            printf '%s\n' "$RAW_AUR"
+        fi
     } | while read -r pkg; do
         pactree -u "$pkg" 2>/dev/null || echo "$pkg"
     done | sort -u | comm -12 - <(echo "$FOREIGN_PKGS")
