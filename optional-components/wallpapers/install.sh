@@ -19,7 +19,11 @@ for sfile in \
     "$TARGET_MOUNT/etc/skel/.local/state/dms/session.json"; do
     if [[ -f "$sfile" ]]; then
         jq --arg wp "/home/__VELOS_USER__/Pictures/Wallpapers" \
-           'if has("wallpaperFolders") then .wallpaperFolders = [{"path": $wp, "recursive": true}] else . end' \
+           --arg def "/usr/share/backgrounds/velos/default.jpg" \
+           '(if has("wallpaperPath") then .wallpaperPath = $def else . end) |
+            (if has("wallpaperPathLight") then .wallpaperPathLight = $def else . end) |
+            (if has("wallpaperPathDark") then .wallpaperPathDark = $def else . end) |
+            (if has("wallpaperFolders") then .wallpaperFolders = [{"path": $wp, "recursive": true}] else . end)' \
            "$sfile" > "${sfile}.tmp" && mv "${sfile}.tmp" "$sfile"
     fi
 done
@@ -35,7 +39,11 @@ if [[ "$INSTALL_MODE" != "oem" && -n "${TARGET_USER:-}" ]]; then
         "$USER_HOME/.local/state/dms/session.json"; do
         if [[ -f "$sfile" ]]; then
             jq --arg wp "/home/${TARGET_USER}/Pictures/Wallpapers" \
-               'if has("wallpaperFolders") then .wallpaperFolders = [{"path": $wp, "recursive": true}] else . end' \
+               --arg def "/usr/share/backgrounds/velos/default.jpg" \
+               '(if has("wallpaperPath") then .wallpaperPath = $def else . end) |
+                (if has("wallpaperPathLight") then .wallpaperPathLight = $def else . end) |
+                (if has("wallpaperPathDark") then .wallpaperPathDark = $def else . end) |
+                (if has("wallpaperFolders") then .wallpaperFolders = [{"path": $wp, "recursive": true}] else . end)' \
                "$sfile" > "${sfile}.tmp" && mv "${sfile}.tmp" "$sfile"
         fi
     done
