@@ -817,15 +817,6 @@ Item {
                     }
                 }
 
-                // OEM 模式跳過 UserPage，於此提供預裝桌布包選項
-                M3OptionCard {
-                    visible: root.installConfig.installMode === "oem"
-                    Layout.fillWidth: true
-                    title: I18n.tr(I18n.lang, "wall_title")
-                    subtitle: I18n.tr(I18n.lang, "wall_desc")
-                    selected: root.installConfig.installWallpapers
-                    onClicked: root.installConfig.installWallpapers = !root.installConfig.installWallpapers
-                }
             }
         }
 
@@ -839,8 +830,10 @@ Item {
                 enabled: page.canProceed
                 onClicked: {
                     backend.start_base_installation(root.getConfigJson())
-                    if (root.installConfig.installMode === "oem" || (root.installConfig.installMode === "usb_ventoy" && !root.installConfig.usbInstallSystem)) {
+                    if (root.installConfig.installMode === "usb_ventoy" && !root.installConfig.usbInstallSystem) {
                         root.navigateTo("InstallPage.qml")
+                    } else if (root.installConfig.installMode === "oem") {
+                        root.navigateTo("OptionalPage.qml")
                     } else {
                         root.navigateTo("LocalePage.qml")
                     }

@@ -40,17 +40,103 @@ ApplicationWindow {
         property string filesystem: "ext4"
         property string bootloader: "systemd-boot"
         property string hostname: "velos"
+        property string displayName: ""
         property string username: ""
         property string password: ""
         property bool installWallpapers: true
+        property var optionalSelections: ({})
     }
     property alias installConfig: cfgObj
+
+    function isOptionalSelected(compId, defVal) {
+        if (!compId) return false
+        if (cfgObj.optionalSelections.hasOwnProperty(compId)) {
+            return !!cfgObj.optionalSelections[compId]
+        }
+        return !!defVal
+    }
+
+    function toggleOptionalComponent(compId, defVal, compGroup) {
+        var next = Object.assign({}, cfgObj.optionalSelections)
+        var cur = isOptionalSelected(compId, defVal)
+        var newVal = !cur
+        if (newVal && compGroup && backend && backend.optionalComponents) {
+            var comps = backend.optionalComponents
+            for (var i = 0; i < comps.length; i++) {
+                var c = comps[i]
+                if (c && c.id !== compId && (c.group || "") === compGroup) {
+                    next[c.id] = false
+                }
+            }
+        }
+        next[compId] = newVal
+        cfgObj.optionalSelections = next
+        if (compId === "wallpapers") {
+            cfgObj.installWallpapers = newVal
+        }
+    }
+
+    function toggleOptionalCategory(catId) {
+        if (!backend || !backend.optionalComponents) return
+        var comps = backend.optionalComponents
+        var anySelected = false
+        for (var i = 0; i < comps.length; i++) {
+            var c = comps[i]
+            if ((c.category || "other") === catId && isOptionalSelected(c.id, !!c.default)) {
+                anySelected = true
+                break
+            }
+        }
+        var next = Object.assign({}, cfgObj.optionalSelections)
+        for (var j = 0; j < comps.length; j++) {
+            var item = comps[j]
+            if ((item.category || "other") === catId) {
+                var targetVal = anySelected ? false : !!item.preset
+                next[item.id] = targetVal
+                if (item.id === "wallpapers") {
+                    cfgObj.installWallpapers = targetVal
+                }
+            }
+        }
+        cfgObj.optionalSelections = next
+    }
+
+    function getSelectedOptionalList() {
+        var out = []
+        if (!backend || !backend.optionalComponents) return out
+        var comps = backend.optionalComponents
+        for (var i = 0; i < comps.length; i++) {
+            var c = comps[i]
+            if (isOptionalSelected(c.id, !!c.default)) {
+                out.push(c.id)
+            }
+        }
+        return out
+    }
 
     Connections {
         target: backend
         function onTimezoneDetected(tz) {
             if (!root.userChangedTimezone) {
                 cfgObj.timezone = tz
+            }
+        }
+        function onOptionalComponentsChanged() {
+            if (!backend || !backend.optionalComponents) return
+            var next = Object.assign({}, cfgObj.optionalSelections)
+            var changed = false
+            for (var i = 0; i < backend.optionalComponents.length; i++) {
+                var c = backend.optionalComponents[i]
+                if (c && c.id && !next.hasOwnProperty(c.id)) {
+                    next[c.id] = !!c.default
+                    changed = true
+                }
+            }
+            if (changed) {
+                cfgObj.optionalSelections = next
+                if (next.hasOwnProperty("wallpapers")) {
+                    cfgObj.installWallpapers = !!next["wallpapers"]
+                }
             }
         }
     }
@@ -61,8 +147,9 @@ ApplicationWindow {
         if (pageName.indexOf("PartitionPage") >= 0) return 2
         if (pageName.indexOf("LocalePage") >= 0) return 3
         if (pageName.indexOf("UserPage") >= 0) return 4
-        if (pageName.indexOf("InstallPage") >= 0) return 5
-        if (pageName.indexOf("FinishPage") >= 0) return 6
+        if (pageName.indexOf("OptionalPage") >= 0) return 5
+        if (pageName.indexOf("InstallPage") >= 0) return 6
+        if (pageName.indexOf("FinishPage") >= 0) return 7
         return Math.max(0, stackView.depth)
     }
 
@@ -85,8 +172,9 @@ ApplicationWindow {
             "vtoy_custom_dir": cfgObj.vtoyCustomDir, "vtoy_lang": cfgObj.vtoyLang || I18n.lang,
             "usb_install_system": cfgObj.usbInstallSystem, "usb_copy_iso": cfgObj.usbCopyIso,
             "filesystem": cfgObj.filesystem, "bootloader": cfgObj.bootloader,
-            "hostname": cfgObj.hostname, "username": cfgObj.username,
+            "hostname": cfgObj.hostname, "display_name": cfgObj.displayName, "username": cfgObj.username,
             "password": cfgObj.password, "install_wallpapers": cfgObj.installWallpapers,
+            "optional_components": getSelectedOptionalList(),
             "github_mirror": (typeof backend !== "undefined" && backend) ? backend.bestGithubMirror : "",
             "aur_url": (typeof backend !== "undefined" && backend) ? backend.bestAurUrl : "https://aur.archlinux.org"
         })
@@ -150,6 +238,23 @@ ApplicationWindow {
                         font.family: M3Theme.uiFont
                         font.pixelSize: 12
                     }
+                    Rectangle {
+                        visible: backend && backend.testMode
+                        Layout.alignment: Qt.AlignHCenter
+                        radius: 10
+                        color: M3Theme.tertiaryContainer
+                        implicitHeight: 22
+                        implicitWidth: testModeLbl.implicitWidth + 16
+                        Text {
+                            id: testModeLbl
+                            anchors.centerIn: parent
+                            text: "TEST MODE · DRY RUN"
+                            color: M3Theme.textOnTertiaryContainer
+                            font.family: M3Theme.uiFont
+                            font.pixelSize: 10
+                            font.bold: true
+                        }
+                    }
                 }
 
                 Item { height: 20 }
@@ -158,10 +263,10 @@ ApplicationWindow {
                     model: [
                         { step: "01", key: "step_01" }, { step: "02", key: "step_02" }, { step: "03", key: "step_03" },
                         { step: "04", key: "step_04" }, { step: "05", key: "step_05" }, { step: "06", key: "step_06" },
-                        { step: "07", key: "step_07" }
+                        { step: "07", key: "step_07" }, { step: "08", key: "step_08" }
                     ]
                     Rectangle {
-                        property bool isSkipped: (root.installConfig.installMode === "oem" || (root.installConfig.installMode === "usb_ventoy" && !root.installConfig.usbInstallSystem)) && (index === 3 || index === 4)
+                        property bool isSkipped: (root.installConfig.installMode === "oem" && (index === 3 || index === 4)) || (root.installConfig.installMode === "usb_ventoy" && !root.installConfig.usbInstallSystem && (index === 3 || index === 4 || index === 5))
                         property bool isCurrent: root.currentStep === index
                         property bool isPassed: !isSkipped && root.currentStep > index
                         Layout.fillWidth: true; height: 48; radius: 24

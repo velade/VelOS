@@ -2,10 +2,10 @@
 # shellcheck disable=SC2034
 
 iso_name="velos"
-iso_label="VELOS_20261217"
+iso_label="VELOS_20261218"
 iso_publisher="VelOS Project"
 iso_application="VelOS Linux Install ISO"
-iso_version="2026.12.17-1948"
+iso_version="test"
 install_dir="arch"
 bootmodes=('bios.syslinux'
            'uefi.systemd-boot')

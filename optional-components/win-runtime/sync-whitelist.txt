@@ -1,0 +1,2 @@
+USER:.config/faugus-launcher/config.json
+USER:.config/faugus-launcher/envar.json

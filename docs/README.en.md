@@ -143,6 +143,8 @@ VelOS features a custom-built graphical installer that delivers a cohesive, intu
 - **First-of-Its-Kind 4-in-1 Unified Architecture**: Combines **Local Drive Installation**, **OEM Pre-install (OOBE)**, **Portable Installation (`VelOS Portable`)**, and **Bootable Installer USB Creation** in a single unified toolset.
 - **Built-in Partition Manager & Parallel Acceleration**: Supports automatic GPT partitioning or manual dual-boot layouts (with built-in partition management and reserve-space calculation). Once disk & bootloader are confirmed, base packages begin installing in the background while you configure region and account settings.
 
+- **Cloud-Fetched Optional Components**: Managed independently in `optional-components/` (never bloating the ISO), fetched live from GitHub during installation. Apply curated presets per category in one click (Appearance, Windows/Wine & Gaming, Office, WeChat, Developer Suite, VMs, Security & Ops) or expand for fine-grained control—supported in OEM mode and inherited by future new users.
+
 ---
 
 ## Installation Overview
@@ -150,8 +152,9 @@ VelOS features a custom-built graphical installer that delivers a cohesive, intu
 1. **Create a Bootable USB & Boot** → Opens straight into the graphical installer (network check & language selection).
 2. **Choose Installation Mode** → Local Drive, OEM Pre-install (OOBE), `VelOS Portable`, or `.vhd.vtoy` image.
 3. **Configure Disk & Bootloader** → Choose automatic or manual partitioning and UEFI bootloader; base system installation starts in the background as soon as you proceed.
-4. **Set Region, Language & User Account** → Configure timezone, locale, and administrator credentials (skipped in OEM mode for first-boot OOBE).
-5. **Finish & Reboot** → Once system configuration completes, reboot into your ready-to-use VelOS desktop.
+4. **Set Region, Language & User Account** → Configure timezone, locale, display name, and login credentials (skipped in OEM mode for first-boot OOBE).
+5. **Select Optional Components** → Toggle curated category presets (Wallpapers, Faugus/Wine, Steam, VR, Office/WeChat, Dev Suite, VMs, Security & Ops) or expand to customize individual items (available in OEM mode too).
+6. **Finish & Reboot** → Once system configuration completes, reboot into your ready-to-use VelOS desktop.
 
 ---
 

@@ -1,0 +1,1997 @@
+{
+  "version": 2,
+  "categories": [
+    {
+      "id": "appearance",
+      "expanded": false,
+      "name": {
+        "zh_TW": "系統外觀與擴展",
+        "zh_CN": "系统外观与扩展",
+        "en_US": "Appearance & Extensions",
+        "ja_JP": "外観と拡張",
+        "ko_KR": "외관 및 확장",
+        "de_DE": "Design & Erweiterungen",
+        "fr_FR": "Apparence et extensions",
+        "es_ES": "Apariencia y extensiones",
+        "ru_RU": "Оформление и расширения"
+      },
+      "selectable": true,
+      "desc": {
+        "zh_TW": "給所有使用者：預裝精選高畫質桌布包（可展開加選 Flatpak 軟體商店支援）。",
+        "zh_CN": "适合所有用户：预装精选高清壁纸包（可展开加选 Flatpak 软件商店支持）。",
+        "en_US": "For everyone: includes curated HD wallpapers (expand to also add Flatpak/Flathub).",
+        "ja_JP": "For everyone: includes curated HD wallpapers (expand to also add Flatpak/Flathub).",
+        "ko_KR": "For everyone: includes curated HD wallpapers (expand to also add Flatpak/Flathub).",
+        "de_DE": "For everyone: includes curated HD wallpapers (expand to also add Flatpak/Flathub).",
+        "fr_FR": "For everyone: includes curated HD wallpapers (expand to also add Flatpak/Flathub).",
+        "es_ES": "For everyone: includes curated HD wallpapers (expand to also add Flatpak/Flathub).",
+        "ru_RU": "For everyone: includes curated HD wallpapers (expand to also add Flatpak/Flathub)."
+      }
+    },
+    {
+      "id": "win_runtime_cat",
+      "selectable": true,
+      "expanded": false,
+      "name": {
+        "zh_TW": "Windows 軟體執行環境（Faugus / Wine）",
+        "zh_CN": "Windows 软件运行环境（Faugus / Wine）",
+        "en_US": "Windows App Runtime (Faugus / Wine)",
+        "ja_JP": "Windows App Runtime (Faugus / Wine)",
+        "ko_KR": "Windows App Runtime (Faugus / Wine)",
+        "de_DE": "Windows App Runtime (Faugus / Wine)",
+        "fr_FR": "Windows App Runtime (Faugus / Wine)",
+        "es_ES": "Windows App Runtime (Faugus / Wine)",
+        "ru_RU": "Windows App Runtime (Faugus / Wine)"
+      },
+      "desc": {
+        "zh_TW": "包含 Faugus Launcher、Wine/Proton 與 32 位元圖形依賴。注意：受限於 Wine 相容性，部分 Windows 軟體、反作弊或驅動級程式可能無法執行。",
+        "zh_CN": "包含 Faugus Launcher、Wine/Proton 与 32 位图形依赖。注意：受限于 Wine 兼容性，部分 Windows 软件、反作弊或驱动级程序可能无法运行。",
+        "en_US": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "ja_JP": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "ko_KR": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "de_DE": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "fr_FR": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "es_ES": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "ru_RU": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work."
+      }
+    },
+    {
+      "id": "wechat_cat",
+      "selectable": true,
+      "expanded": false,
+      "name": {
+        "zh_TW": "WeChat",
+        "zh_CN": "微信",
+        "en_US": "WeChat",
+        "ja_JP": "WeChat",
+        "ko_KR": "WeChat",
+        "de_DE": "WeChat",
+        "fr_FR": "WeChat",
+        "es_ES": "WeChat",
+        "ru_RU": "WeChat"
+      },
+      "desc": {
+        "zh_TW": "安裝 WeChat 桌面版並自動釘選至系統 Dock 欄。",
+        "zh_CN": "安装微信桌面版并自动固定到系统 Dock 栏。",
+        "en_US": "Install WeChat desktop client and pin it to the system Dock.",
+        "ja_JP": "Install WeChat desktop client and pin it to the system Dock.",
+        "ko_KR": "Install WeChat desktop client and pin it to the system Dock.",
+        "de_DE": "Install WeChat desktop client and pin it to the system Dock.",
+        "fr_FR": "Install WeChat desktop client and pin it to the system Dock.",
+        "es_ES": "Install WeChat desktop client and pin it to the system Dock.",
+        "ru_RU": "Install WeChat desktop client and pin it to the system Dock."
+      }
+    },
+    {
+      "id": "office",
+      "expanded": false,
+      "name": {
+        "zh_TW": "辦公套件",
+        "zh_CN": "办公套件",
+        "en_US": "Office Suite",
+        "ja_JP": "Office Suite",
+        "ko_KR": "Office Suite",
+        "de_DE": "Office Suite",
+        "fr_FR": "Office Suite",
+        "es_ES": "Office Suite",
+        "ru_RU": "Office Suite"
+      },
+      "selectable": true,
+      "desc": {
+        "zh_TW": "給日常辦公使用者：包含 CUPS 印表機支援與 WPS Office（自動匹配系統語系）。",
+        "zh_CN": "适合日常办公用户：包含 CUPS 打印机支持与 WPS Office（自动匹配系统语言）。",
+        "en_US": "For office users: includes CUPS printing support and WPS Office (auto locale).",
+        "ja_JP": "For office users: includes CUPS printing support and WPS Office (auto locale).",
+        "ko_KR": "For office users: includes CUPS printing support and WPS Office (auto locale).",
+        "de_DE": "For office users: includes CUPS printing support and WPS Office (auto locale).",
+        "fr_FR": "For office users: includes CUPS printing support and WPS Office (auto locale).",
+        "es_ES": "For office users: includes CUPS printing support and WPS Office (auto locale).",
+        "ru_RU": "For office users: includes CUPS printing support and WPS Office (auto locale)."
+      }
+    },
+    {
+      "id": "steam_cat",
+      "selectable": true,
+      "expanded": false,
+      "name": {
+        "zh_TW": "Steam 遊戲平台",
+        "zh_CN": "Steam 游戏平台",
+        "en_US": "Steam Gaming Platform",
+        "ja_JP": "Steam Gaming Platform",
+        "ko_KR": "Steam Gaming Platform",
+        "de_DE": "Steam Gaming Platform",
+        "fr_FR": "Steam Gaming Platform",
+        "es_ES": "Steam Gaming Platform",
+        "ru_RU": "Steam Gaming Platform"
+      },
+      "desc": {
+        "zh_TW": "安裝 Steam 完整運行環境、手把支援與 32 位元圖形驅動依賴（不含 VR 組件）。",
+        "zh_CN": "安装 Steam 完整运行环境、手柄支持与 32 位图形驱动依赖（不含 VR 组件）。",
+        "en_US": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR).",
+        "ja_JP": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR).",
+        "ko_KR": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR).",
+        "de_DE": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR).",
+        "fr_FR": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR).",
+        "es_ES": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR).",
+        "ru_RU": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR)."
+      }
+    },
+    {
+      "id": "vr_cat",
+      "selectable": true,
+      "expanded": false,
+      "name": {
+        "zh_TW": "VR 虛擬實境套件（WayVR / WiVRn / SteamVR）",
+        "zh_CN": "VR 虚拟现实套件（WayVR / WiVRn / SteamVR）",
+        "en_US": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "ja_JP": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "ko_KR": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "de_DE": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "fr_FR": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "es_ES": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "ru_RU": "VR Suite (WayVR / WiVRn / SteamVR)"
+      },
+      "desc": {
+        "zh_TW": "安裝 WayVR、WiVRn、xrizer 與無線串流依賴，並附帶預設串流配置。",
+        "zh_CN": "安装 WayVR、WiVRn、xrizer 与无线串流依赖，并附带默认串流配置。",
+        "en_US": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs.",
+        "ja_JP": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs.",
+        "ko_KR": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs.",
+        "de_DE": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs.",
+        "fr_FR": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs.",
+        "es_ES": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs.",
+        "ru_RU": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs."
+      }
+    },
+    {
+      "id": "dev",
+      "expanded": false,
+      "name": {
+        "zh_TW": "開發者套裝",
+        "zh_CN": "开发者套装",
+        "en_US": "Developer Suite",
+        "ja_JP": "開発者スイート",
+        "ko_KR": "개발자 도구 모음",
+        "de_DE": "Entwickler-Suite",
+        "fr_FR": "Suite développeur",
+        "es_ES": "Suite de desarrollo",
+        "ru_RU": "Набор разработчика"
+      },
+      "selectable": true,
+      "desc": {
+        "zh_TW": "給軟體與系統開發者：預選 VSCodium、Docker、Node.js、Go、Rust、GitHub CLI 與核心標頭檔。",
+        "zh_CN": "适合软件与系统开发者：预选 VSCodium、Docker、Node.js、Go、Rust、GitHub CLI 与内核头文件。",
+        "en_US": "For developers: pre-selects VSCodium, Docker, Node.js, Go, Rust, GitHub CLI, and kernel headers.",
+        "ja_JP": "For developers: pre-selects VSCodium, Docker, Node.js, Go, Rust, GitHub CLI, and kernel headers.",
+        "ko_KR": "For developers: pre-selects VSCodium, Docker, Node.js, Go, Rust, GitHub CLI, and kernel headers.",
+        "de_DE": "For developers: pre-selects VSCodium, Docker, Node.js, Go, Rust, GitHub CLI, and kernel headers.",
+        "fr_FR": "For developers: pre-selects VSCodium, Docker, Node.js, Go, Rust, GitHub CLI, and kernel headers.",
+        "es_ES": "For developers: pre-selects VSCodium, Docker, Node.js, Go, Rust, GitHub CLI, and kernel headers.",
+        "ru_RU": "For developers: pre-selects VSCodium, Docker, Node.js, Go, Rust, GitHub CLI, and kernel headers."
+      }
+    },
+    {
+      "id": "vm",
+      "expanded": false,
+      "name": {
+        "zh_TW": "虛擬機",
+        "zh_CN": "虚拟机",
+        "en_US": "Virtual Machines",
+        "ja_JP": "仮想マシン",
+        "ko_KR": "가상 머신",
+        "de_DE": "Virtuelle Maschinen",
+        "fr_FR": "Machines virtuelles",
+        "es_ES": "Máquinas virtuales",
+        "ru_RU": "Виртуальные машины"
+      },
+      "selectable": true,
+      "desc": {
+        "zh_TW": "給虛擬化測試使用者：預選 QEMU/KVM 全套（VirtualBox 預設不選中，可展開單獨勾選）。",
+        "zh_CN": "适合虚拟化测试用户：预选 QEMU/KVM 全套（VirtualBox 默认不选中，可展开单独勾选）。",
+        "en_US": "For virtualization: pre-selects QEMU/KVM suite (VirtualBox is unchecked by default; expand to pick).",
+        "ja_JP": "For virtualization: pre-selects QEMU/KVM suite (VirtualBox is unchecked by default; expand to pick).",
+        "ko_KR": "For virtualization: pre-selects QEMU/KVM suite (VirtualBox is unchecked by default; expand to pick).",
+        "de_DE": "For virtualization: pre-selects QEMU/KVM suite (VirtualBox is unchecked by default; expand to pick).",
+        "fr_FR": "For virtualization: pre-selects QEMU/KVM suite (VirtualBox is unchecked by default; expand to pick).",
+        "es_ES": "For virtualization: pre-selects QEMU/KVM suite (VirtualBox is unchecked by default; expand to pick).",
+        "ru_RU": "For virtualization: pre-selects QEMU/KVM suite (VirtualBox is unchecked by default; expand to pick)."
+      }
+    },
+    {
+      "id": "secops",
+      "expanded": false,
+      "name": {
+        "zh_TW": "網安與運維",
+        "zh_CN": "网安与运维",
+        "en_US": "Security & Ops Tools",
+        "ja_JP": "セキュリティ・運用ツール",
+        "ko_KR": "보안 및 운영 도구",
+        "de_DE": "Sicherheit & Ops-Tools",
+        "fr_FR": "Sécurité et administration",
+        "es_ES": "Seguridad y operaciones",
+        "ru_RU": "Безопасность и администрирование"
+      },
+      "selectable": true,
+      "desc": {
+        "zh_TW": "給網路安全與系統運維人員：包含滲透掃描、封包分析、無線稽核與磁碟救援等 27 項專業工具。",
+        "zh_CN": "适合网络安全与系统运维人员：包含渗透扫描、抓包分析、无线审计与磁盘救援等 27 项专业工具。",
+        "en_US": "For security & ops engineers: 27 tools covering pentesting, packet analysis, wireless audit, and recovery.",
+        "ja_JP": "For security & ops engineers: 27 tools covering pentesting, packet analysis, wireless audit, and recovery.",
+        "ko_KR": "For security & ops engineers: 27 tools covering pentesting, packet analysis, wireless audit, and recovery.",
+        "de_DE": "For security & ops engineers: 27 tools covering pentesting, packet analysis, wireless audit, and recovery.",
+        "fr_FR": "For security & ops engineers: 27 tools covering pentesting, packet analysis, wireless audit, and recovery.",
+        "es_ES": "For security & ops engineers: 27 tools covering pentesting, packet analysis, wireless audit, and recovery.",
+        "ru_RU": "For security & ops engineers: 27 tools covering pentesting, packet analysis, wireless audit, and recovery."
+      }
+    },
+    {
+      "id": "replace",
+      "expanded": false,
+      "name": {
+        "zh_TW": "預裝軟體替換（不推薦）",
+        "zh_CN": "预装软件替换（不推荐）",
+        "en_US": "Replace Pre-installed Apps (Not Recommended)",
+        "ja_JP": "Replace Pre-installed Apps (Not Recommended)",
+        "ko_KR": "Replace Pre-installed Apps (Not Recommended)",
+        "de_DE": "Replace Pre-installed Apps (Not Recommended)",
+        "fr_FR": "Replace Pre-installed Apps (Not Recommended)",
+        "es_ES": "Replace Pre-installed Apps (Not Recommended)",
+        "ru_RU": "Replace Pre-installed Apps (Not Recommended)"
+      },
+      "selectable": false,
+      "desc": {
+        "zh_TW": "進階替換（不推薦）：僅在您確定要以其他瀏覽器或檔案管理器取代系統預設軟體時展開選擇。",
+        "zh_CN": "高级替换（不推荐）：仅在您确定要用其他浏览器或文件管理器取代系统默认软件时展开选择。",
+        "en_US": "Advanced replacements (not recommended): expand only if you want to replace default browser or file manager.",
+        "ja_JP": "Advanced replacements (not recommended): expand only if you want to replace default browser or file manager.",
+        "ko_KR": "Advanced replacements (not recommended): expand only if you want to replace default browser or file manager.",
+        "de_DE": "Advanced replacements (not recommended): expand only if you want to replace default browser or file manager.",
+        "fr_FR": "Advanced replacements (not recommended): expand only if you want to replace default browser or file manager.",
+        "es_ES": "Advanced replacements (not recommended): expand only if you want to replace default browser or file manager.",
+        "ru_RU": "Advanced replacements (not recommended): expand only if you want to replace default browser or file manager."
+      }
+    }
+  ],
+  "components": [
+    {
+      "id": "wallpapers",
+      "category": "appearance",
+      "default": true,
+      "name": {
+        "zh_TW": "預裝精選桌布包",
+        "zh_CN": "预装精选壁纸包",
+        "en_US": "Curated Wallpaper Pack",
+        "ja_JP": "厳選壁紙パック",
+        "ko_KR": "엄선된 배경화면 팩",
+        "de_DE": "Ausgewähltes Wallpaper-Paket",
+        "fr_FR": "Pack de fonds d'écran",
+        "es_ES": "Paquete de fondos seleccionados",
+        "ru_RU": "Набор избранных обоев"
+      },
+      "desc": {
+        "zh_TW": "從 GitHub 下載高畫質桌布組（若取消勾選，僅保留系統預設桌布）",
+        "zh_CN": "从 GitHub 下载高清壁纸组（若取消勾选，仅保留系统默认壁纸）",
+        "en_US": "Download high-resolution wallpapers from GitHub (keep default only if unchecked)",
+        "ja_JP": "Download high-resolution wallpapers from GitHub (keep default only if unchecked)",
+        "ko_KR": "Download high-resolution wallpapers from GitHub (keep default only if unchecked)",
+        "de_DE": "Download high-resolution wallpapers from GitHub (keep default only if unchecked)",
+        "fr_FR": "Download high-resolution wallpapers from GitHub (keep default only if unchecked)",
+        "es_ES": "Download high-resolution wallpapers from GitHub (keep default only if unchecked)",
+        "ru_RU": "Download high-resolution wallpapers from GitHub (keep default only if unchecked)"
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [],
+      "script": "wallpapers/install.sh",
+      "preset": true
+    },
+    {
+      "id": "flatpak",
+      "category": "appearance",
+      "default": false,
+      "name": {
+        "zh_TW": "Flatpak 沙盒軟體商店支援",
+        "zh_CN": "Flatpak 沙盒软件商店支持",
+        "en_US": "Flatpak & Flathub Support",
+        "ja_JP": "Flatpak & Flathub Support",
+        "ko_KR": "Flatpak & Flathub Support",
+        "de_DE": "Flatpak & Flathub Support",
+        "fr_FR": "Flatpak & Flathub Support",
+        "es_ES": "Flatpak & Flathub Support",
+        "ru_RU": "Flatpak & Flathub Support"
+      },
+      "desc": {
+        "zh_TW": "安裝 flatpak 並自動啟用 Flathub 軟體來源，方便安裝跨發行版桌面應用",
+        "zh_CN": "安装 flatpak 并自动启用 Flathub 软件源，方便安装跨发行版桌面应用",
+        "en_US": "Install flatpak and enable Flathub remote for sandboxed desktop apps",
+        "ja_JP": "Install flatpak and enable Flathub remote for sandboxed desktop apps",
+        "ko_KR": "Install flatpak and enable Flathub remote for sandboxed desktop apps",
+        "de_DE": "Install flatpak and enable Flathub remote for sandboxed desktop apps",
+        "fr_FR": "Install flatpak and enable Flathub remote for sandboxed desktop apps",
+        "es_ES": "Install flatpak and enable Flathub remote for sandboxed desktop apps",
+        "ru_RU": "Install flatpak and enable Flathub remote for sandboxed desktop apps"
+      },
+      "replace_packages": [],
+      "packages": [
+        "flatpak"
+      ],
+      "aur": [],
+      "script": "flatpak/install.sh",
+      "preset": false
+    },
+    {
+      "id": "win-runtime",
+      "category": "win_runtime_cat",
+      "default": false,
+      "name": {
+        "zh_TW": "Windows 軟體執行環境（Faugus / Wine）",
+        "zh_CN": "Windows 软件运行环境（Faugus / Wine）",
+        "en_US": "Windows App Runtime (Faugus / Wine)",
+        "ja_JP": "Windows App Runtime (Faugus / Wine)",
+        "ko_KR": "Windows App Runtime (Faugus / Wine)",
+        "de_DE": "Windows App Runtime (Faugus / Wine)",
+        "fr_FR": "Windows App Runtime (Faugus / Wine)",
+        "es_ES": "Windows App Runtime (Faugus / Wine)",
+        "ru_RU": "Windows App Runtime (Faugus / Wine)"
+      },
+      "desc": {
+        "zh_TW": "包含 Faugus Launcher、Wine/Proton 與 32 位元圖形依賴（不含 Steam 與 VR）。注意：受限於 Wine 相容性，部分 Windows 軟體、反作弊或驅動級程式可能無法執行。",
+        "zh_CN": "包含 Faugus Launcher、Wine/Proton 与 32 位图形依赖（不含 Steam 与 VR）。注意：受限于 Wine 兼容性，部分 Windows 软件、反作弊或驱动级程序可能无法运行。",
+        "en_US": "Includes Faugus Launcher, Wine/Proton and 32-bit runtime (no Steam/VR). Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "ja_JP": "Includes Faugus Launcher, Wine/Proton and 32-bit runtime (no Steam/VR). Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "ko_KR": "Includes Faugus Launcher, Wine/Proton and 32-bit runtime (no Steam/VR). Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "de_DE": "Includes Faugus Launcher, Wine/Proton and 32-bit runtime (no Steam/VR). Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "fr_FR": "Includes Faugus Launcher, Wine/Proton and 32-bit runtime (no Steam/VR). Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "es_ES": "Includes Faugus Launcher, Wine/Proton and 32-bit runtime (no Steam/VR). Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "ru_RU": "Includes Faugus Launcher, Wine/Proton and 32-bit runtime (no Steam/VR). Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work."
+      },
+      "replace_packages": [],
+      "packages": [
+        "umu-launcher",
+        "vkd3d",
+        "lib32-vkd3d",
+        "lib32-mesa",
+        "lib32-libpulse",
+        "lib32-vulkan-intel",
+        "lib32-vulkan-radeon",
+        "lib32-nvidia-utils",
+        "lib32-opencl-nvidia",
+        "gamemode",
+        "lib32-gamemode",
+        "ntsync-autoload"
+      ],
+      "aur": [
+        "faugus-launcher"
+      ],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "steam",
+      "category": "steam_cat",
+      "default": false,
+      "name": {
+        "zh_TW": "Steam 遊戲平台",
+        "zh_CN": "Steam 游戏平台",
+        "en_US": "Steam Gaming Platform",
+        "ja_JP": "Steam Gaming Platform",
+        "ko_KR": "Steam Gaming Platform",
+        "de_DE": "Steam Gaming Platform",
+        "fr_FR": "Steam Gaming Platform",
+        "es_ES": "Steam Gaming Platform",
+        "ru_RU": "Steam Gaming Platform"
+      },
+      "desc": {
+        "zh_TW": "安裝 Steam 完整運行環境、手把支援與 32 位元圖形驅動依賴（不含 VR 組件）",
+        "zh_CN": "安装 Steam 完整运行环境、手柄支持与 32 位图形驱动依赖（不含 VR 组件）",
+        "en_US": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR)",
+        "ja_JP": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR)",
+        "ko_KR": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR)",
+        "de_DE": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR)",
+        "fr_FR": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR)",
+        "es_ES": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR)",
+        "ru_RU": "Install full Steam runtime, controller support and 32-bit graphics dependencies (excludes VR)"
+      },
+      "replace_packages": [],
+      "packages": [
+        "steam",
+        "steam-devices",
+        "gamemode",
+        "lib32-gamemode",
+        "lib32-mesa",
+        "lib32-libpulse",
+        "lib32-vulkan-intel",
+        "lib32-vulkan-radeon",
+        "lib32-nvidia-utils",
+        "lib32-opencl-nvidia",
+        "ntsync-autoload",
+        "xpad"
+      ],
+      "aur": [
+        "game-devices-udev"
+      ],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "vr",
+      "category": "vr_cat",
+      "default": false,
+      "name": {
+        "zh_TW": "VR 虛擬實境套件（WayVR / WiVRn / SteamVR）",
+        "zh_CN": "VR 虚拟现实套件（WayVR / WiVRn / SteamVR）",
+        "en_US": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "ja_JP": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "ko_KR": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "de_DE": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "fr_FR": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "es_ES": "VR Suite (WayVR / WiVRn / SteamVR)",
+        "ru_RU": "VR Suite (WayVR / WiVRn / SteamVR)"
+      },
+      "desc": {
+        "zh_TW": "安裝 WayVR、WiVRn、xrizer 與無線串流依賴，並附帶預設串流配置",
+        "zh_CN": "安装 WayVR、WiVRn、xrizer 与无线串流依赖，并附带默认串流配置",
+        "en_US": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs",
+        "ja_JP": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs",
+        "ko_KR": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs",
+        "de_DE": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs",
+        "fr_FR": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs",
+        "es_ES": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs",
+        "ru_RU": "Install WayVR, WiVRn, xrizer and wireless VR streaming runtime with default configs"
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [
+        "wayvr-bin",
+        "wivrn-dashboard",
+        "xrizer",
+        "proton-rtsp-wayland-ge-bin",
+        "freerdp2"
+      ],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "cups",
+      "category": "office",
+      "default": false,
+      "name": {
+        "zh_TW": "印表機支援（CUPS）",
+        "zh_CN": "打印机支持（CUPS）",
+        "en_US": "Printer Support (CUPS)",
+        "ja_JP": "Printer Support (CUPS)",
+        "ko_KR": "Printer Support (CUPS)",
+        "de_DE": "Printer Support (CUPS)",
+        "fr_FR": "Printer Support (CUPS)",
+        "es_ES": "Printer Support (CUPS)",
+        "ru_RU": "Printer Support (CUPS)"
+      },
+      "desc": {
+        "zh_TW": "安裝 CUPS 列印服務、自動探索與權限輔助程式並開機自動啟用",
+        "zh_CN": "安装 CUPS 打印服务、自动发现与权限辅助程序并开机自动启用",
+        "en_US": "Install CUPS printing stack, network discovery and enable cups.service",
+        "ja_JP": "Install CUPS printing stack, network discovery and enable cups.service",
+        "ko_KR": "Install CUPS printing stack, network discovery and enable cups.service",
+        "de_DE": "Install CUPS printing stack, network discovery and enable cups.service",
+        "fr_FR": "Install CUPS printing stack, network discovery and enable cups.service",
+        "es_ES": "Install CUPS printing stack, network discovery and enable cups.service",
+        "ru_RU": "Install CUPS printing stack, network discovery and enable cups.service"
+      },
+      "replace_packages": [],
+      "packages": [
+        "cups",
+        "cups-browsed",
+        "cups-pk-helper",
+        "ghostscript"
+      ],
+      "aur": [],
+      "script": "cups/install.sh",
+      "preset": true
+    },
+    {
+      "id": "wps",
+      "category": "office",
+      "default": false,
+      "name": {
+        "zh_TW": "WPS Office 辦公套件",
+        "zh_CN": "WPS Office 办公套件",
+        "en_US": "WPS Office Suite",
+        "ja_JP": "WPS Office Suite",
+        "ko_KR": "WPS Office Suite",
+        "de_DE": "WPS Office Suite",
+        "fr_FR": "WPS Office Suite",
+        "es_ES": "WPS Office Suite",
+        "ru_RU": "WPS Office Suite"
+      },
+      "desc": {
+        "zh_TW": "安裝 WPS Office 與常用辦公字體，並依安裝語言自動匹配對應語言套件（無匹配則略過）",
+        "zh_CN": "安装 WPS Office 与常用办公字体，并依安装语言自动匹配对应语言包（无匹配则跳过）",
+        "en_US": "Install WPS Office with office fonts and auto-match UI language pack to selected locale",
+        "ja_JP": "Install WPS Office with office fonts and auto-match UI language pack to selected locale",
+        "ko_KR": "Install WPS Office with office fonts and auto-match UI language pack to selected locale",
+        "de_DE": "Install WPS Office with office fonts and auto-match UI language pack to selected locale",
+        "fr_FR": "Install WPS Office with office fonts and auto-match UI language pack to selected locale",
+        "es_ES": "Install WPS Office with office fonts and auto-match UI language pack to selected locale",
+        "ru_RU": "Install WPS Office with office fonts and auto-match UI language pack to selected locale"
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [
+        "wps-office-cn",
+        "wps-office-fonts",
+        "wps-office-mime-cn",
+        "ttf-wps-fonts",
+        "ttf-ms-fonts"
+      ],
+      "script": "wps/install.sh",
+      "preset": true
+    },
+    {
+      "id": "wechat",
+      "category": "wechat_cat",
+      "default": false,
+      "name": {
+        "zh_TW": "WeChat 桌面版",
+        "zh_CN": "微信桌面版",
+        "en_US": "WeChat Desktop",
+        "ja_JP": "WeChat Desktop",
+        "ko_KR": "WeChat Desktop",
+        "de_DE": "WeChat Desktop",
+        "fr_FR": "WeChat Desktop",
+        "es_ES": "WeChat Desktop",
+        "ru_RU": "WeChat Desktop"
+      },
+      "desc": {
+        "zh_TW": "安裝 WeChat 桌面版並自動釘選至系統 Dock 欄",
+        "zh_CN": "安装微信桌面版并自动固定到系统 Dock 栏",
+        "en_US": "Install WeChat desktop client and pin it to the Dock",
+        "ja_JP": "Install WeChat desktop client and pin it to the Dock",
+        "ko_KR": "Install WeChat desktop client and pin it to the Dock",
+        "de_DE": "Install WeChat desktop client and pin it to the Dock",
+        "fr_FR": "Install WeChat desktop client and pin it to the Dock",
+        "es_ES": "Install WeChat desktop client and pin it to the Dock",
+        "ru_RU": "Install WeChat desktop client and pin it to the Dock"
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [
+        "wechat"
+      ],
+      "script": "wechat/install.sh",
+      "preset": true
+    },
+    {
+      "id": "vscodium",
+      "category": "dev",
+      "default": false,
+      "name": {
+        "zh_TW": "VSCodium 程式碼編輯器",
+        "zh_CN": "VSCodium 代码编辑器",
+        "en_US": "VSCodium Editor",
+        "ja_JP": "VSCodium Editor",
+        "ko_KR": "VSCodium Editor",
+        "de_DE": "VSCodium Editor",
+        "fr_FR": "VSCodium Editor",
+        "es_ES": "VSCodium Editor",
+        "ru_RU": "VSCodium Editor"
+      },
+      "desc": {
+        "zh_TW": "安裝 VSCodium、套用預設編輯器配置並自動釘選至系統 Dock 欄",
+        "zh_CN": "安装 VSCodium、应用默认编辑器配置并自动固定到系统 Dock 栏",
+        "en_US": "Install VSCodium with default settings and pin it to the Dock",
+        "ja_JP": "Install VSCodium with default settings and pin it to the Dock",
+        "ko_KR": "Install VSCodium with default settings and pin it to the Dock",
+        "de_DE": "Install VSCodium with default settings and pin it to the Dock",
+        "fr_FR": "Install VSCodium with default settings and pin it to the Dock",
+        "es_ES": "Install VSCodium with default settings and pin it to the Dock",
+        "ru_RU": "Install VSCodium with default settings and pin it to the Dock"
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [
+        "vscodium-bin"
+      ],
+      "script": "vscodium/install.sh",
+      "group": "editor",
+      "preset": true
+    },
+    {
+      "id": "vscode",
+      "category": "dev",
+      "group": "editor",
+      "default": false,
+      "name": {
+        "zh_TW": "Visual Studio Code (與 VSCodium 二選一)",
+        "zh_CN": "Visual Studio Code（与 VSCodium 二选一）",
+        "en_US": "Visual Studio Code (Alternative to VSCodium)",
+        "ja_JP": "Visual Studio Code (Alternative to VSCodium)",
+        "ko_KR": "Visual Studio Code (Alternative to VSCodium)",
+        "de_DE": "Visual Studio Code (Alternative to VSCodium)",
+        "fr_FR": "Visual Studio Code (Alternative to VSCodium)",
+        "es_ES": "Visual Studio Code (Alternative to VSCodium)",
+        "ru_RU": "Visual Studio Code (Alternative to VSCodium)"
+      },
+      "desc": {
+        "zh_TW": "安裝官方版 VS Code、套用預設編輯器配置並自動釘選 'code' 至 Dock 欄",
+        "zh_CN": "安装官方版 VS Code、应用默认编辑器配置并自动固定 'code' 到 Dock 栏",
+        "en_US": "Install official VS Code with default settings and pin 'code' to the Dock",
+        "ja_JP": "Install official VS Code with default settings and pin 'code' to the Dock",
+        "ko_KR": "Install official VS Code with default settings and pin 'code' to the Dock",
+        "de_DE": "Install official VS Code with default settings and pin 'code' to the Dock",
+        "fr_FR": "Install official VS Code with default settings and pin 'code' to the Dock",
+        "es_ES": "Install official VS Code with default settings and pin 'code' to the Dock",
+        "ru_RU": "Install official VS Code with default settings and pin 'code' to the Dock"
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [
+        "visual-studio-code-bin"
+      ],
+      "script": "vscode/install.sh",
+      "preset": false
+    },
+    {
+      "id": "docker",
+      "category": "dev",
+      "default": false,
+      "name": {
+        "zh_TW": "Docker 容器環境",
+        "zh_CN": "Docker 容器环境",
+        "en_US": "Docker & Compose",
+        "ja_JP": "Docker & Compose",
+        "ko_KR": "Docker & Compose",
+        "de_DE": "Docker & Compose",
+        "fr_FR": "Docker & Compose",
+        "es_ES": "Docker & Compose",
+        "ru_RU": "Docker & Compose"
+      },
+      "desc": {
+        "zh_TW": "安裝 Docker 與 Docker Compose，自動啟用服務並將使用者加入 docker 群組",
+        "zh_CN": "安装 Docker 与 Docker Compose，自动启用服务并将用户加入 docker 组",
+        "en_US": "Install Docker and Docker Compose, enable docker.service and add user to docker group",
+        "ja_JP": "Install Docker and Docker Compose, enable docker.service and add user to docker group",
+        "ko_KR": "Install Docker and Docker Compose, enable docker.service and add user to docker group",
+        "de_DE": "Install Docker and Docker Compose, enable docker.service and add user to docker group",
+        "fr_FR": "Install Docker and Docker Compose, enable docker.service and add user to docker group",
+        "es_ES": "Install Docker and Docker Compose, enable docker.service and add user to docker group",
+        "ru_RU": "Install Docker and Docker Compose, enable docker.service and add user to docker group"
+      },
+      "replace_packages": [],
+      "packages": [
+        "docker",
+        "docker-compose"
+      ],
+      "aur": [],
+      "script": "docker/install.sh",
+      "preset": true
+    },
+    {
+      "id": "nodejs",
+      "category": "dev",
+      "default": false,
+      "name": {
+        "zh_TW": "Node.js 與 npm",
+        "zh_CN": "Node.js 与 npm",
+        "en_US": "Node.js & npm",
+        "ja_JP": "Node.js & npm",
+        "ko_KR": "Node.js & npm",
+        "de_DE": "Node.js & npm",
+        "fr_FR": "Node.js & npm",
+        "es_ES": "Node.js & npm",
+        "ru_RU": "Node.js & npm"
+      },
+      "desc": {
+        "zh_TW": "安裝 Node.js 執行環境與 npm 套件管理器",
+        "zh_CN": "安装 Node.js 运行环境与 npm 包管理器",
+        "en_US": "Install Node.js runtime and npm package manager",
+        "ja_JP": "Install Node.js runtime and npm package manager",
+        "ko_KR": "Install Node.js runtime and npm package manager",
+        "de_DE": "Install Node.js runtime and npm package manager",
+        "fr_FR": "Install Node.js runtime and npm package manager",
+        "es_ES": "Install Node.js runtime and npm package manager",
+        "ru_RU": "Install Node.js runtime and npm package manager"
+      },
+      "replace_packages": [],
+      "packages": [
+        "nodejs",
+        "npm"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "go",
+      "category": "dev",
+      "default": false,
+      "name": {
+        "zh_TW": "Go 程式語言",
+        "zh_CN": "Go 编程语言",
+        "en_US": "Go Toolchain",
+        "ja_JP": "Go Toolchain",
+        "ko_KR": "Go Toolchain",
+        "de_DE": "Go Toolchain",
+        "fr_FR": "Go Toolchain",
+        "es_ES": "Go Toolchain",
+        "ru_RU": "Go Toolchain"
+      },
+      "desc": {
+        "zh_TW": "安裝 Go 編譯器與標準開發工具鏈",
+        "zh_CN": "安装 Go 编译器与标准开发工具链",
+        "en_US": "Install Go compiler and standard toolchain",
+        "ja_JP": "Install Go compiler and standard toolchain",
+        "ko_KR": "Install Go compiler and standard toolchain",
+        "de_DE": "Install Go compiler and standard toolchain",
+        "fr_FR": "Install Go compiler and standard toolchain",
+        "es_ES": "Install Go compiler and standard toolchain",
+        "ru_RU": "Install Go compiler and standard toolchain"
+      },
+      "replace_packages": [],
+      "packages": [
+        "go"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "rust",
+      "category": "dev",
+      "default": false,
+      "name": {
+        "zh_TW": "Rust 程式語言",
+        "zh_CN": "Rust 编程语言",
+        "en_US": "Rust Toolchain",
+        "ja_JP": "Rust Toolchain",
+        "ko_KR": "Rust Toolchain",
+        "de_DE": "Rust Toolchain",
+        "fr_FR": "Rust Toolchain",
+        "es_ES": "Rust Toolchain",
+        "ru_RU": "Rust Toolchain"
+      },
+      "desc": {
+        "zh_TW": "安裝 Rust 編譯器與 Cargo 工具鏈",
+        "zh_CN": "安装 Rust 编译器与 Cargo 工具链",
+        "en_US": "Install Rust compiler and Cargo",
+        "ja_JP": "Install Rust compiler and Cargo",
+        "ko_KR": "Install Rust compiler and Cargo",
+        "de_DE": "Install Rust compiler and Cargo",
+        "fr_FR": "Install Rust compiler and Cargo",
+        "es_ES": "Install Rust compiler and Cargo",
+        "ru_RU": "Install Rust compiler and Cargo"
+      },
+      "replace_packages": [],
+      "packages": [
+        "rust"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "github-cli",
+      "category": "dev",
+      "default": false,
+      "name": {
+        "zh_TW": "GitHub CLI (gh)",
+        "zh_CN": "GitHub CLI (gh)",
+        "en_US": "GitHub CLI (gh)",
+        "ja_JP": "GitHub CLI (gh)",
+        "ko_KR": "GitHub CLI (gh)",
+        "de_DE": "GitHub CLI (gh)",
+        "fr_FR": "GitHub CLI (gh)",
+        "es_ES": "GitHub CLI (gh)",
+        "ru_RU": "GitHub CLI (gh)"
+      },
+      "desc": {
+        "zh_TW": "GitHub 官方命令列工具",
+        "zh_CN": "GitHub 官方命令行工具",
+        "en_US": "Official GitHub command-line tool",
+        "ja_JP": "Official GitHub command-line tool",
+        "ko_KR": "Official GitHub command-line tool",
+        "de_DE": "Official GitHub command-line tool",
+        "fr_FR": "Official GitHub command-line tool",
+        "es_ES": "Official GitHub command-line tool",
+        "ru_RU": "Official GitHub command-line tool"
+      },
+      "replace_packages": [],
+      "packages": [
+        "github-cli"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "linux-headers",
+      "category": "dev",
+      "default": false,
+      "name": {
+        "zh_TW": "Linux 核心標頭檔",
+        "zh_CN": "Linux 内核头文件",
+        "en_US": "Linux Kernel Headers",
+        "ja_JP": "Linux Kernel Headers",
+        "ko_KR": "Linux Kernel Headers",
+        "de_DE": "Linux Kernel Headers",
+        "fr_FR": "Linux Kernel Headers",
+        "es_ES": "Linux Kernel Headers",
+        "ru_RU": "Linux Kernel Headers"
+      },
+      "desc": {
+        "zh_TW": "建置 DKMS 驅動模組所需的 linux-headers",
+        "zh_CN": "构建 DKMS 驱动模块所需的 linux-headers",
+        "en_US": "Kernel headers required for building DKMS modules",
+        "ja_JP": "Kernel headers required for building DKMS modules",
+        "ko_KR": "Kernel headers required for building DKMS modules",
+        "de_DE": "Kernel headers required for building DKMS modules",
+        "fr_FR": "Kernel headers required for building DKMS modules",
+        "es_ES": "Kernel headers required for building DKMS modules",
+        "ru_RU": "Kernel headers required for building DKMS modules"
+      },
+      "replace_packages": [],
+      "packages": [
+        "linux-headers"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "qemu",
+      "category": "vm",
+      "default": false,
+      "name": {
+        "zh_TW": "QEMU / KVM 全套虛擬機環境",
+        "zh_CN": "QEMU / KVM 全套虚拟机环境",
+        "en_US": "QEMU / KVM Full Suite",
+        "ja_JP": "QEMU / KVM Full Suite",
+        "ko_KR": "QEMU / KVM Full Suite",
+        "de_DE": "QEMU / KVM Full Suite",
+        "fr_FR": "QEMU / KVM Full Suite",
+        "es_ES": "QEMU / KVM Full Suite",
+        "ru_RU": "QEMU / KVM Full Suite"
+      },
+      "desc": {
+        "zh_TW": "安裝 qemu-desktop 與 edk2-ovmf UEFI 韌體",
+        "zh_CN": "安装 qemu-desktop 与 edk2-ovmf UEFI 固件",
+        "en_US": "Install qemu-desktop and edk2-ovmf UEFI firmware",
+        "ja_JP": "Install qemu-desktop and edk2-ovmf UEFI firmware",
+        "ko_KR": "Install qemu-desktop and edk2-ovmf UEFI firmware",
+        "de_DE": "Install qemu-desktop and edk2-ovmf UEFI firmware",
+        "fr_FR": "Install qemu-desktop and edk2-ovmf UEFI firmware",
+        "es_ES": "Install qemu-desktop and edk2-ovmf UEFI firmware",
+        "ru_RU": "Install qemu-desktop and edk2-ovmf UEFI firmware"
+      },
+      "replace_packages": [],
+      "packages": [
+        "qemu-desktop",
+        "edk2-ovmf"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "virtualbox",
+      "category": "vm",
+      "default": false,
+      "name": {
+        "zh_TW": "VirtualBox 虛擬機",
+        "zh_CN": "VirtualBox 虚拟机",
+        "en_US": "VirtualBox",
+        "ja_JP": "VirtualBox",
+        "ko_KR": "VirtualBox",
+        "de_DE": "VirtualBox",
+        "fr_FR": "VirtualBox",
+        "es_ES": "VirtualBox",
+        "ru_RU": "VirtualBox"
+      },
+      "desc": {
+        "zh_TW": "安裝 VirtualBox 與核心模組（無預載配置）",
+        "zh_CN": "安装 VirtualBox 与内核模块（无预载配置）",
+        "en_US": "Install VirtualBox and host kernel modules",
+        "ja_JP": "Install VirtualBox and host kernel modules",
+        "ko_KR": "Install VirtualBox and host kernel modules",
+        "de_DE": "Install VirtualBox and host kernel modules",
+        "fr_FR": "Install VirtualBox and host kernel modules",
+        "es_ES": "Install VirtualBox and host kernel modules",
+        "ru_RU": "Install VirtualBox and host kernel modules"
+      },
+      "replace_packages": [],
+      "packages": [
+        "virtualbox",
+        "virtualbox-host-dkms"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": false
+    },
+    {
+      "id": "nmap",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "nmap",
+        "zh_CN": "nmap",
+        "en_US": "nmap",
+        "ja_JP": "nmap",
+        "ko_KR": "nmap",
+        "de_DE": "nmap",
+        "fr_FR": "nmap",
+        "es_ES": "nmap",
+        "ru_RU": "nmap"
+      },
+      "desc": {
+        "zh_TW": "網路探索與安全掃描工具",
+        "zh_CN": "網路探索與安全掃描工具",
+        "en_US": "Network exploration and port scanner",
+        "ja_JP": "Network exploration and port scanner",
+        "ko_KR": "Network exploration and port scanner",
+        "de_DE": "Network exploration and port scanner",
+        "fr_FR": "Network exploration and port scanner",
+        "es_ES": "Network exploration and port scanner",
+        "ru_RU": "Network exploration and port scanner"
+      },
+      "replace_packages": [],
+      "packages": [
+        "nmap"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "wireshark-qt",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "wireshark-qt",
+        "zh_CN": "wireshark-qt",
+        "en_US": "wireshark-qt",
+        "ja_JP": "wireshark-qt",
+        "ko_KR": "wireshark-qt",
+        "de_DE": "wireshark-qt",
+        "fr_FR": "wireshark-qt",
+        "es_ES": "wireshark-qt",
+        "ru_RU": "wireshark-qt"
+      },
+      "desc": {
+        "zh_TW": "網路封包擷取與協定分析工具",
+        "zh_CN": "網路封包擷取與協定分析工具",
+        "en_US": "Network protocol analyzer GUI",
+        "ja_JP": "Network protocol analyzer GUI",
+        "ko_KR": "Network protocol analyzer GUI",
+        "de_DE": "Network protocol analyzer GUI",
+        "fr_FR": "Network protocol analyzer GUI",
+        "es_ES": "Network protocol analyzer GUI",
+        "ru_RU": "Network protocol analyzer GUI"
+      },
+      "replace_packages": [],
+      "packages": [
+        "wireshark-qt"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "aircrack-ng",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "aircrack-ng",
+        "zh_CN": "aircrack-ng",
+        "en_US": "aircrack-ng",
+        "ja_JP": "aircrack-ng",
+        "ko_KR": "aircrack-ng",
+        "de_DE": "aircrack-ng",
+        "fr_FR": "aircrack-ng",
+        "es_ES": "aircrack-ng",
+        "ru_RU": "aircrack-ng"
+      },
+      "desc": {
+        "zh_TW": "無線網路安全稽核工具組",
+        "zh_CN": "無線網路安全稽核工具組",
+        "en_US": "Wi-Fi security auditing suite",
+        "ja_JP": "Wi-Fi security auditing suite",
+        "ko_KR": "Wi-Fi security auditing suite",
+        "de_DE": "Wi-Fi security auditing suite",
+        "fr_FR": "Wi-Fi security auditing suite",
+        "es_ES": "Wi-Fi security auditing suite",
+        "ru_RU": "Wi-Fi security auditing suite"
+      },
+      "replace_packages": [],
+      "packages": [
+        "aircrack-ng"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "bettercap",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "bettercap",
+        "zh_CN": "bettercap",
+        "en_US": "bettercap",
+        "ja_JP": "bettercap",
+        "ko_KR": "bettercap",
+        "de_DE": "bettercap",
+        "fr_FR": "bettercap",
+        "es_ES": "bettercap",
+        "ru_RU": "bettercap"
+      },
+      "desc": {
+        "zh_TW": "網路監測與中間人測試框架",
+        "zh_CN": "網路監測與中間人測試框架",
+        "en_US": "Network attack and monitoring framework",
+        "ja_JP": "Network attack and monitoring framework",
+        "ko_KR": "Network attack and monitoring framework",
+        "de_DE": "Network attack and monitoring framework",
+        "fr_FR": "Network attack and monitoring framework",
+        "es_ES": "Network attack and monitoring framework",
+        "ru_RU": "Network attack and monitoring framework"
+      },
+      "replace_packages": [],
+      "packages": [
+        "bettercap"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "gobuster",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "gobuster",
+        "zh_CN": "gobuster",
+        "en_US": "gobuster",
+        "ja_JP": "gobuster",
+        "ko_KR": "gobuster",
+        "de_DE": "gobuster",
+        "fr_FR": "gobuster",
+        "es_ES": "gobuster",
+        "ru_RU": "gobuster"
+      },
+      "desc": {
+        "zh_TW": "目錄、DNS 與虛擬主機爆破工具",
+        "zh_CN": "目錄、DNS 與虛擬主機爆破工具",
+        "en_US": "Directory/DNS/vhost brute-forcing tool",
+        "ja_JP": "Directory/DNS/vhost brute-forcing tool",
+        "ko_KR": "Directory/DNS/vhost brute-forcing tool",
+        "de_DE": "Directory/DNS/vhost brute-forcing tool",
+        "fr_FR": "Directory/DNS/vhost brute-forcing tool",
+        "es_ES": "Directory/DNS/vhost brute-forcing tool",
+        "ru_RU": "Directory/DNS/vhost brute-forcing tool"
+      },
+      "replace_packages": [],
+      "packages": [
+        "gobuster"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "hashcat",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "hashcat",
+        "zh_CN": "hashcat",
+        "en_US": "hashcat",
+        "ja_JP": "hashcat",
+        "ko_KR": "hashcat",
+        "de_DE": "hashcat",
+        "fr_FR": "hashcat",
+        "es_ES": "hashcat",
+        "ru_RU": "hashcat"
+      },
+      "desc": {
+        "zh_TW": "GPU 加速密碼雜湊恢復工具",
+        "zh_CN": "GPU 加速密碼雜湊恢復工具",
+        "en_US": "Advanced GPU password recovery",
+        "ja_JP": "Advanced GPU password recovery",
+        "ko_KR": "Advanced GPU password recovery",
+        "de_DE": "Advanced GPU password recovery",
+        "fr_FR": "Advanced GPU password recovery",
+        "es_ES": "Advanced GPU password recovery",
+        "ru_RU": "Advanced GPU password recovery"
+      },
+      "replace_packages": [],
+      "packages": [
+        "hashcat"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "hydra",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "hydra",
+        "zh_CN": "hydra",
+        "en_US": "hydra",
+        "ja_JP": "hydra",
+        "ko_KR": "hydra",
+        "de_DE": "hydra",
+        "fr_FR": "hydra",
+        "es_ES": "hydra",
+        "ru_RU": "hydra"
+      },
+      "desc": {
+        "zh_TW": "多協定網路登入暴力測試工具",
+        "zh_CN": "多協定網路登入暴力測試工具",
+        "en_US": "Parallelized login cracker",
+        "ja_JP": "Parallelized login cracker",
+        "ko_KR": "Parallelized login cracker",
+        "de_DE": "Parallelized login cracker",
+        "fr_FR": "Parallelized login cracker",
+        "es_ES": "Parallelized login cracker",
+        "ru_RU": "Parallelized login cracker"
+      },
+      "replace_packages": [],
+      "packages": [
+        "hydra"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "john",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "john",
+        "zh_CN": "john",
+        "en_US": "john",
+        "ja_JP": "john",
+        "ko_KR": "john",
+        "de_DE": "john",
+        "fr_FR": "john",
+        "es_ES": "john",
+        "ru_RU": "john"
+      },
+      "desc": {
+        "zh_TW": "John the Ripper 密碼強度檢測工具",
+        "zh_CN": "John the Ripper 密碼強度檢測工具",
+        "en_US": "John the Ripper password cracker",
+        "ja_JP": "John the Ripper password cracker",
+        "ko_KR": "John the Ripper password cracker",
+        "de_DE": "John the Ripper password cracker",
+        "fr_FR": "John the Ripper password cracker",
+        "es_ES": "John the Ripper password cracker",
+        "ru_RU": "John the Ripper password cracker"
+      },
+      "replace_packages": [],
+      "packages": [
+        "john"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "kismet",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "kismet",
+        "zh_CN": "kismet",
+        "en_US": "kismet",
+        "ja_JP": "kismet",
+        "ko_KR": "kismet",
+        "de_DE": "kismet",
+        "fr_FR": "kismet",
+        "es_ES": "kismet",
+        "ru_RU": "kismet"
+      },
+      "desc": {
+        "zh_TW": "無線網路偵測與封包嗅探器",
+        "zh_CN": "無線網路偵測與封包嗅探器",
+        "en_US": "Wireless network detector and sniffer",
+        "ja_JP": "Wireless network detector and sniffer",
+        "ko_KR": "Wireless network detector and sniffer",
+        "de_DE": "Wireless network detector and sniffer",
+        "fr_FR": "Wireless network detector and sniffer",
+        "es_ES": "Wireless network detector and sniffer",
+        "ru_RU": "Wireless network detector and sniffer"
+      },
+      "replace_packages": [],
+      "packages": [
+        "kismet"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "metasploit",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "metasploit",
+        "zh_CN": "metasploit",
+        "en_US": "metasploit",
+        "ja_JP": "metasploit",
+        "ko_KR": "metasploit",
+        "de_DE": "metasploit",
+        "fr_FR": "metasploit",
+        "es_ES": "metasploit",
+        "ru_RU": "metasploit"
+      },
+      "desc": {
+        "zh_TW": "滲透測試與漏洞驗證框架",
+        "zh_CN": "滲透測試與漏洞驗證框架",
+        "en_US": "Penetration testing framework",
+        "ja_JP": "Penetration testing framework",
+        "ko_KR": "Penetration testing framework",
+        "de_DE": "Penetration testing framework",
+        "fr_FR": "Penetration testing framework",
+        "es_ES": "Penetration testing framework",
+        "ru_RU": "Penetration testing framework"
+      },
+      "replace_packages": [],
+      "packages": [
+        "metasploit"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "nikto",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "nikto",
+        "zh_CN": "nikto",
+        "en_US": "nikto",
+        "ja_JP": "nikto",
+        "ko_KR": "nikto",
+        "de_DE": "nikto",
+        "fr_FR": "nikto",
+        "es_ES": "nikto",
+        "ru_RU": "nikto"
+      },
+      "desc": {
+        "zh_TW": "Web 伺服器漏洞掃描工具",
+        "zh_CN": "Web 伺服器漏洞掃描工具",
+        "en_US": "Web server vulnerability scanner",
+        "ja_JP": "Web server vulnerability scanner",
+        "ko_KR": "Web server vulnerability scanner",
+        "de_DE": "Web server vulnerability scanner",
+        "fr_FR": "Web server vulnerability scanner",
+        "es_ES": "Web server vulnerability scanner",
+        "ru_RU": "Web server vulnerability scanner"
+      },
+      "replace_packages": [],
+      "packages": [
+        "nikto"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "reaver",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "reaver",
+        "zh_CN": "reaver",
+        "en_US": "reaver",
+        "ja_JP": "reaver",
+        "ko_KR": "reaver",
+        "de_DE": "reaver",
+        "fr_FR": "reaver",
+        "es_ES": "reaver",
+        "ru_RU": "reaver"
+      },
+      "desc": {
+        "zh_TW": "WPS PIN 暴力測試工具",
+        "zh_CN": "WPS PIN 暴力測試工具",
+        "en_US": "WPS attack tool",
+        "ja_JP": "WPS attack tool",
+        "ko_KR": "WPS attack tool",
+        "de_DE": "WPS attack tool",
+        "fr_FR": "WPS attack tool",
+        "es_ES": "WPS attack tool",
+        "ru_RU": "WPS attack tool"
+      },
+      "replace_packages": [],
+      "packages": [
+        "reaver"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "sqlmap",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "sqlmap",
+        "zh_CN": "sqlmap",
+        "en_US": "sqlmap",
+        "ja_JP": "sqlmap",
+        "ko_KR": "sqlmap",
+        "de_DE": "sqlmap",
+        "fr_FR": "sqlmap",
+        "es_ES": "sqlmap",
+        "ru_RU": "sqlmap"
+      },
+      "desc": {
+        "zh_TW": "自動化 SQL 注入檢測與利用工具",
+        "zh_CN": "自動化 SQL 注入檢測與利用工具",
+        "en_US": "Automatic SQL injection tool",
+        "ja_JP": "Automatic SQL injection tool",
+        "ko_KR": "Automatic SQL injection tool",
+        "de_DE": "Automatic SQL injection tool",
+        "fr_FR": "Automatic SQL injection tool",
+        "es_ES": "Automatic SQL injection tool",
+        "ru_RU": "Automatic SQL injection tool"
+      },
+      "replace_packages": [],
+      "packages": [
+        "sqlmap"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "apparmor",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "apparmor",
+        "zh_CN": "apparmor",
+        "en_US": "apparmor",
+        "ja_JP": "apparmor",
+        "ko_KR": "apparmor",
+        "de_DE": "apparmor",
+        "fr_FR": "apparmor",
+        "es_ES": "apparmor",
+        "ru_RU": "apparmor"
+      },
+      "desc": {
+        "zh_TW": "Linux 強制存取控制安全模組",
+        "zh_CN": "Linux 強制存取控制安全模組",
+        "en_US": "Mandatory access control security module",
+        "ja_JP": "Mandatory access control security module",
+        "ko_KR": "Mandatory access control security module",
+        "de_DE": "Mandatory access control security module",
+        "fr_FR": "Mandatory access control security module",
+        "es_ES": "Mandatory access control security module",
+        "ru_RU": "Mandatory access control security module"
+      },
+      "replace_packages": [],
+      "packages": [
+        "apparmor"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "ddrescue",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "ddrescue",
+        "zh_CN": "ddrescue",
+        "en_US": "ddrescue",
+        "ja_JP": "ddrescue",
+        "ko_KR": "ddrescue",
+        "de_DE": "ddrescue",
+        "fr_FR": "ddrescue",
+        "es_ES": "ddrescue",
+        "ru_RU": "ddrescue"
+      },
+      "desc": {
+        "zh_TW": "壞軌磁碟資料救援複製工具",
+        "zh_CN": "壞軌磁碟資料救援複製工具",
+        "en_US": "Data recovery tool for failing drives",
+        "ja_JP": "Data recovery tool for failing drives",
+        "ko_KR": "Data recovery tool for failing drives",
+        "de_DE": "Data recovery tool for failing drives",
+        "fr_FR": "Data recovery tool for failing drives",
+        "es_ES": "Data recovery tool for failing drives",
+        "ru_RU": "Data recovery tool for failing drives"
+      },
+      "replace_packages": [],
+      "packages": [
+        "ddrescue"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "testdisk",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "testdisk",
+        "zh_CN": "testdisk",
+        "en_US": "testdisk",
+        "ja_JP": "testdisk",
+        "ko_KR": "testdisk",
+        "de_DE": "testdisk",
+        "fr_FR": "testdisk",
+        "es_ES": "testdisk",
+        "ru_RU": "testdisk"
+      },
+      "desc": {
+        "zh_TW": "磁碟分區恢復與檔案救援工具",
+        "zh_CN": "磁碟分區恢復與檔案救援工具",
+        "en_US": "Partition recovery and file undelete tool",
+        "ja_JP": "Partition recovery and file undelete tool",
+        "ko_KR": "Partition recovery and file undelete tool",
+        "de_DE": "Partition recovery and file undelete tool",
+        "fr_FR": "Partition recovery and file undelete tool",
+        "es_ES": "Partition recovery and file undelete tool",
+        "ru_RU": "Partition recovery and file undelete tool"
+      },
+      "replace_packages": [],
+      "packages": [
+        "testdisk"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "chntpw",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "chntpw",
+        "zh_CN": "chntpw",
+        "en_US": "chntpw",
+        "ja_JP": "chntpw",
+        "ko_KR": "chntpw",
+        "de_DE": "chntpw",
+        "fr_FR": "chntpw",
+        "es_ES": "chntpw",
+        "ru_RU": "chntpw"
+      },
+      "desc": {
+        "zh_TW": "Windows 離線 SAM 密碼與登錄檔工具",
+        "zh_CN": "Windows 離線 SAM 密碼與登錄檔工具",
+        "en_US": "Offline Windows SAM password editor",
+        "ja_JP": "Offline Windows SAM password editor",
+        "ko_KR": "Offline Windows SAM password editor",
+        "de_DE": "Offline Windows SAM password editor",
+        "fr_FR": "Offline Windows SAM password editor",
+        "es_ES": "Offline Windows SAM password editor",
+        "ru_RU": "Offline Windows SAM password editor"
+      },
+      "replace_packages": [],
+      "packages": [
+        "chntpw"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "v4l2loopback-dkms",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "v4l2loopback-dkms",
+        "zh_CN": "v4l2loopback-dkms",
+        "en_US": "v4l2loopback-dkms",
+        "ja_JP": "v4l2loopback-dkms",
+        "ko_KR": "v4l2loopback-dkms",
+        "de_DE": "v4l2loopback-dkms",
+        "fr_FR": "v4l2loopback-dkms",
+        "es_ES": "v4l2loopback-dkms",
+        "ru_RU": "v4l2loopback-dkms"
+      },
+      "desc": {
+        "zh_TW": "虛擬攝影機核心驅動模組",
+        "zh_CN": "虛擬攝影機核心驅動模組",
+        "en_US": "Virtual V4L2 loopback kernel module",
+        "ja_JP": "Virtual V4L2 loopback kernel module",
+        "ko_KR": "Virtual V4L2 loopback kernel module",
+        "de_DE": "Virtual V4L2 loopback kernel module",
+        "fr_FR": "Virtual V4L2 loopback kernel module",
+        "es_ES": "Virtual V4L2 loopback kernel module",
+        "ru_RU": "Virtual V4L2 loopback kernel module"
+      },
+      "replace_packages": [],
+      "packages": [
+        "v4l2loopback-dkms"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "vulkan-tools",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "vulkan-tools",
+        "zh_CN": "vulkan-tools",
+        "en_US": "vulkan-tools",
+        "ja_JP": "vulkan-tools",
+        "ko_KR": "vulkan-tools",
+        "de_DE": "vulkan-tools",
+        "fr_FR": "vulkan-tools",
+        "es_ES": "vulkan-tools",
+        "ru_RU": "vulkan-tools"
+      },
+      "desc": {
+        "zh_TW": "Vulkan 診斷與資訊查詢工具 (vulkaninfo)",
+        "zh_CN": "Vulkan 診斷與資訊查詢工具 (vulkaninfo)",
+        "en_US": "Vulkan utilities (vulkaninfo)",
+        "ja_JP": "Vulkan utilities (vulkaninfo)",
+        "ko_KR": "Vulkan utilities (vulkaninfo)",
+        "de_DE": "Vulkan utilities (vulkaninfo)",
+        "fr_FR": "Vulkan utilities (vulkaninfo)",
+        "es_ES": "Vulkan utilities (vulkaninfo)",
+        "ru_RU": "Vulkan utilities (vulkaninfo)"
+      },
+      "replace_packages": [],
+      "packages": [
+        "vulkan-tools"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "qrencode",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "qrencode",
+        "zh_CN": "qrencode",
+        "en_US": "qrencode",
+        "ja_JP": "qrencode",
+        "ko_KR": "qrencode",
+        "de_DE": "qrencode",
+        "fr_FR": "qrencode",
+        "es_ES": "qrencode",
+        "ru_RU": "qrencode"
+      },
+      "desc": {
+        "zh_TW": "命令列 QR Code 生成工具",
+        "zh_CN": "命令列 QR Code 生成工具",
+        "en_US": "QR Code encoder CLI",
+        "ja_JP": "QR Code encoder CLI",
+        "ko_KR": "QR Code encoder CLI",
+        "de_DE": "QR Code encoder CLI",
+        "fr_FR": "QR Code encoder CLI",
+        "es_ES": "QR Code encoder CLI",
+        "ru_RU": "QR Code encoder CLI"
+      },
+      "replace_packages": [],
+      "packages": [
+        "qrencode"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "i2c-tools",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "i2c-tools",
+        "zh_CN": "i2c-tools",
+        "en_US": "i2c-tools",
+        "ja_JP": "i2c-tools",
+        "ko_KR": "i2c-tools",
+        "de_DE": "i2c-tools",
+        "fr_FR": "i2c-tools",
+        "es_ES": "i2c-tools",
+        "ru_RU": "i2c-tools"
+      },
+      "desc": {
+        "zh_TW": "I2C 匯流排偵測與除錯工具",
+        "zh_CN": "I2C 匯流排偵測與除錯工具",
+        "en_US": "I2C bus debugging utilities",
+        "ja_JP": "I2C bus debugging utilities",
+        "ko_KR": "I2C bus debugging utilities",
+        "de_DE": "I2C bus debugging utilities",
+        "fr_FR": "I2C bus debugging utilities",
+        "es_ES": "I2C bus debugging utilities",
+        "ru_RU": "I2C bus debugging utilities"
+      },
+      "replace_packages": [],
+      "packages": [
+        "i2c-tools"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "evtest",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "evtest",
+        "zh_CN": "evtest",
+        "en_US": "evtest",
+        "ja_JP": "evtest",
+        "ko_KR": "evtest",
+        "de_DE": "evtest",
+        "fr_FR": "evtest",
+        "es_ES": "evtest",
+        "ru_RU": "evtest"
+      },
+      "desc": {
+        "zh_TW": "Linux 輸入裝置事件測試工具",
+        "zh_CN": "Linux 輸入裝置事件測試工具",
+        "en_US": "Input device event monitor",
+        "ja_JP": "Input device event monitor",
+        "ko_KR": "Input device event monitor",
+        "de_DE": "Input device event monitor",
+        "fr_FR": "Input device event monitor",
+        "es_ES": "Input device event monitor",
+        "ru_RU": "Input device event monitor"
+      },
+      "replace_packages": [],
+      "packages": [
+        "evtest"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "poppler",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "poppler + poppler-data",
+        "zh_CN": "poppler + poppler-data",
+        "en_US": "poppler + poppler-data",
+        "ja_JP": "poppler + poppler-data",
+        "ko_KR": "poppler + poppler-data",
+        "de_DE": "poppler + poppler-data",
+        "fr_FR": "poppler + poppler-data",
+        "es_ES": "poppler + poppler-data",
+        "ru_RU": "poppler + poppler-data"
+      },
+      "desc": {
+        "zh_TW": "PDF 渲染函式庫與 CJK 編碼資料",
+        "zh_CN": "PDF 渲染库与 CJK 编码数据",
+        "en_US": "PDF rendering utilities and encoding data",
+        "ja_JP": "PDF rendering utilities and encoding data",
+        "ko_KR": "PDF rendering utilities and encoding data",
+        "de_DE": "PDF rendering utilities and encoding data",
+        "fr_FR": "PDF rendering utilities and encoding data",
+        "es_ES": "PDF rendering utilities and encoding data",
+        "ru_RU": "PDF rendering utilities and encoding data"
+      },
+      "replace_packages": [],
+      "packages": [
+        "poppler",
+        "poppler-data"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "wfuzz",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "wfuzz (AUR)",
+        "zh_CN": "wfuzz (AUR)",
+        "en_US": "wfuzz (AUR)",
+        "ja_JP": "wfuzz (AUR)",
+        "ko_KR": "wfuzz (AUR)",
+        "de_DE": "wfuzz (AUR)",
+        "fr_FR": "wfuzz (AUR)",
+        "es_ES": "wfuzz (AUR)",
+        "ru_RU": "wfuzz (AUR)"
+      },
+      "desc": {
+        "zh_TW": "Web 應用程式模糊測試工具",
+        "zh_CN": "Web 应用模糊测试工具",
+        "en_US": "Web application fuzzer",
+        "ja_JP": "Web application fuzzer",
+        "ko_KR": "Web application fuzzer",
+        "de_DE": "Web application fuzzer",
+        "fr_FR": "Web application fuzzer",
+        "es_ES": "Web application fuzzer",
+        "ru_RU": "Web application fuzzer"
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [
+        "wfuzz"
+      ],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "exploitdb-git",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "exploitdb-git (AUR)",
+        "zh_CN": "exploitdb-git (AUR)",
+        "en_US": "exploitdb-git (AUR)",
+        "ja_JP": "exploitdb-git (AUR)",
+        "ko_KR": "exploitdb-git (AUR)",
+        "de_DE": "exploitdb-git (AUR)",
+        "fr_FR": "exploitdb-git (AUR)",
+        "es_ES": "exploitdb-git (AUR)",
+        "ru_RU": "exploitdb-git (AUR)"
+      },
+      "desc": {
+        "zh_TW": "離線漏洞資料庫與 searchsploit",
+        "zh_CN": "离线漏洞数据库与 searchsploit",
+        "en_US": "Offline Exploit-DB & searchsploit",
+        "ja_JP": "Offline Exploit-DB & searchsploit",
+        "ko_KR": "Offline Exploit-DB & searchsploit",
+        "de_DE": "Offline Exploit-DB & searchsploit",
+        "fr_FR": "Offline Exploit-DB & searchsploit",
+        "es_ES": "Offline Exploit-DB & searchsploit",
+        "ru_RU": "Offline Exploit-DB & searchsploit"
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [
+        "exploitdb-git"
+      ],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "neofetch",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "neofetch (AUR)",
+        "zh_CN": "neofetch (AUR)",
+        "en_US": "neofetch (AUR)",
+        "ja_JP": "neofetch (AUR)",
+        "ko_KR": "neofetch (AUR)",
+        "de_DE": "neofetch (AUR)",
+        "fr_FR": "neofetch (AUR)",
+        "es_ES": "neofetch (AUR)",
+        "ru_RU": "neofetch (AUR)"
+      },
+      "desc": {
+        "zh_TW": "終端機系統資訊顯示工具",
+        "zh_CN": "终端系统信息显示工具",
+        "en_US": "CLI system information tool",
+        "ja_JP": "CLI system information tool",
+        "ko_KR": "CLI system information tool",
+        "de_DE": "CLI system information tool",
+        "fr_FR": "CLI system information tool",
+        "es_ES": "CLI system information tool",
+        "ru_RU": "CLI system information tool"
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [
+        "neofetch"
+      ],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "gparted",
+      "category": "secops",
+      "default": false,
+      "name": {
+        "zh_TW": "gparted",
+        "zh_CN": "gparted",
+        "en_US": "gparted",
+        "ja_JP": "gparted",
+        "ko_KR": "gparted",
+        "de_DE": "gparted",
+        "fr_FR": "gparted",
+        "es_ES": "gparted",
+        "ru_RU": "gparted"
+      },
+      "desc": {
+        "zh_TW": "圖形化磁碟分區管理工具",
+        "zh_CN": "图形化磁盘分区管理工具",
+        "en_US": "Graphical partition editor",
+        "ja_JP": "Graphical partition editor",
+        "ko_KR": "Graphical partition editor",
+        "de_DE": "Graphical partition editor",
+        "fr_FR": "Graphical partition editor",
+        "es_ES": "Graphical partition editor",
+        "ru_RU": "Graphical partition editor"
+      },
+      "replace_packages": [],
+      "packages": [
+        "gparted"
+      ],
+      "aur": [],
+      "script": "",
+      "preset": true
+    },
+    {
+      "id": "replace-chromium",
+      "category": "replace",
+      "group": "browser",
+      "default": false,
+      "name": {
+        "zh_TW": "將 Google Chrome 替換為 Chromium",
+        "zh_CN": "将 Google Chrome 替换为 Chromium",
+        "en_US": "Replace Google Chrome with Chromium",
+        "ja_JP": "Replace Google Chrome with Chromium",
+        "ko_KR": "Replace Google Chrome with Chromium",
+        "de_DE": "Replace Google Chrome with Chromium",
+        "fr_FR": "Replace Google Chrome with Chromium",
+        "es_ES": "Replace Google Chrome with Chromium",
+        "ru_RU": "Replace Google Chrome with Chromium"
+      },
+      "desc": {
+        "zh_TW": "Chromium 是 Chrome 的官方開源專案，但缺少如登入 Google 帳號、同步功能等大量功能，不推薦作為日常瀏覽器使用。",
+        "zh_CN": "Chromium 是 Chrome 的官方开源项目，但缺少如登录 Google 账号、同步功能等大量功能，不推荐作为日常浏览器使用。",
+        "en_US": "Chromium is Chrome's open-source upstream, but lacks Google account sign-in, sync, and many features; not recommended for daily use.",
+        "ja_JP": "Chromium is Chrome's open-source upstream, but lacks Google account sign-in, sync, and many features; not recommended for daily use.",
+        "ko_KR": "Chromium is Chrome's open-source upstream, but lacks Google account sign-in, sync, and many features; not recommended for daily use.",
+        "de_DE": "Chromium is Chrome's open-source upstream, but lacks Google account sign-in, sync, and many features; not recommended for daily use.",
+        "fr_FR": "Chromium is Chrome's open-source upstream, but lacks Google account sign-in, sync, and many features; not recommended for daily use.",
+        "es_ES": "Chromium is Chrome's open-source upstream, but lacks Google account sign-in, sync, and many features; not recommended for daily use.",
+        "ru_RU": "Chromium is Chrome's open-source upstream, but lacks Google account sign-in, sync, and many features; not recommended for daily use."
+      },
+      "replace_packages": [
+        "google-chrome"
+      ],
+      "packages": [
+        "chromium"
+      ],
+      "aur": [],
+      "script": "replace-chromium/install.sh",
+      "preset": false
+    },
+    {
+      "id": "replace-firefox",
+      "category": "replace",
+      "group": "browser",
+      "default": false,
+      "name": {
+        "zh_TW": "將 Google Chrome 替換為 Firefox",
+        "zh_CN": "将 Google Chrome 替换为 Firefox",
+        "en_US": "Replace Google Chrome with Firefox",
+        "ja_JP": "Replace Google Chrome with Firefox",
+        "ko_KR": "Replace Google Chrome with Firefox",
+        "de_DE": "Replace Google Chrome with Firefox",
+        "fr_FR": "Replace Google Chrome with Firefox",
+        "es_ES": "Replace Google Chrome with Firefox",
+        "ru_RU": "Replace Google Chrome with Firefox"
+      },
+      "desc": {
+        "zh_TW": "Firefox 是最受開源社區和發行版歡迎的瀏覽器之一，但是它默認並不和 DMS 的動態主題適配，你需要自行完成一些工作，才能讓風格統一。",
+        "zh_CN": "Firefox 是最受开源社区和发行版欢迎的浏览器之一，但是它默认并不和 DMS 的动态主题适配，你需要自行完成一些工作，才能让风格统一。",
+        "en_US": "Firefox is a beloved open-source browser, though it does not adapt to DMS dynamic theming by default and requires manual tweaking for visual consistency.",
+        "ja_JP": "Firefox is a beloved open-source browser, though it does not adapt to DMS dynamic theming by default and requires manual tweaking for visual consistency.",
+        "ko_KR": "Firefox is a beloved open-source browser, though it does not adapt to DMS dynamic theming by default and requires manual tweaking for visual consistency.",
+        "de_DE": "Firefox is a beloved open-source browser, though it does not adapt to DMS dynamic theming by default and requires manual tweaking for visual consistency.",
+        "fr_FR": "Firefox is a beloved open-source browser, though it does not adapt to DMS dynamic theming by default and requires manual tweaking for visual consistency.",
+        "es_ES": "Firefox is a beloved open-source browser, though it does not adapt to DMS dynamic theming by default and requires manual tweaking for visual consistency.",
+        "ru_RU": "Firefox is a beloved open-source browser, though it does not adapt to DMS dynamic theming by default and requires manual tweaking for visual consistency."
+      },
+      "replace_packages": [
+        "google-chrome"
+      ],
+      "packages": [
+        "firefox"
+      ],
+      "aur": [],
+      "script": "replace-firefox/install.sh",
+      "preset": false
+    },
+    {
+      "id": "replace-nautilus",
+      "category": "replace",
+      "group": "filemanager",
+      "default": false,
+      "name": {
+        "zh_TW": "將 dux-files 替換為 Nautilus (GNOME 檔案)",
+        "zh_CN": "将 dux-files 替换为 Nautilus (GNOME 文件)",
+        "en_US": "Replace dux-files with Nautilus",
+        "ja_JP": "Replace dux-files with Nautilus",
+        "ko_KR": "Replace dux-files with Nautilus",
+        "de_DE": "Replace dux-files with Nautilus",
+        "fr_FR": "Replace dux-files with Nautilus",
+        "es_ES": "Replace dux-files with Nautilus",
+        "ru_RU": "Replace dux-files with Nautilus"
+      },
+      "desc": {
+        "zh_TW": "Nautilus 是 GNOME 默認的檔案總管，具有更豐富的擴展生態，但 GTK 和 Niri 與 DMS 並不是最契合的，但也並不算糟糕，你可以放心選擇嘗試。",
+        "zh_CN": "Nautilus 是 GNOME 默认的文件管理器，具有更丰富的扩展生态，但 GTK 和 Niri 与 DMS 并不是最契合的，但也并不算糟糕，你可以放心选择尝试。",
+        "en_US": "Nautilus is GNOME's default file manager with a rich extension ecosystem; GTK isn't the tightest match for Niri/DMS, though it works well enough to try safely.",
+        "ja_JP": "Nautilus is GNOME's default file manager with a rich extension ecosystem; GTK isn't the tightest match for Niri/DMS, though it works well enough to try safely.",
+        "ko_KR": "Nautilus is GNOME's default file manager with a rich extension ecosystem; GTK isn't the tightest match for Niri/DMS, though it works well enough to try safely.",
+        "de_DE": "Nautilus is GNOME's default file manager with a rich extension ecosystem; GTK isn't the tightest match for Niri/DMS, though it works well enough to try safely.",
+        "fr_FR": "Nautilus is GNOME's default file manager with a rich extension ecosystem; GTK isn't the tightest match for Niri/DMS, though it works well enough to try safely.",
+        "es_ES": "Nautilus is GNOME's default file manager with a rich extension ecosystem; GTK isn't the tightest match for Niri/DMS, though it works well enough to try safely.",
+        "ru_RU": "Nautilus is GNOME's default file manager with a rich extension ecosystem; GTK isn't the tightest match for Niri/DMS, though it works well enough to try safely."
+      },
+      "replace_packages": [
+        "dux-files"
+      ],
+      "packages": [
+        "nautilus"
+      ],
+      "aur": [],
+      "script": "replace-nautilus/install.sh",
+      "preset": false
+    },
+    {
+      "id": "replace-dolphin",
+      "category": "replace",
+      "group": "filemanager",
+      "default": false,
+      "name": {
+        "zh_TW": "將 dux-files 替換為 Dolphin (KDE 檔案管理)",
+        "zh_CN": "将 dux-files 替换为 Dolphin (KDE 文件管理)",
+        "en_US": "Replace dux-files with Dolphin",
+        "ja_JP": "Replace dux-files with Dolphin",
+        "ko_KR": "Replace dux-files with Dolphin",
+        "de_DE": "Replace dux-files with Dolphin",
+        "fr_FR": "Replace dux-files with Dolphin",
+        "es_ES": "Replace dux-files with Dolphin",
+        "ru_RU": "Replace dux-files with Dolphin"
+      },
+      "desc": {
+        "zh_TW": "Dolphin 是 KDE 下的默認檔案總管，以功能豐富為主要賣點，不過正因如此，它非常複雜，甚至看起來有些雜亂，和 VelOS 的簡潔風格非常不契合，除非你有那些複雜零碎的功能需要，否則並不推薦使用。",
+        "zh_CN": "Dolphin 是 KDE 下的默认文件管理器，以功能丰富为主要卖点，不过正因如此，它非常复杂，甚至看起来有些杂乱，和 VelOS 的简洁风格非常不契合，除非你有那些复杂零碎的功能需要，否则并不推荐使用。",
+        "en_US": "Dolphin is KDE's feature-packed file manager, which makes it complex and cluttered compared to VelOS's clean aesthetic; not recommended unless you specifically need those advanced features.",
+        "ja_JP": "Dolphin is KDE's feature-packed file manager, which makes it complex and cluttered compared to VelOS's clean aesthetic; not recommended unless you specifically need those advanced features.",
+        "ko_KR": "Dolphin is KDE's feature-packed file manager, which makes it complex and cluttered compared to VelOS's clean aesthetic; not recommended unless you specifically need those advanced features.",
+        "de_DE": "Dolphin is KDE's feature-packed file manager, which makes it complex and cluttered compared to VelOS's clean aesthetic; not recommended unless you specifically need those advanced features.",
+        "fr_FR": "Dolphin is KDE's feature-packed file manager, which makes it complex and cluttered compared to VelOS's clean aesthetic; not recommended unless you specifically need those advanced features.",
+        "es_ES": "Dolphin is KDE's feature-packed file manager, which makes it complex and cluttered compared to VelOS's clean aesthetic; not recommended unless you specifically need those advanced features.",
+        "ru_RU": "Dolphin is KDE's feature-packed file manager, which makes it complex and cluttered compared to VelOS's clean aesthetic; not recommended unless you specifically need those advanced features."
+      },
+      "replace_packages": [
+        "dux-files"
+      ],
+      "packages": [
+        "dolphin"
+      ],
+      "aur": [],
+      "script": "replace-dolphin/install.sh",
+      "preset": false
+    }
+  ]
+}

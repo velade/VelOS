@@ -6,6 +6,11 @@ import "../components"
 import "../i18n"
 
 Item {
+    id: page
+    property bool usernameManuallyEdited: false
+    property bool _syncingUsername: false
+    readonly property bool usernameValid: /^[a-z_][a-z0-9_-]{0,31}$/.test(userField.text.trim()) && userField.text.trim() !== "root"
+
     ColumnLayout {
         anchors.fill: parent
         spacing: 14
@@ -26,10 +31,39 @@ Item {
         }
 
         M3TextField {
+            id: displayField
+            Layout.fillWidth: true
+            placeholderText: I18n.tr(I18n.lang, "display_name_ph")
+            onTextChanged: {
+                var raw = text.trim()
+                root.installConfig.displayName = raw
+                if (!page.usernameManuallyEdited) {
+                    page._syncingUsername = true
+                    userField.text = (raw.length > 0 && backend) ? backend.sanitize_username(raw) : ""
+                    page._syncingUsername = false
+                }
+            }
+        }
+
+        M3TextField {
             id: userField
             Layout.fillWidth: true
             placeholderText: I18n.tr(I18n.lang, "user_ph")
-            onTextChanged: root.installConfig.username = text.trim()
+            onTextChanged: {
+                if (!page._syncingUsername) {
+                    page.usernameManuallyEdited = true
+                }
+                root.installConfig.username = text.trim()
+            }
+        }
+
+        Text {
+            visible: userField.text.trim().length > 0 && !page.usernameValid
+            text: I18n.tr(I18n.lang, "user_account_invalid")
+            color: M3Theme.danger
+            font.family: M3Theme.uiFont
+            font.pixelSize: 12
+            wrapMode: Text.WordWrap
         }
 
         M3TextField {
@@ -63,14 +97,6 @@ Item {
             font.pixelSize: 13
         }
 
-        // 可選預裝桌布包切換卡片
-        M3OptionCard {
-            title: I18n.tr(I18n.lang, "wall_title")
-            subtitle: I18n.tr(I18n.lang, "wall_desc")
-            selected: root.installConfig.installWallpapers
-            onClicked: root.installConfig.installWallpapers = !root.installConfig.installWallpapers
-        }
-
         Item { Layout.fillHeight: true }
 
         RowLayout {
@@ -78,13 +104,14 @@ Item {
             M3Button { text: I18n.tr(I18n.lang, "btn_prev"); filled: false; onClicked: stackView.pop() }
             Item { Layout.fillWidth: true }
             M3Button {
-                text: I18n.tr(I18n.lang, "btn_deploy")
+                text: I18n.tr(I18n.lang, "btn_next")
                 filled: true
-                enabled: userField.text.length > 0 &&
-                         hostField.text.length > 0 &&
+                enabled: displayField.text.trim().length > 0 &&
+                         page.usernameValid &&
+                         hostField.text.trim().length > 0 &&
                          passField.text.length > 0 &&
                          passField.text === passConfirmField.text
-                onClicked: root.navigateTo("InstallPage.qml")
+                onClicked: root.navigateTo("OptionalPage.qml")
             }
         }
     }

@@ -142,6 +142,8 @@ VelOS bringt einen eigens entwickelten grafischen Installer mit, der vom ersten 
 4. **Region, Sprache & Benutzerkonto festlegen** → Zeitzone, Locale und Administratorkonto einrichten (im OEM-Modus übersprungen für OOBE beim ersten Start).
 5. **Abschließen & neu starten** → Nach Abschluss der Systemkonfiguration neu starten und loslegen.
 
+- **Optionale Cloud-Komponenten**: Unabhängig in `optional-components/` verwaltet (vergrößert die ISO nicht) und live von GitHub geladen – mit Ein-Klick-Presets pro Kategorie (Design, Windows/Wine & Gaming, Büro, WeChat, Entwickler-Suite, VMs, Sicherheit & Ops) sowie OEM- und `/etc/skel`-Vererbung.
+
 ---
 
 ## VelOS Portable- & Installer-Ersteller (`VelOS-Desktop-Installer`)

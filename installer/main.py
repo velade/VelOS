@@ -6,11 +6,13 @@ import random
 import signal
 import json
 import shutil
+import unicodedata
+import re
 import threading
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from PySide6.QtCore import QObject, Signal, Slot, Property, QProcess, QTimer
+from PySide6.QtCore import QObject, Signal, Slot, Property, QProcess, QProcessEnvironment, QTimer
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtWebEngineQuick import QtWebEngineQuick
@@ -47,6 +49,7 @@ class InstallerBackend(QObject):
     partitionsChanged = Signal()
     networkStatusChanged = Signal()
     mirrorStatusChanged = Signal()
+    optionalComponentsChanged = Signal()
     timezoneDetected = Signal(str)
     progressChanged = Signal(int, str)
     logReceived = Signal(str)
@@ -70,6 +73,10 @@ class InstallerBackend(QObject):
         self._best_arch_mirror = ""
         self._best_aur_url = "https://aur.archlinux.org"
         self._best_github_mirror = ""
+        self._optional_components = []
+        self._optional_categories = []
+        self._optional_loading = False
+        self._optional_error = ""
         self._tz_detected = False
         self._is_live = os.environ.get("VELOS_LIVE_ISO") == "1"
         self._process = None
@@ -90,6 +97,10 @@ class InstallerBackend(QObject):
     @Property(bool, constant=True)
     def isLiveMode(self):
         return self._is_live
+
+    @Property(bool, constant=True)
+    def testMode(self):
+        return os.environ.get("VELOS_TEST_MODE") == "1"
 
     @Property(str, constant=True)
     def desktopLauncherMode(self):
@@ -124,6 +135,22 @@ class InstallerBackend(QObject):
     @Property("QVariantList", notify=vtoyTargetsChanged)
     def vtoyTargets(self):
         return self._vtoy_targets
+
+    @Property("QVariantList", notify=optionalComponentsChanged)
+    def optionalComponents(self):
+        return self._optional_components
+
+    @Property("QVariantList", notify=optionalComponentsChanged)
+    def optionalCategories(self):
+        return self._optional_categories
+
+    @Property(bool, notify=optionalComponentsChanged)
+    def optionalLoading(self):
+        return self._optional_loading
+
+    @Property(str, notify=optionalComponentsChanged)
+    def optionalError(self):
+        return self._optional_error
 
     @Property(int, notify=disksChanged)
     def recommendedDiskIndex(self):
@@ -847,7 +874,7 @@ class InstallerBackend(QObject):
             self._best_arch_mirror = best_url
             self._arch_mirror_state = "ok"
             self._arch_mirror_desc = f"{best_name} ({self._fmt_speed(best_bps)})"
-            if os.geteuid() == 0:
+            if os.geteuid() == 0 and os.environ.get("VELOS_TEST_MODE") != "1":
                 try:
                     lines = ["## VelOS Installer Auto-Ranked Mirrorlist"]
                     for b, n, u in arch_results:
@@ -920,6 +947,52 @@ class InstallerBackend(QObject):
             self._github_mirror_state = "error"
             self._github_mirror_desc = ""
         self.mirrorStatusChanged.emit()
+        self.fetch_optional_components()
+
+    @Slot()
+    def fetch_optional_components(self):
+        def _worker():
+            self._optional_loading = True
+            self._optional_error = ""
+            self.optionalComponentsChanged.emit()
+
+            data = None
+            local_manifest = Path(__file__).resolve().parent.parent / "optional-components" / "manifest.json"
+            if local_manifest.is_file():
+                try:
+                    data = json.loads(local_manifest.read_text(encoding="utf-8"))
+                except Exception:
+                    data = None
+
+            if data is None:
+                branch_file = Path(__file__).resolve().parent.parent / "REMOTE_BRANCH"
+                branch = branch_file.read_text(encoding="utf-8").strip() if branch_file.is_file() else ("main" if self.buildVersion == "test" else "Stable")
+                raw_url = f"https://raw.githubusercontent.com/velade/VelOS/{branch}/optional-components/manifest.json"
+                urls = []
+                if self._best_github_mirror:
+                    urls.append(f"{self._best_github_mirror}{raw_url}")
+                urls.append(raw_url)
+                for u in urls:
+                    try:
+                        out = subprocess.check_output(
+                            ["curl", "-fsSL", "--connect-timeout", "8", "--max-time", "15", u],
+                            text=True
+                        )
+                        data = json.loads(out)
+                        break
+                    except Exception:
+                        data = None
+
+            if isinstance(data, dict) and isinstance(data.get("components"), list):
+                self._optional_categories = data.get("categories", []) if isinstance(data.get("categories"), list) else []
+                self._optional_components = data["components"]
+                self._optional_error = ""
+            else:
+                self._optional_error = "無法從 GitHub 取得可選組件清單"
+            self._optional_loading = False
+            self.optionalComponentsChanged.emit()
+
+        threading.Thread(target=_worker, daemon=True).start()
 
     @Slot()
     def check_network(self):
@@ -963,6 +1036,16 @@ class InstallerBackend(QObject):
                             pass
                 self._run_mirror_tests()
         threading.Thread(target=_worker, daemon=True).start()
+
+    @Slot(str, result=str)
+    def sanitize_username(self, raw_name):
+        s = unicodedata.normalize("NFKD", (raw_name or "").strip())
+        s = s.encode("ascii", "ignore").decode("ascii").lower()
+        m = re.search(r"[a-z][a-z0-9]*", s)
+        u = m.group(0) if m else "velos"
+        if u == "root":
+            u = "velos"
+        return u[:32]
 
     @Slot(result="QVariantList")
     def get_slides(self):
@@ -1018,6 +1101,10 @@ class InstallerBackend(QObject):
         runner_script = Path(__file__).resolve().parent / "backend" / "install-runner.sh"
         self._current_phase = phase
         self._process = QProcess(self)
+        if os.environ.get("VELOS_TEST_MODE") == "1":
+            env = QProcessEnvironment.systemEnvironment()
+            env.insert("VELOS_TEST_MODE", "1")
+            self._process.setProcessEnvironment(env)
         self._process.setProcessChannelMode(QProcess.MergedChannels)
         self._process.readyReadStandardOutput.connect(self._handle_stdout)
         self._process.finished.connect(self._handle_finished)
@@ -1092,9 +1179,15 @@ class InstallerBackend(QObject):
 
     @Slot()
     def reboot_system(self):
+        if os.environ.get("VELOS_TEST_MODE") == "1":
+            QGuiApplication.quit()
+            return
         subprocess.Popen(["systemctl", "reboot"])
 
 def main():
+    if "--test" in sys.argv:
+        os.environ["VELOS_TEST_MODE"] = "1"
+        sys.argv = [a for a in sys.argv if a != "--test"]
     os.environ.setdefault("XCURSOR_THEME", "Bibata-Material-Deep-Blue")
     os.environ.setdefault("XCURSOR_SIZE", "24")
     signal.signal(signal.SIGINT, signal.SIG_DFL)
@@ -1109,6 +1202,7 @@ def main():
     engine = QQmlApplicationEngine()
 
     backend = InstallerBackend()
+    backend.setParent(app)
     engine.rootContext().setContextProperty("backend", backend)
 
     qml_file = Path(__file__).resolve().parent / "qml" / "main.qml"
@@ -1121,7 +1215,9 @@ def main():
     timer.timeout.connect(lambda: None)
     timer.start(200)
 
-    sys.exit(app.exec())
+    rc = app.exec()
+    del engine
+    sys.exit(rc)
 
 if __name__ == "__main__":
     main()

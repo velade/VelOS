@@ -19,8 +19,13 @@ echo "LANG=${LOCALE}" > /etc/locale.conf
 echo "$HOSTNAME" > /etc/hostname
 
 # 2. 建立使用者並設定密碼
+DISPLAY_NAME=$(jq -r '.display_name // ""' "$CONFIG_FILE" | tr -d ':\n\r')
 if ! id "$USERNAME" >/dev/null 2>&1; then
-    useradd -m -G wheel,video,audio,input,storage -s /usr/bin/zsh "$USERNAME"
+    if [[ -n "$DISPLAY_NAME" ]]; then
+        useradd -m -G wheel,video,audio,input,storage -s /usr/bin/zsh -c "$DISPLAY_NAME" "$USERNAME"
+    else
+        useradd -m -G wheel,video,audio,input,storage -s /usr/bin/zsh "$USERNAME"
+    fi
 fi
 PASS_HASH=$(openssl passwd -6 "$PASSWORD")
 usermod -p "$PASS_HASH" "$USERNAME"

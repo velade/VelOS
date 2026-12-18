@@ -1,0 +1,26 @@
+{
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 500,
+    "files.autoSaveWhenNoErrors": true,
+    "editor.formatOnSave": true,
+    "window.titleBarStyle": "native",
+    "window.menuStyle": "custom",
+    "security.workspace.trust.untrustedFiles": "open",
+    "workbench.colorTheme": "Dynamic Base16 DankShell (Dark)",
+    "files.associations": {
+        "*.kdl": "rust"
+    },
+    "workbench.editorAssociations": {
+        "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
+        "*.qrc": "qt-core.qrcEditor"
+    },
+    "qt-core.additionalQtPaths": [
+        {
+            "name": "Qt-5.15.19-linux-g++-x86_64_from_PATH",
+            "path": "/usr/bin/qmake"
+        }
+    ],
+    "qt-core.showWelcomePageOnActivation": false,
+    "explorer.confirmDelete": false,
+    "workbench.editor.showTabs": "none"
+}

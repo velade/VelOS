@@ -142,6 +142,8 @@ VelOS incluye su propio instalador gráfico diseñado para ofrecer una experienc
 4. **Configura región, idioma y cuenta de usuario** → Zona horaria, idioma y credenciales (omitido en modo OEM para OOBE en el primer inicio).
 5. **Finaliza y reinicia** → Al terminar la configuración, reinicia para disfrutar de VelOS.
 
+- **Componentes opcionales desde la nube**: gestionados por separado en `optional-components/` (sin aumentar el tamaño de la ISO) y descargados en vivo desde GitHub, con preajustes por categoría en un clic (Apariencia, Windows/Wine y juegos, Oficina, WeChat, Suite de desarrollo, Máquinas virtuales, Seguridad y operaciones), soporte OEM y herencia automática para nuevos usuarios.
+
 ---
 
 ## Creador de VelOS Portable y USB Instalador (`VelOS-Desktop-Installer`)

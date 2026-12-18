@@ -5,8 +5,39 @@ export CONFIG_FILE="${1:-/tmp/velos-install.json}"
 PHASE="${2:-all}"
 export INSTALLER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export REPO_ROOT="$(cd "$INSTALLER_DIR/.." && pwd)"
-export TARGET_MOUNT="/mnt"
 export LOG_FILE="/tmp/velos-install.log"
+
+if [[ "${VELOS_TEST_MODE:-0}" == "1" ]]; then
+    export TARGET_MOUNT="/tmp/velos-test-target"
+    TEST_SHIM_DIR="/tmp/velos-test-shims"
+    if [[ "$PHASE" != "config" ]]; then
+        rm -rf "$TARGET_MOUNT" "$TEST_SHIM_DIR"
+    fi
+    mkdir -p "$TARGET_MOUNT"/{etc/pacman.d,etc/skel,etc/sudoers.d,usr/lib,var/log,var/cache/dms-greeter,boot/loader/entries}
+    mkdir -p "$TEST_SHIM_DIR"
+    for cmd in parted sgdisk wipefs mkfs.fat mkfs.ext4 mkfs.btrfs mkfs.exfat mount umount swapon partprobe losetup dd truncate btrfs pacstrap pacman yay genfstab bootctl grub-install mkinitcpio systemctl chpasswd useradd usermod userdel chown locale-gen; do
+        cat << SHIMEOF > "$TEST_SHIM_DIR/$cmd"
+#!/usr/bin/env bash
+echo "[TEST-DRY-RUN] $cmd \$*"
+exit 0
+SHIMEOF
+        chmod +x "$TEST_SHIM_DIR/$cmd"
+    done
+    cat << 'SHIMEOF' > "$TEST_SHIM_DIR/blkid"
+#!/usr/bin/env bash
+echo "00000000-0000-0000-0000-000000000000"
+SHIMEOF
+    chmod +x "$TEST_SHIM_DIR/blkid"
+    cat << 'SHIMEOF' > "$TEST_SHIM_DIR/arch-chroot"
+#!/usr/bin/env bash
+echo "[TEST-DRY-RUN] arch-chroot $*"
+exit 0
+SHIMEOF
+    chmod +x "$TEST_SHIM_DIR/arch-chroot"
+    export PATH="$TEST_SHIM_DIR:$PATH"
+else
+    export TARGET_MOUNT="/mnt"
+fi
 
 if [[ "$PHASE" == "config" ]]; then
     exec > >(tee -a "$LOG_FILE") 2>&1
@@ -118,27 +149,30 @@ if [[ -n "$_gh_prefix" ]]; then
     VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-${_gh_prefix}/https://github.com/velade/VelOS/archive/refs/heads/${VELOS_REMOTE_BRANCH}.tar.gz}"
 else
     VELOS_REMOTE_REPO_URL="${VELOS_REMOTE_REPO_URL:-https://github.com/velade/VelOS.git}"
-    VELOS_REMOTE_BRANCH="${VELOS_REMOTE_BRANCH:-Stable}"
+    if [[ -z "${VELOS_REMOTE_BRANCH:-}" ]]; then
+        if [[ -f "$REPO_ROOT/REMOTE_BRANCH" ]]; then
+            VELOS_REMOTE_BRANCH="$(tr -d ' \t\r\n' < "$REPO_ROOT/REMOTE_BRANCH")"
+        elif [[ -f "$REPO_ROOT/BUILD_VERSION" && "$(tr -d ' \t\r\n' < "$REPO_ROOT/BUILD_VERSION")" == "test" ]]; then
+            VELOS_REMOTE_BRANCH="main"
+        else
+            VELOS_REMOTE_BRANCH="Stable"
+        fi
+    fi
     VELOS_REMOTE_ARCHIVE_URL="${VELOS_REMOTE_ARCHIVE_URL:-https://github.com/velade/VelOS/archive/refs/heads/${VELOS_REMOTE_BRANCH}.tar.gz}"
 fi
 VELOS_REMOTE_DIR="/tmp/velos-remote-repo"
 export VELOS_CONFIGS_DIR="$REPO_ROOT/configs"
-export VELOS_ASSETS_DIR="$REPO_ROOT/optional-assets"
 
 ensure_remote_configs() {
     local quiet="${1:-0}"
     if [[ -d "$REPO_ROOT/configs/system" && -d "$REPO_ROOT/configs/user" ]]; then
         export VELOS_CONFIGS_DIR="$REPO_ROOT/configs"
-        export VELOS_ASSETS_DIR="$REPO_ROOT/optional-assets"
         return 0
     fi
 
     if [[ -d "$VELOS_REMOTE_DIR/configs/system" && -d "$VELOS_REMOTE_DIR/configs/user" ]]; then
-        if [[ "$INSTALL_WALLPAPERS" != "true" || -d "$VELOS_REMOTE_DIR/optional-assets/Wallpapers" ]]; then
-            export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
-            export VELOS_ASSETS_DIR="$VELOS_REMOTE_DIR/optional-assets"
-            return 0
-        fi
+        export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
+        return 0
     fi
 
     [[ "$quiet" != "1" ]] && report_progress 2 "正在從 ${VELOS_REMOTE_BRANCH} 穩定分支拉取系統與桌面配置..."
@@ -147,10 +181,6 @@ ensure_remote_configs() {
 
     local sparse_dirs=("configs")
     local tar_wildcards=("*/configs/*")
-    if [[ "$INSTALL_WALLPAPERS" == "true" ]]; then
-        sparse_dirs+=("optional-assets")
-        tar_wildcards+=("*/optional-assets/*")
-    fi
 
     if command -v git >/dev/null 2>&1; then
         if retry_cmd git clone --depth=1 --branch "$VELOS_REMOTE_BRANCH" --single-branch --filter=blob:none --sparse \
@@ -158,7 +188,6 @@ ensure_remote_configs() {
             if retry_cmd git -C "$VELOS_REMOTE_DIR" sparse-checkout set "${sparse_dirs[@]}"; then
                 if [[ -d "$VELOS_REMOTE_DIR/configs/system" && -d "$VELOS_REMOTE_DIR/configs/user" ]]; then
                     export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
-                    export VELOS_ASSETS_DIR="$VELOS_REMOTE_DIR/optional-assets"
                     return 0
                 fi
             fi
@@ -180,13 +209,11 @@ ensure_remote_configs() {
     fi
 
     export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
-    export VELOS_ASSETS_DIR="$VELOS_REMOTE_DIR/optional-assets"
 }
 
 REMOTE_FETCH_PID=""
 if [[ ! -d "$REPO_ROOT/configs/system" || ! -d "$REPO_ROOT/configs/user" ]]; then
     export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
-    export VELOS_ASSETS_DIR="$VELOS_REMOTE_DIR/optional-assets"
     if [[ "$PHASE" == "base" || "$PHASE" == "all" ]]; then
         if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; then
             # 隨身碟 / vtoy 模式在 01-disk.sh 即需用到 configs/ventoy
@@ -207,11 +234,11 @@ case "$PHASE" in
         [[ "$INSTALL_MODE" == "usb_ventoy" && "$USB_INSTALL_SYS" == "false" ]] && MODULES=("01-disk.sh")
         ;;
     config)
-        MODULES=("03-system-config.sh" "04-desktop.sh" "05-user-config.sh" "06-post-install.sh")
+        MODULES=("03-system-config.sh" "04-desktop.sh" "05-user-config.sh" "06-post-install.sh" "07-optional.sh")
         [[ "$INSTALL_MODE" == "usb_ventoy" && "$USB_INSTALL_SYS" == "false" ]] && MODULES=()
         ;;
     *)
-        MODULES=("01-disk.sh" "02-base.sh" "03-system-config.sh" "04-desktop.sh" "05-user-config.sh" "06-post-install.sh")
+        MODULES=("01-disk.sh" "02-base.sh" "03-system-config.sh" "04-desktop.sh" "05-user-config.sh" "06-post-install.sh" "07-optional.sh")
         [[ "$INSTALL_MODE" == "usb_ventoy" && "$USB_INSTALL_SYS" == "false" ]] && MODULES=("01-disk.sh")
         ;;
 esac

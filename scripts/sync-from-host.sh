@@ -178,4 +178,117 @@ for base_dir in [repo_root / "configs" / "user", repo_root / "configs" / "system
                     p.symlink_to(new_tgt)
 PYEOF
 
+# 5. 同步可選組件配置（optional-components/*/sync-whitelist.txt）；若本機未安裝則僅提示並略過
+OPT_ROOT="$REPO_ROOT/optional-components"
+OPT_MANIFEST="$OPT_ROOT/manifest.json"
+if [[ -d "$OPT_ROOT" ]]; then
+    for opt_wl in "$OPT_ROOT"/*/sync-whitelist.txt; do
+        [[ -f "$opt_wl" ]] || continue
+        comp_dir="$(dirname "$opt_wl")"
+        cid="$(basename "$comp_dir")"
+
+        # 檢查本機是否已安裝該組件套件（若 manifest 未列出套件，則檢查白名單路徑是否存在）
+        installed_on_host="true"
+        if [[ -f "$OPT_MANIFEST" ]] && command -v jq >/dev/null 2>&1; then
+            mapfile -t req_pkgs < <(jq -r --arg id "$cid" '.components[] | select(.id == $id) | ((.packages // []) + (.aur // []))[]' "$OPT_MANIFEST" 2>/dev/null || true)
+            if [[ ${#req_pkgs[@]} -gt 0 ]]; then
+                for pkg in "${req_pkgs[@]}"; do
+                    if ! pacman -Qi "$pkg" >/dev/null 2>&1; then
+                        installed_on_host="false"
+                        break
+                    fi
+                done
+            fi
+        fi
+
+        if [[ "$installed_on_host" != "true" ]]; then
+            echo "[提示] 本機未安裝可選組件 '$cid'，已略過其配置同步。"
+            continue
+        fi
+
+        synced_any="false"
+        while IFS= read -r line || [[ -n "$line" ]]; do
+            [[ -z "$line" || "$line" =~ ^# ]] && continue
+            TYPE="${line%%:*}"
+            REL_PATH="${line#*:}"
+            if [[ "$TYPE" == "USER" ]]; then
+                SRC="$HOME/$REL_PATH"; DEST="$comp_dir/configs/user/$REL_PATH"
+            elif [[ "$TYPE" == "SYS" ]]; then
+                SRC="/$REL_PATH"; DEST="$comp_dir/configs/system/$REL_PATH"
+            else
+                continue
+            fi
+            if [[ -d "$SRC" ]]; then
+                mkdir -p "$DEST"
+                rsync -a --delete --delete-excluded \
+                    --exclude='.git' --exclude='*.log' --exclude='*.bak' --exclude='*.backup*' \
+                    --exclude='cache/' --exclude='Cache/' \
+                    "$SRC/" "$DEST/"
+                synced_any="true"
+            elif [[ -f "$SRC" || -L "$SRC" ]]; then
+                mkdir -p "$(dirname "$DEST")"
+                rsync -a "$SRC" "$DEST"
+                synced_any="true"
+            fi
+        done < "$opt_wl"
+
+        if [[ "$synced_any" != "true" ]]; then
+            echo "[提示] 本機未找到可選組件 '$cid' 對應的配置檔案，已略過。"
+            continue
+        fi
+
+        if [[ -d "$comp_dir/configs/user" ]]; then
+            find "$comp_dir/configs/user" -type f \( -name "*.conf" -o -name "*.json" -o -name "*.jsonc" -o -name "*.kdl" -o -name "*.toml" -o -name "*.ini" -o -name "*.desktop" -o -name "*.theme" -o -name "keyfile" \) \
+                -exec sed -i "s|/home/$USER|/home/__VELOS_USER__|g" {} + 2>/dev/null || true
+        fi
+        python3 - "$comp_dir" "$USER" << 'PYEOF'
+import os, sys
+from pathlib import Path
+
+comp_dir = Path(sys.argv[1])
+host_user = sys.argv[2]
+
+for base_dir in [comp_dir / "configs" / "user", comp_dir / "configs" / "system"]:
+    if not base_dir.exists():
+        continue
+    for root_dir, dirs, files in os.walk(base_dir):
+        for name in dirs + files:
+            p = Path(root_dir) / name
+            if p.is_symlink():
+                tgt = os.readlink(p)
+                new_tgt = tgt.replace(f"/home/{host_user}", "/home/__VELOS_USER__")
+                if new_tgt != tgt:
+                    p.unlink()
+                    p.symlink_to(new_tgt)
+PYEOF
+        if [[ "$cid" == "win-runtime" ]]; then
+            fcfg="$comp_dir/configs/user/.config/faugus-launcher/config.json"
+            if [[ -f "$fcfg" ]]; then
+                jq '.["steamgriddb-api-key"] = "" | .["steamgriddb-enabled"] = "False" | .playtime = "0" | .["donate-last"] = "" | .["backup-dest-dir"] = "" | .["backup-last-date"] = ""' "$fcfg" > "${fcfg}.tmp" && mv "${fcfg}.tmp" "$fcfg"
+            fi
+            fenv="$comp_dir/configs/user/.config/faugus-launcher/envar.json"
+            if [[ -f "$fenv" ]]; then
+                jq 'map(select(. != "PROTON_ENABLE_XR=1" and . != "PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1"))' "$fenv" > "${fenv}.tmp" && mv "${fenv}.tmp" "$fenv"
+            fi
+        elif [[ "$cid" == "vr" ]]; then
+            rm -f "$comp_dir/configs/user/.config/wivrn/cookie" \
+                  "$comp_dir/configs/user/.config/wivrn/known_keys.json" \
+                  "$comp_dir/configs/user/.config/wayvr/conf.d/zz-saved-state.json5"
+        elif [[ "$cid" == "steam" ]]; then
+            rm -rf "$comp_dir/configs/user/.local/share/Steam/config/loginusers.vdf" \
+                   "$comp_dir/configs/user/.local/share/Steam/config/config.vdf" \
+                   "$comp_dir/configs/user/.local/share/Steam/config/avatarcache" \
+                   "$comp_dir/configs/user/.local/share/Steam/config/htmlcache" \
+                   "$comp_dir/configs/user/.local/share/Steam/config/vrlink" \
+                   "$comp_dir/configs/user/.local/share/Steam/config/lighthouse" \
+                   "$comp_dir/configs/user/.local/share/Steam/config/chaperone_info.vrchap"
+        elif [[ "$cid" == "vscodium" ]]; then
+            rm -rf "$comp_dir/configs/user/.config/VSCodium/User/globalStorage" \
+                   "$comp_dir/configs/user/.config/VSCodium/User/History" \
+                   "$comp_dir/configs/user/.config/VSCodium/User/workspaceStorage"
+        fi
+        echo "[可選組件] 已同步並淨化 '$cid' 配置。"
+    done
+fi
+
 echo "==> 同步與淨化全部完成！"

@@ -68,3 +68,14 @@ papirus-icon-theme
 plymouth
 qt6-multimedia
 qt6-multimedia-ffmpeg
+
+# 基礎影音檢視與螢幕錄製 / 截圖核心依賴
+celluloid
+shotwell
+gpu-screen-recorder
+slurp
+wl-clipboard
+ffmpeg
+pipewire
+libpulse
+libnotify

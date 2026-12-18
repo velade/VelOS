@@ -6,6 +6,12 @@ PART_MODE=$(jq -r '.partition_mode // "erase"' "$CONFIG_FILE")
 DISK=$(jq -r '.disk // ""' "$CONFIG_FILE")
 FS_TYPE=$(jq -r '.filesystem // "ext4"' "$CONFIG_FILE")
 
+if [[ "${VELOS_TEST_MODE:-0}" == "1" ]]; then
+    echo "[TEST-DRY-RUN] 模擬磁碟分區與映像準備（模式：$INSTALL_MODE | 磁碟：$DISK），不寫入任何實體磁碟或掛載點。"
+    report_progress 12 "測試模式：已模擬磁碟與映像準備"
+    exit 0
+fi
+
 umount -R "$TARGET_MOUNT" 2>/dev/null || true
 rm -f /tmp/velos-vtoy-loop.env
 

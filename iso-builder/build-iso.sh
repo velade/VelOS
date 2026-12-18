@@ -20,8 +20,8 @@ else
     BUILD_VER="${BUILD_VER:-test}"
 fi
 
-echo "==> 1. 清理舊的建置暫存與同步目錄 (版本: $BUILD_VER | 正式發布模式: $RELEASE_MODE)..."
-rm -rf "$WORK_DIR" "$TARGET_OPT" "$PROFILE_DIR/airootfs/usr/share/icons/Bibata-Material-Deep-Blue"
+echo "==> 1. 清理舊的建置暫存、舊輸出與同步目錄 (版本: $BUILD_VER | 正式發布模式: $RELEASE_MODE)..."
+rm -rf "$WORK_DIR" "$TARGET_OPT" "$PROFILE_DIR/airootfs/usr/share/icons/Bibata-Material-Deep-Blue" "$OUT_DIR"/*
 mkdir -p "$TARGET_OPT" "$OUT_DIR" "$PROFILE_DIR/airootfs/etc"
 
 echo "==> 2. 同步最新 installer 與 packages 至 ISO 映像內（configs 與 optional-assets 將於安裝時從 Stable 分支拉取）..."
@@ -33,6 +33,11 @@ if [[ -d "/usr/share/icons/Bibata-Material-Deep-Blue" ]]; then
 fi
 echo "$BUILD_VER" > "$TARGET_OPT/BUILD_VERSION"
 echo "$BUILD_VER" > "$PROFILE_DIR/airootfs/etc/velos-build-version"
+if [[ "$RELEASE_MODE" == "true" ]]; then
+    echo "Stable" > "$TARGET_OPT/REMOTE_BRANCH"
+else
+    echo "main" > "$TARGET_OPT/REMOTE_BRANCH"
+fi
 
 if [[ "$RELEASE_MODE" == "false" && -d "$REPO_ROOT/local-repo" ]] && ls "$REPO_ROOT/local-repo/"*.pkg.tar.zst >/dev/null 2>&1; then
     echo "==> [測試模式] 附帶 local-repo 避免觸發 AUR Rate Limit..."

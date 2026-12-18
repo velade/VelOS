@@ -142,6 +142,8 @@ VelOS intègre son propre installateur graphique offrant une expérience fluide 
 4. **Régler région, langue et compte utilisateur** → Fuseau horaire, locale et compte administrateur (ignoré en mode OEM pour OOBE au premier démarrage).
 5. **Terminer et redémarrer** → Une fois la configuration achevée, redémarrez sur votre nouveau bureau VelOS.
 
+- **Composants optionnels via le cloud** : gérés séparément dans `optional-components/` (sans alourdir l'ISO) et récupérés en direct depuis GitHub — avec préréglages en un clic par catégorie (Apparence, Windows/Wine & Jeux, Bureautique, WeChat, Suite développeur, VMs, Sécurité & Ops), compatibilité OEM et héritage automatique pour les nouveaux utilisateurs.
+
 ---
 
 ## Créateur VelOS Portable & Clé d'installation (`VelOS-Desktop-Installer`)

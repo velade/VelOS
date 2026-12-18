@@ -71,7 +71,12 @@ else
     echo "$HOSTNAME" > "$TARGET_MOUNT/etc/hostname"
 
     # 建立使用者並使用 openssl 生成標準 SHA-512 雜湊直接寫入（確保密碼 100% 生效且不被特殊字元干擾）
-    arch-chroot "$TARGET_MOUNT" useradd -m -G wheel,video,audio,input,storage -s /usr/bin/zsh "$USERNAME"
+    DISPLAY_NAME=$(jq -r '.display_name // ""' "$CONFIG_FILE" | tr -d ':\n\r')
+    if [[ -n "$DISPLAY_NAME" ]]; then
+        arch-chroot "$TARGET_MOUNT" useradd -m -G wheel,video,audio,input,storage -s /usr/bin/zsh -c "$DISPLAY_NAME" "$USERNAME"
+    else
+        arch-chroot "$TARGET_MOUNT" useradd -m -G wheel,video,audio,input,storage -s /usr/bin/zsh "$USERNAME"
+    fi
     PASS_HASH=$(openssl passwd -6 "$PASSWORD")
     arch-chroot "$TARGET_MOUNT" usermod -p "$PASS_HASH" "$USERNAME"
     arch-chroot "$TARGET_MOUNT" usermod -p "$PASS_HASH" root
