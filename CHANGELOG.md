@@ -8,15 +8,28 @@
 
 ## [Unreleased]（下一版本累積更新）
 
+---
+
+## [v2026.12.19-0652] - 2026-12-19
+
 ### ✨ 功能與體驗調整
 - **新增「可選組件」板塊與獨立雲端管理目錄（`optional-components/`）**：
-  - 建立獨立的 `optional-components/` 目錄並移除 `optional-assets/`（將預裝桌布包併入 `optional-components/wallpapers/` 統一管理），打包 ISO 時不納入映像，改於安裝精靈執行期間直接從 GitHub `Stable` 分支即時拉取清單與所需組件。
-  - `OptionalPage.qml` 改為分類折疊式管理介面（7 大分類、共 49 項可選組件），支援：**系統外觀與擴展**（桌布包、Flatpak）、**Windows 執行環境與遊戲**（Faugus Launcher/Wine 附限制說明、Steam、VR 套件，均已淨化個人帳號與頭顯/SteamLink 配對紀錄）、**辦公與通訊**（CUPS 列印、WPS Office 依地區語言動態匹配 `wps-office-mui-*`、WeChat 自動加入 Dock）、**開發者套裝**（VSCodium／VS Code 二選一並自動對應設定與 Dock `'codium'`/`'code'`、Docker、Node.js/npm、Go、Rust、GitHub CLI、linux-headers）、**虛擬機**（QEMU/KVM 全套、VirtualBox 預設不選中）、**網安與運維**（含 `gparted` 等 27 項獨立工具子項）、**預裝軟體替換（不推薦）**（支援將 `google-chrome` 替換為 `chromium`/`firefox`、將 `dux-files` 替換為 `nautilus`/`dolphin` 並自動更新 Dock 圖示綁定）。
+  - 建立獨立的 `optional-components/` 目錄並移除 `optional-assets/`（將桌布包併入 `optional-components/wallpapers/` 統一管理，且**預設不勾選附帶**，避免未獲授權或不符合個人偏好的桌布自動安裝），打包 ISO 時不納入映像，改於安裝精靈執行期間直接從 GitHub `Stable` 分支即時拉取清單與所需組件。
+  - `OptionalPage.qml` 改為分類折疊式管理介面（10 大分類、共 49 項可選組件），支援：**系統外觀與擴展**（桌布包預設不附帶、Flatpak）、**Windows 執行環境（Faugus/Wine，附相容性限制說明）**、**WeChat / 微信**（獨立項目，自動加入 Dock）、**辦公套件**（CUPS 列印、WPS Office 依地區語言動態匹配 `wps-office-mui-*`）、**Steam 遊戲平台**、**VR 虛擬實境套件**、**開發者套裝**（VSCodium／VS Code 二選一並自動對應設定與 Dock `'codium'`/`'code'`、Docker、Node.js/npm、Go、Rust、GitHub CLI、linux-headers）、**虛擬機**（QEMU/KVM 全套、VirtualBox 預設不選中）、**網安與運維**（含 `gparted` 等 27 項獨立工具子項）、**預裝軟體替換（不推薦）**（展開前彈窗警告，支援將 `google-chrome` 替換為 `chromium`/`firefox`、將 `dux-files` 替換為 `nautilus`/`dolphin` 並自動更新 Dock 圖示綁定）。
   - 後端 `07-optional.sh` 支援 `replace_packages`（覆蓋／替換預裝套件）、`packages`／`aur`、`configs/{system,user}` 覆蓋預裝並同步寫入 `/etc/skel`（支援新建使用者自動繼承），且 `scripts/sync-from-host.sh` 相容同步各組件白名單（本機未安裝時僅提示並略過）。
-- **Google Chrome 預設外觀繼承與 Dock 釘選排序對齊**：`sync-from-host.sh` 新增同步並淨化 Chrome `Preferences`（保留 `custom_chrome_frame: false`「使用系統標題列與邊框」與系統主題跟隨）；`wechat`、`vscodium`、`vscode` 可選組件釘選至 Dock 時依 Host 順序自動插入 `google-chrome` 之後、`youtube` 之前。
-- **帳號頁面支援 DisplayName 與 Username 分離**：使用者可自由輸入任意大小寫、空格或本地語言作為顯示名稱（`display_name`），前端即時透過 `sanitize_username` 轉換並預覽合規的 POSIX 系統登入帳號（`username`），並於系統安裝（`03-system-config.sh`）與 OEM OOBE（`oobe-apply.sh`）建置帳號時寫入 GECOS 顯示名稱。
-- **新增安裝精靈測試模式（`--test` / `VELOS_TEST_MODE=1`）**：支援免 root 完整試跑 8 步驟 UI 與後端全流程（透過 `/tmp/velos-test-target` 記憶體暫存區與 `PATH` 命令屏蔽層攔截磁碟格式化、分區、`pacstrap`/`pacman`/`yay` 與 `arch-chroot` 寫入），可在不改動任何實體磁碟與不等待套件下載的情況下驗證配置部署、佔位符展開與可選組件邏輯。
+- **全新原創 VelOS「VO」毛玻璃預設桌布**：基於 VelOS Logo 設計柔和霧藍灰淺色主題背景搭配 80% 霧面毛玻璃質感的原創預設桌布；不論是否勾選桌布包，首次進入桌面皆預設顯示此桌布，僅從下一次輪播起才切換至桌布包。
+- **Google Chrome 開箱預設與 Vel New Tab 擴充**：改用系統層級 `/opt/google/chrome/initial_preferences` 套用 GTK 主題、使用系統標題列與邊框、顯示首頁按鈕與隱藏書籤列（不跳過首次啟動導覽），並透過 `/opt/google/chrome/extensions/` 自動安裝且啟用 **Vel New Tab** 擴充功能（無企業管理提示，可自由停用或移除）。`wechat`、`vscodium`、`vscode` 可選組件釘選至 Dock 時依 Host 順序自動插入 `google-chrome` 之後、`youtube` 之前。
+- **`packages` 優先雲端拉取並保留本地回落**：安裝時改為優先自 GitHub 目標分支拉取最新 `packages` 清單，若失敗則自動回落使用 ISO 內建副本。
+- **新增離線安裝版打包選項（`--offline`，官方不發布／不推薦）**：支援透過 `sudo ./iso-builder/build-iso.sh --offline` 自行建置完整離線安裝版 ISO，自動納入 `configs`、`optional-components`、核心與可選組件 AUR 套件（`local-repo`）及官方套件遞迴依賴（`offline-repo`）；連網時仍優先採用線上最新方案，斷網或失敗時自動回落本地倉庫。
+- **帳號頁面支援 DisplayName 與 Username 分離**：使用者可自由輸入任意大小寫、空格或本地語言作為顯示名稱（`display_name`），前端即時自動擷取第一個字母數字詞段生成合規的系統登入帳號（`username`，手動修改後不再自動覆寫），並寫入 GECOS 顯示名稱。
+- **新增安裝精靈測試模式（`--test` / `VELOS_TEST_MODE=1`）**：支援免 root 完整試跑 8 步驟 UI 與後端全流程（不建立磁碟或映像檔案）。
 - **核心影音與錄製依賴納入 ISO 主體**：於 `packages/core/desktop.txt` 補齊 `celluloid`、`shotwell`、`gpu-screen-recorder`、`slurp`、`wl-clipboard`、`ffmpeg`、`pipewire`、`libpulse`、`libnotify`（並排除 `kdeconnect`）。
+
+### 🛠️ 問題修復與穩定性優化
+- 修正 GitHub 鏡像站測速後 URL 缺少 `/` 與健康直連優先權問題，並加入直連回落與 `timeout` 保護。
+- 修正 `retry_cmd` 重試 5 次失敗後誤回傳 `0` 導致後續步驟繼續執行的問題，以及 `pacstrap` 重試前自動清理並重刷套件資料庫。
+- 強化 `07-optional.sh` 與 `wps/install.sh` 的非互動 `yay` 執行安全與 `OptionalPage.qml` 在 QEMU 下的滾動佈局效能。
+- 修正 `scripts/build-test-repo.sh` 在 `OPT_AUR` 為空時因 `set -eo pipefail` 提前退出的問題。
 
 ---
 

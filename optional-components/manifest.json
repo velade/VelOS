@@ -4,6 +4,7 @@
     {
       "id": "appearance",
       "expanded": false,
+      "default": false,
       "name": {
         "zh_TW": "系統外觀與擴展",
         "zh_CN": "系统外观与扩展",
@@ -276,7 +277,7 @@
     {
       "id": "wallpapers",
       "category": "appearance",
-      "default": true,
+      "default": false,
       "name": {
         "zh_TW": "預裝精選桌布包",
         "zh_CN": "预装精选壁纸包",
@@ -303,7 +304,7 @@
       "packages": [],
       "aur": [],
       "script": "wallpapers/install.sh",
-      "preset": true
+      "preset": false
     },
     {
       "id": "flatpak",
