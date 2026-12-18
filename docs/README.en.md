@@ -137,6 +137,10 @@ VelOS focuses on **real-world desktop usability**, enabling community repositori
 
 ## Native Graphical Installer
 
+<p align="center">
+  <img src="assets/installer-en.png" width="85%" alt="VelOS Native Graphical Installer UI" />
+</p>
+
 VelOS features a custom-built graphical installer that delivers a cohesive, intuitive experience from the first boot:
 
 - **Seamless VelOS Design Language**: Shares the exact Material You aesthetics, rounded hierarchy, and 9-language localization of the desktop itself.

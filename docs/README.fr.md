@@ -126,6 +126,10 @@ Le démarrage est simple et intuitif : l'environnement live ouvre directement l'
 
 ## Installateur graphique natif
 
+<p align="center">
+  <img src="assets/installer-fr.png" width="85%" alt="Installateur graphique natif VelOS" />
+</p>
+
 VelOS intègre son propre installateur graphique offrant une expérience fluide et cohérente dès le démarrage :
 
 - **Fidèle à l'identité visuelle de VelOS** : reprend le langage Material You, les courbes arrondies et l'interface en 9 langues du bureau.

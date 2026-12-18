@@ -126,6 +126,10 @@ El arranque es sencillo e intuitivo: al iniciar, se abre directamente el instala
 
 ## Instalador gráfico nativo
 
+<p align="center">
+  <img src="assets/installer-es.png" width="85%" alt="Instalador gráfico nativo de VelOS" />
+</p>
+
 VelOS incluye su propio instalador gráfico diseñado para ofrecer una experiencia coherente e intuitiva desde el primer arranque:
 
 - **Totalmente integrado con la estética de VelOS**: comparte el diseño Material You, las formas redondeadas y los 9 idiomas del escritorio.

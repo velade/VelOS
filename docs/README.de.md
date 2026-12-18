@@ -126,6 +126,10 @@ Der Einstieg ist einfach und intuitiv: Nach dem Start öffnet sich direkt der gr
 
 ## Nativer grafischer Installer
 
+<p align="center">
+  <img src="assets/installer-de.png" width="85%" alt="VelOS Nativer grafischer Installer" />
+</p>
+
 VelOS bringt einen eigens entwickelten grafischen Installer mit, der vom ersten Start bis zum Abschluss ein einheitliches, intuitives Erlebnis bietet:
 
 - **Perfekt abgestimmt auf das VelOS-Design**: Nutzt dieselbe Material-You-Designsprache, abgerundete Optik und 9-Sprachen-Oberfläche wie der Desktop selbst.
