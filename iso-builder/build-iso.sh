@@ -24,7 +24,7 @@ echo "==> 1. 清理舊的建置暫存、舊輸出與同步目錄 (版本: $BUILD
 rm -rf "$WORK_DIR" "$TARGET_OPT" "$PROFILE_DIR/airootfs/usr/share/icons/Bibata-Material-Deep-Blue" "$OUT_DIR"/*
 mkdir -p "$TARGET_OPT" "$OUT_DIR" "$PROFILE_DIR/airootfs/etc"
 
-echo "==> 2. 同步最新 installer 與 packages 至 ISO 映像內（configs 與 optional-assets 將於安裝時從 Stable 分支拉取）..."
+echo "==> 2. 同步最新 installer 與 packages 至 ISO 映像內（configs 與 optional-components 將於安裝時依分支拉取）..."
 cp -r "$REPO_ROOT/installer" "$TARGET_OPT/"
 cp -r "$REPO_ROOT/packages" "$TARGET_OPT/"
 if [[ -d "/usr/share/icons/Bibata-Material-Deep-Blue" ]]; then

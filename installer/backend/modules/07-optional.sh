@@ -122,22 +122,29 @@ if [[ ${#PACMAN_PKGS[@]} -gt 0 ]]; then
     retry_cmd arch-chroot "$TARGET_MOUNT" pacman -S --noconfirm --needed "${PACMAN_PKGS[@]}"
 fi
 
-# 3. 安裝 AUR 套件與依賴
+# 3. 安裝 AUR 套件與依賴（配置臨時 NOPASSWD 避免 yay 在無 TTY chroot 內卡在 sudo 密碼提示）
+BUILD_USER="$TARGET_USER"
+TEMP_BUILDER="false"
+TEMP_SUDOERS="$TARGET_MOUNT/etc/sudoers.d/99-velos-opt-nopasswd"
+cleanup_opt_builder() {
+    rm -f "$TEMP_SUDOERS" 2>/dev/null || true
+    if [[ "$TEMP_BUILDER" == "true" ]]; then
+        arch-chroot "$TARGET_MOUNT" userdel -r "$BUILD_USER" 2>/dev/null || true
+    fi
+}
+trap cleanup_opt_builder EXIT
+
 if [[ ${#AUR_PKGS[@]} -gt 0 ]]; then
     echo "==> 安裝可選 AUR 套件：${AUR_PKGS[*]}"
-    BUILD_USER="$TARGET_USER"
-    TEMP_BUILDER="false"
     if [[ "$INSTALL_MODE" == "oem" || -z "$BUILD_USER" ]] || ! arch-chroot "$TARGET_MOUNT" id "$BUILD_USER" >/dev/null 2>&1; then
         BUILD_USER="_velos_opt_builder"
         TEMP_BUILDER="true"
         arch-chroot "$TARGET_MOUNT" useradd -m -s /bin/bash "$BUILD_USER"
-        echo "${BUILD_USER} ALL=(ALL) NOPASSWD: ALL" > "$TARGET_MOUNT/etc/sudoers.d/99-velos-opt-builder"
     fi
-    retry_cmd arch-chroot "$TARGET_MOUNT" su - "$BUILD_USER" -c "yay -S --noconfirm --needed ${AUR_PKGS[*]}"
-    if [[ "$TEMP_BUILDER" == "true" ]]; then
-        rm -f "$TARGET_MOUNT/etc/sudoers.d/99-velos-opt-builder"
-        arch-chroot "$TARGET_MOUNT" userdel -r "$BUILD_USER" 2>/dev/null || true
-    fi
+    echo "${BUILD_USER} ALL=(ALL) NOPASSWD: ALL" > "$TEMP_SUDOERS"
+    chmod 440 "$TEMP_SUDOERS"
+    retry_cmd arch-chroot "$TARGET_MOUNT" su - "$BUILD_USER" -c \
+        "yay -S --noconfirm --needed --answerdiff None --answerclean None --answeredit None --answerupgrade None --batchinstall ${AUR_PKGS[*]}" < /dev/null
 fi
 
 _expand_user_placeholders() {

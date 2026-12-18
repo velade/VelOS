@@ -13,7 +13,7 @@ else
 fi
 
 report_progress 15 "正在更新鏡像站金鑰並解析套件清單..."
-retry_cmd pacman -Sy --noconfirm archlinux-keyring
+retry_cmd pacman -Syy --noconfirm archlinux-keyring
 
 PKGS=("linux" "linux-headers" "linux-firmware" "base-devel" "networkmanager" "zsh" "git")
 
@@ -66,7 +66,21 @@ for gpu in $GPU_VENDORS; do
 done
 
 report_progress 25 "正在透過 pacstrap 安裝最新核心與系統基礎套件..."
-retry_cmd pacstrap -K "$TARGET_MOUNT" "${PKGS[@]}"
+PAC_OK="false"
+for attempt in 1 2 3 4 5; do
+    if pacstrap -K "$TARGET_MOUNT" "${PKGS[@]}"; then
+        PAC_OK="true"
+        break
+    fi
+    echo "[警告] pacstrap 失敗（第 ${attempt}/5 次），重新整理套件資料庫後重試..." >&2
+    rm -f "$TARGET_MOUNT/var/lib/pacman/sync/"*.db 2>/dev/null || true
+    pacman -Syy --noconfirm >/dev/null 2>&1 || true
+    sleep 3
+done
+if [[ "$PAC_OK" != "true" ]]; then
+    echo "[錯誤] pacstrap 安裝基礎系統失敗（已重試 5 次），中止安裝。" >&2
+    exit 1
+fi
 
 report_progress 45 "正在生成 fstab 掛載表..."
 genfstab -U "$TARGET_MOUNT" >> "$TARGET_MOUNT/etc/fstab"

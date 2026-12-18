@@ -67,8 +67,10 @@ retry_cmd() {
     while (( attempt <= max_attempts )); do
         if "$@"; then
             return 0
+        else
+            rc=$?
         fi
-        rc=$?
+        [[ "$rc" -eq 0 ]] && rc=1
         if (( attempt == max_attempts )); then
             echo "[錯誤] 指令執行失敗（已重試 ${max_attempts} 次）：$*" >&2
             return "$rc"

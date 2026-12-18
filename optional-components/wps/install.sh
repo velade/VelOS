@@ -18,7 +18,7 @@ fi
 
 if arch-chroot "$TARGET_MOUNT" su - "$BUILD_USER" -c "yay -Si '$MUI_PKG'" >/dev/null 2>&1; then
     echo "==> 找到對應語言套件 $MUI_PKG，開始安裝..."
-    arch-chroot "$TARGET_MOUNT" su - "$BUILD_USER" -c "yay -S --noconfirm --needed '$MUI_PKG'" || true
+    arch-chroot "$TARGET_MOUNT" su - "$BUILD_USER" -c "yay -S --noconfirm --needed --answerdiff None --answerclean None --answeredit None --answerupgrade None --batchinstall '$MUI_PKG'" < /dev/null || true
 else
     echo "[提示] AUR 找不到對應的 $MUI_PKG 語言套件，已略過（維持預設介面語言）。"
 fi
