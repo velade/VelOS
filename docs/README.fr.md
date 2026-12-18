@@ -126,14 +126,14 @@ Le démarrage est simple et intuitif : l'environnement live ouvre directement l'
 
 ## Installateur graphique natif
 
-<p align="center">
-  <img src="assets/installer-fr.png" width="85%" alt="Installateur graphique natif VelOS" />
-</p>
-
 VelOS intègre son propre installateur graphique offrant une expérience fluide et cohérente dès le démarrage :
 
 - **Fidèle à l'identité visuelle de VelOS** : reprend le langage Material You, les courbes arrondies et l'interface en 9 langues du bureau.
 - **Architecture unifiée 4-en-1** : réunit l'**installation locale**, la **pré-installation OEM (OOBE)**, l'**installation portable (`VelOS Portable`)** et la **création de clé d'installation bootable**.
+
+  <p align="center">
+    <img src="assets/installer-fr.png" width="85%" alt="Installateur graphique natif VelOS" />
+  </p>
 - **Gestionnaire de partitions & installation en parallèle** : partitionnement GPT automatique ou manuel (Dual-Boot avec calcul d'espace réservé) ; l'installation de base démarre en arrière-plan dès la validation du disque pendant que vous configurez la région et le compte.
 
 ---
@@ -147,6 +147,10 @@ VelOS intègre son propre installateur graphique offrant une expérience fluide 
 5. **Terminer et redémarrer** → Une fois la configuration achevée, redémarrez sur votre nouveau bureau VelOS.
 
 - **Composants optionnels via le cloud** : gérés séparément dans `optional-components/` (sans alourdir l'ISO) et récupérés en direct depuis GitHub — avec préréglages en un clic par catégorie (Apparence, Windows/Wine & Jeux, Bureautique, WeChat, Suite développeur, VMs, Sécurité & Ops), compatibilité OEM et héritage automatique pour les nouveaux utilisateurs.
+
+  <p align="center">
+    <img src="assets/optional-fr.png" width="85%" alt="Composants optionnels VelOS" />
+  </p>
 
 ---
 

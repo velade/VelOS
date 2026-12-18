@@ -145,15 +145,20 @@ VelOS 是一個以**實際使用體驗**為核心的發行版，預設為你啟�
 
 VelOS 內建自主設計的圖形化安裝精靈，從開機進入 Live 環境到完成部署皆提供統一、直覺的體驗：
 
-<p align="center">
-  <img src="docs/assets/installer-tw.png" width="85%" alt="VelOS 原生圖形化安裝精靈介面" />
-</p>
-
 - **完全契合 VelOS 整體風格**：採用與桌面一致的 Material You 視覺語言、圓角層次與 9 國語言介面，從安裝第一眼就感受到與系統一脈相承的質感。
 - **首創四合一融合架構**：將**一般安裝（本機硬碟）**、**OEM 出廠預裝（OOBE）**、**可攜式安裝（VelOS Portable 隨身系統）**與**可啟動安裝盤製作**融合於同一套安裝精靈中，滿足個人主力機、裝機交付與隨身攜帶等所有場景。
+
+  <p align="center">
+    <img src="docs/assets/installer-tw.png" width="85%" alt="VelOS 原生圖形化安裝精靈介面" />
+  </p>
+
 - **內建分區管理員與並行加速**：支援全自動 GPT 分區或雙系統手動指定分區（含內建分區管理與空間預留計算）；選定磁碟與引導後立即於背景開始安裝基礎系統，同時進行區域與帳號設定，大幅縮短等待時間。
 
 - **雲端「可選組件」按需擴充**：獨立管理於 `optional-components/`，不佔用 ISO 本體體積，安裝時即時自 GitHub 拉取清單。支援一鍵套用各分類預設組合（系統外觀、Windows 執行環境與遊戲、辦公、WeChat、開發者套裝、虛擬機、網安與運維），亦可展開進行進階自訂或替換預裝組件，並支援 OEM 模式與新建使用者自動繼承。
+
+  <p align="center">
+    <img src="docs/assets/optional-tw.png" width="85%" alt="VelOS 可選組件介面" />
+  </p>
 - **雲安裝版與離線安裝版雙模式**：
   - **雲安裝版（預設／`--release`）**：體積輕巧，安裝時自 GitHub 目標分支（正式版 `Stable`、測試版 `main`）即時取得最新 `configs`、`optional-components` 與 `packages`（其中 `packages` 保留 ISO 本地副本作為回落備援），須通過網路與鏡像站測速後開始安裝。
   - **離線安裝版（`--offline`，不推薦／官方不發布）**：將 `configs`、`optional-components`、`packages`、AUR 與官方套件依賴完整封裝進 ISO。**連網時仍優先採用線上最新方案與鏡像站優選**；斷網或線上安裝失敗時可自動無縫回落至內建離線倉庫完成安裝。官方不會提供此版本的預建映像，如有需要請自行建置，且**僅在確實需要在無法連網的機器上安裝時才使用**。

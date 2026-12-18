@@ -126,14 +126,14 @@ El arranque es sencillo e intuitivo: al iniciar, se abre directamente el instala
 
 ## Instalador gráfico nativo
 
-<p align="center">
-  <img src="assets/installer-es.png" width="85%" alt="Instalador gráfico nativo de VelOS" />
-</p>
-
 VelOS incluye su propio instalador gráfico diseñado para ofrecer una experiencia coherente e intuitiva desde el primer arranque:
 
 - **Totalmente integrado con la estética de VelOS**: comparte el diseño Material You, las formas redondeadas y los 9 idiomas del escritorio.
 - **Arquitectura unificada 4 en 1**: combina **instalación local**, **preinstalación OEM (OOBE)**, **instalación portátil (`VelOS Portable`)** y **creación de USB instalador arrancable** en una sola herramienta.
+
+  <p align="center">
+    <img src="assets/installer-es.png" width="85%" alt="Instalador gráfico nativo de VelOS" />
+  </p>
 - **Gestor de particiones e instalación en paralelo**: admite GPT automático o particionado manual (Dual-Boot con cálculo de espacio reservado); tras confirmar disco y arranque, la base del sistema comienza a instalarse en segundo plano mientras configuras región y cuenta.
 
 ---
@@ -147,6 +147,10 @@ VelOS incluye su propio instalador gráfico diseñado para ofrecer una experienc
 5. **Finaliza y reinicia** → Al terminar la configuración, reinicia para disfrutar de VelOS.
 
 - **Componentes opcionales desde la nube**: gestionados por separado en `optional-components/` (sin aumentar el tamaño de la ISO) y descargados en vivo desde GitHub, con preajustes por categoría en un clic (Apariencia, Windows/Wine y juegos, Oficina, WeChat, Suite de desarrollo, Máquinas virtuales, Seguridad y operaciones), soporte OEM y herencia automática para nuevos usuarios.
+
+  <p align="center">
+    <img src="assets/optional-es.png" width="85%" alt="Componentes opcionales de VelOS" />
+  </p>
 
 ---
 

@@ -137,17 +137,21 @@ VelOS focuses on **real-world desktop usability**, enabling community repositori
 
 ## Native Graphical Installer
 
-<p align="center">
-  <img src="assets/installer-en.png" width="85%" alt="VelOS Native Graphical Installer UI" />
-</p>
-
 VelOS features a custom-built graphical installer that delivers a cohesive, intuitive experience from the first boot:
 
 - **Seamless VelOS Design Language**: Shares the exact Material You aesthetics, rounded hierarchy, and 9-language localization of the desktop itself.
 - **First-of-Its-Kind 4-in-1 Unified Architecture**: Combines **Local Drive Installation**, **OEM Pre-install (OOBE)**, **Portable Installation (`VelOS Portable`)**, and **Bootable Installer USB Creation** in a single unified toolset.
+
+  <p align="center">
+    <img src="assets/installer-en.png" width="85%" alt="VelOS Native Graphical Installer UI" />
+  </p>
 - **Built-in Partition Manager & Parallel Acceleration**: Supports automatic GPT partitioning or manual dual-boot layouts (with built-in partition management and reserve-space calculation). Once disk & bootloader are confirmed, base packages begin installing in the background while you configure region and account settings.
 
 - **Cloud-Fetched Optional Components**: Managed independently in `optional-components/` (never bloating the ISO), fetched live from GitHub during installation. Apply curated presets per category in one click (Appearance, Windows/Wine & Gaming, Office, WeChat, Developer Suite, VMs, Security & Ops) or expand for fine-grained control—supported in OEM mode and inherited by future new users.
+
+  <p align="center">
+    <img src="assets/optional-en.png" width="85%" alt="VelOS Optional Components UI" />
+  </p>
 
 ---
 
