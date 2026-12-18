@@ -79,6 +79,8 @@ class InstallerBackend(QObject):
         self._optional_error = ""
         self._tz_detected = False
         self._is_live = os.environ.get("VELOS_LIVE_ISO") == "1"
+        offline_flag = Path(__file__).resolve().parent.parent / "OFFLINE_MODE"
+        self._offline_mode = offline_flag.is_file() or os.environ.get("VELOS_OFFLINE_MODE") == "1"
         self._process = None
         self._base_started = False
         self._base_done = False
@@ -92,7 +94,14 @@ class InstallerBackend(QObject):
         self.refresh_disks()
         self.refresh_partitions()
         self.refresh_vtoy_targets()
+        if self._offline_mode:
+            # 離線安裝版優先載入本地可選組件清單，同時仍執行網路與鏡像站檢測（連網時優先走線上方案）
+            self.fetch_optional_components()
         self.check_network()
+
+    @Property(bool, constant=True)
+    def offlineMode(self):
+        return self._offline_mode
 
     @Property(bool, constant=True)
     def isLiveMode(self):

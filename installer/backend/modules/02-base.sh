@@ -12,8 +12,25 @@ else
     GPU_VENDORS=$(detect_gpu_vendors)
 fi
 
-report_progress 15 "正在更新鏡像站金鑰並解析套件清單..."
-retry_cmd pacman -Syy --noconfirm archlinux-keyring
+HAS_OFFLINE_REPO=false
+if [[ -f "$REPO_ROOT/OFFLINE_MODE" && -d "$REPO_ROOT/offline-repo" ]]; then
+    HAS_OFFLINE_REPO=true
+fi
+USE_ONLINE=true
+if [[ "$HAS_OFFLINE_REPO" == "true" && "${VELOS_HAS_NETWORK:-false}" != "true" ]]; then
+    USE_ONLINE=false
+fi
+
+if [[ "$USE_ONLINE" == "true" ]]; then
+    report_progress 15 "正在更新鏡像站金鑰並解析套件清單..."
+    if [[ "$HAS_OFFLINE_REPO" == "true" ]]; then
+        pacman -Syy --noconfirm archlinux-keyring || { echo "[回落] 線上更新金鑰失敗，改用離線套件倉庫。" >&2; USE_ONLINE=false; }
+    else
+        retry_cmd pacman -Syy --noconfirm archlinux-keyring
+    fi
+else
+    report_progress 15 "目前無網路連線，切換至離線套件倉庫並解析套件清單..."
+fi
 
 PKGS=("linux" "linux-headers" "linux-firmware" "base-devel" "networkmanager" "zsh" "git")
 
@@ -26,18 +43,23 @@ if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; the
     done < <(pacman -Ssq "^linux-firmware" 2>/dev/null || true)
 fi
 
+PACKAGES_DIR="${VELOS_PACKAGES_DIR:-$REPO_ROOT/packages}"
+if [[ ! -d "$PACKAGES_DIR/core" ]]; then
+    PACKAGES_DIR="$REPO_ROOT/packages"
+fi
+
 # 讀取核心基礎套件清單
 while IFS= read -r line || [[ -n "$line" ]]; do
     [[ -z "$line" || "$line" =~ ^# ]] && continue
     PKGS+=("$line")
-done < "$REPO_ROOT/packages/core/base.txt"
+done < "$PACKAGES_DIR/core/base.txt"
 
 # 讀取選擇的引導器套件
-if [[ -f "$REPO_ROOT/packages/bootloaders/${BOOTLOADER}.txt" ]]; then
+if [[ -f "$PACKAGES_DIR/bootloaders/${BOOTLOADER}.txt" ]]; then
     while IFS= read -r line || [[ -n "$line" ]]; do
         [[ -z "$line" || "$line" =~ ^# ]] && continue
         PKGS+=("$line")
-    done < "$REPO_ROOT/packages/bootloaders/${BOOTLOADER}.txt"
+    done < "$PACKAGES_DIR/bootloaders/${BOOTLOADER}.txt"
 fi
 
 # 依硬體偵測與世代自動追加顯示驅動
@@ -48,37 +70,59 @@ for gpu in $GPU_VENDORS; do
         else
             NV_DRV=$(detect_nvidia_driver)
         fi
-        if [[ "$NV_DRV" == "nvidia-open" && -f "$REPO_ROOT/packages/drivers/nvidia.txt" ]]; then
+        if [[ "$NV_DRV" == "nvidia-open" && -f "$PACKAGES_DIR/drivers/nvidia.txt" ]]; then
             while IFS= read -r line || [[ -n "$line" ]]; do
                 [[ -z "$line" || "$line" =~ ^# ]] && continue
                 PKGS+=("$line")
-            done < "$REPO_ROOT/packages/drivers/nvidia.txt"
+            done < "$PACKAGES_DIR/drivers/nvidia.txt"
         else
             # 舊架構 (580xx / 470xx / nouveau) 先裝 mesa 確保基本圖形顯示，AUR 專版驅動於桌面階段補齊
             PKGS+=("mesa")
         fi
-    elif [[ -f "$REPO_ROOT/packages/drivers/${gpu}.txt" ]]; then
+    elif [[ -f "$PACKAGES_DIR/drivers/${gpu}.txt" ]]; then
         while IFS= read -r line || [[ -n "$line" ]]; do
             [[ -z "$line" || "$line" =~ ^# ]] && continue
             PKGS+=("$line")
-        done < "$REPO_ROOT/packages/drivers/${gpu}.txt"
+        done < "$PACKAGES_DIR/drivers/${gpu}.txt"
     fi
 done
 
 report_progress 25 "正在透過 pacstrap 安裝最新核心與系統基礎套件..."
 PAC_OK="false"
-for attempt in 1 2 3 4 5; do
-    if pacstrap -K "$TARGET_MOUNT" "${PKGS[@]}"; then
+if [[ "$USE_ONLINE" == "true" ]]; then
+    max_tries=5
+    [[ "$HAS_OFFLINE_REPO" == "true" ]] && max_tries=2
+    for attempt in $(seq 1 "$max_tries"); do
+        if pacstrap -K "$TARGET_MOUNT" "${PKGS[@]}"; then
+            PAC_OK="true"
+            break
+        fi
+        echo "[警告] pacstrap 失敗（第 ${attempt}/${max_tries} 次），重新整理套件資料庫後重試..." >&2
+        rm -f "$TARGET_MOUNT/var/lib/pacman/sync/"*.db 2>/dev/null || true
+        pacman -Syy --noconfirm >/dev/null 2>&1 || true
+        sleep 3
+    done
+fi
+if [[ "$PAC_OK" != "true" && "$HAS_OFFLINE_REPO" == "true" ]]; then
+    echo "[回落] 使用 ISO 內建離線套件倉庫執行 pacstrap..." >&2
+    OFFLINE_PAC_CONF="/tmp/velos-offline-pacman.conf"
+    cat << EOF > "$OFFLINE_PAC_CONF"
+[options]
+HoldPkg     = pacman glibc
+Architecture = auto
+SigLevel    = Optional TrustAll
+
+[velos-offline]
+SigLevel = Optional TrustAll
+Server = file://$REPO_ROOT/offline-repo
+EOF
+    if pacstrap -K -C "$OFFLINE_PAC_CONF" "$TARGET_MOUNT" "${PKGS[@]}"; then
         PAC_OK="true"
-        break
     fi
-    echo "[警告] pacstrap 失敗（第 ${attempt}/5 次），重新整理套件資料庫後重試..." >&2
-    rm -f "$TARGET_MOUNT/var/lib/pacman/sync/"*.db 2>/dev/null || true
-    pacman -Syy --noconfirm >/dev/null 2>&1 || true
-    sleep 3
-done
+    rm -f "$OFFLINE_PAC_CONF"
+fi
 if [[ "$PAC_OK" != "true" ]]; then
-    echo "[錯誤] pacstrap 安裝基礎系統失敗（已重試 5 次），中止安裝。" >&2
+    echo "[錯誤] pacstrap 安裝基礎系統失敗，中止安裝。" >&2
     exit 1
 fi
 

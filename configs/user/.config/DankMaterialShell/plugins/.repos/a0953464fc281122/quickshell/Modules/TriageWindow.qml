@@ -11,6 +11,8 @@ import "../Common/Labels.js" as Labels
 import "../Common/Selection.js" as Selection
 import "../Common/Senders.js" as Senders
 import "../Common/PreviewView.js" as PreviewView
+import "../Common/AttachInput.js" as AttachInput
+import "../Common/Recipients.js" as Recipients
 
 // Main triage window: unified thread list (left) + plain-text preview
 // (right). Everything here is a view over the daemon: actions enqueue
@@ -650,29 +652,40 @@ FloatingWindow {
         id: composeModal
     }
 
+    function saveAttachmentAs(att) {
+        DankMailService.pickSaveFile(I18n.tr("Save as…", "attachment preview"), att ? att.filename : "", path => window.writeAttachment(att, "", path), () => {
+            saveAttachmentPicker.pendingAttachment = att;
+            saveAttachmentPicker.openFolder();
+        });
+    }
+
+    function writeAttachment(att, dir, path) {
+        const t = DankMailService.currentThread;
+        if (!t || !att || (!dir && !path))
+            return;
+        DankMailService.saveAttachmentAs(t.id, att, dir, resp => {
+            if (resp && resp.error) {
+                const errStr = String(resp.error);
+                if (errStr.indexOf("has no payload") !== -1 || errStr.indexOf("not found on message") !== -1)
+                    window.operationError = I18n.tr("Cannot open %1: this attachment has no content in the message (0 bytes).", "attachments").arg(att.filename || "");
+                else
+                    window.operationError = I18n.tr("Could not apply the action: %1", "operation error").arg(errStr);
+                return;
+            }
+            if (resp && resp.result && resp.result.path) {
+                window.copiedNotice = I18n.tr("Saved: %1", "attachments").arg(resp.result.path);
+                copiedNoticeTimer.restart();
+            }
+        }, path);
+    }
+
     FilePickerModal {
         id: saveAttachmentPicker
         property var pendingAttachment: null
         onFolderSelected: dir => {
-            const t = DankMailService.currentThread;
             const att = saveAttachmentPicker.pendingAttachment;
             saveAttachmentPicker.pendingAttachment = null;
-            if (!t || !att || !dir)
-                return;
-            DankMailService.saveAttachmentAs(t.id, att, dir, resp => {
-                if (resp && resp.error) {
-                    const errStr = String(resp.error);
-                    if (errStr.indexOf("has no payload") !== -1 || errStr.indexOf("not found on message") !== -1)
-                        window.operationError = I18n.tr("Cannot open %1: this attachment has no content in the message (0 bytes).", "attachments").arg(att.filename || "");
-                    else
-                        window.operationError = I18n.tr("Could not apply the action: %1", "operation error").arg(errStr);
-                    return;
-                }
-                if (resp && resp.result && resp.result.path) {
-                    window.copiedNotice = I18n.tr("Saved: %1", "attachments").arg(resp.result.path);
-                    copiedNoticeTimer.restart();
-                }
-            });
+            window.writeAttachment(att, dir, "");
         }
     }
 
@@ -2846,10 +2859,7 @@ FloatingWindow {
                                             iconSize: 14
                                             iconName: "download"
                                             iconColor: attachChip.activePreview ? Theme.onPrimaryContainer : Theme.surfaceTextMedium
-                                            onClicked: {
-                                                saveAttachmentPicker.pendingAttachment = attachChip.modelData;
-                                                saveAttachmentPicker.openFolder();
-                                            }
+                                            onClicked: window.saveAttachmentAs(attachChip.modelData)
                                             onEntered: windowTooltip.show(chipDownloadBtn, I18n.tr("Save as…", "attachment preview"), "bottom")
                                             onExited: windowTooltip.hide(chipDownloadBtn)
                                         }
@@ -3520,6 +3530,13 @@ FloatingWindow {
                             onFilesSelected: paths => replyArea.addAttachmentFiles(paths)
                         }
 
+                        AttachDropArea {
+                            anchors.fill: parent
+                            z: 10
+                            onFilesDropped: paths => replyArea.addAttachmentFiles(paths)
+                            onLinksSkipped: count => replyArea.error = I18n.tr("Web links are not attached: %1", "compose").arg(count)
+                        }
+
                         ColumnLayout {
                             id: replyColumn
                             anchors.left: parent.left
@@ -3551,7 +3568,7 @@ FloatingWindow {
                                     buttonSize: 28
                                     iconSize: 16
                                     iconName: "attach_file"
-                                    onClicked: replyFilePicker.open()
+                                    onClicked: DankMailService.pickFiles(I18n.tr("Attach files", "compose"), true, paths => replyArea.addAttachmentFiles(paths), () => replyFilePicker.open())
                                 }
 
                                 DankActionButton {
@@ -3805,6 +3822,14 @@ FloatingWindow {
                                             } else if (event.key === Qt.Key_S && (event.modifiers & Qt.ControlModifier)) {
                                                 event.accepted = true;
                                                 replyArea.saveAsDraft();
+                                            } else if (event.matches(StandardKey.Paste) && AttachInput.pasteWantsAttach(Quickshell.clipboardText)) {
+                                                event.accepted = true;
+                                                DankMailService.clipboardAttachments(paths => {
+                                                    if (paths.length > 0)
+                                                        replyArea.addAttachmentFiles(paths);
+                                                    else
+                                                        replyInput.paste();
+                                                });
                                             }
                                         }
 
@@ -3944,16 +3969,21 @@ FloatingWindow {
                         }
 
                         function addSuggestion(email) {
-                            const parts = forwardToInput.text.split(",");
-                            parts[parts.length - 1] = email.trim();
-                            forwardToInput.text = parts.map(s => s.trim()).filter(s => s !== "").join(", ") + ", ";
+                            forwardToInput.text = Recipients.appendSuggestion(forwardToInput.text, email);
                             suggestions = [];
-                            forwardToInput.forceActiveFocus();
+                            error = "";
+                            forwardNote.forceActiveFocus();
                         }
 
                         function send() {
                             const t = DankMailService.currentThread;
-                            const to = forwardToInput.text.split(",").map(s => s.trim()).filter(s => s !== "");
+                            const parsed = Recipients.parseRecipientList(forwardToInput.text);
+                            if (parsed.invalid.length > 0) {
+                                error = I18n.tr("Invalid recipient address: %1", "quick forward").arg(parsed.invalid[0]);
+                                forwardToInput.forceActiveFocus();
+                                return;
+                            }
+                            const to = parsed.valid;
                             if (!t || to.length === 0 || sending)
                                 return;
                             sending = true;
@@ -3983,10 +4013,15 @@ FloatingWindow {
                                 Layout.preferredHeight: 40
                                 iconName: "forward_to_inbox"
                                 placeholderText: I18n.tr("Forward to… (comma-separated)", "quick forward")
-                                onTextChanged: forwardSuggestDebounce.restart()
+                                onTextChanged: {
+                                    forwardArea.error = "";
+                                    forwardSuggestDebounce.restart();
+                                }
                                 onAccepted: {
                                     if (forwardArea.suggestions.length > 0)
                                         forwardArea.addSuggestion(forwardArea.suggestions[0].email);
+                                    else
+                                        forwardNote.forceActiveFocus();
                                 }
 
                                 Timer {
@@ -4561,8 +4596,7 @@ FloatingWindow {
                 onSaveRequested: {
                     if (!window.previewAttachment)
                         return;
-                    saveAttachmentPicker.pendingAttachment = window.previewAttachment;
-                    saveAttachmentPicker.openFolder();
+                    window.saveAttachmentAs(window.previewAttachment);
                 }
                 onStepAttachmentRequested: delta => window.stepAttachmentPreview(delta)
                 onCloseRequested: window.closeAttachmentPreview()
@@ -4657,8 +4691,7 @@ FloatingWindow {
         onSaveRequested: {
             if (!window.previewAttachment)
                 return;
-            saveAttachmentPicker.pendingAttachment = window.previewAttachment;
-            saveAttachmentPicker.openFolder();
+            window.saveAttachmentAs(window.previewAttachment);
         }
         onStepAttachmentRequested: delta => window.stepAttachmentPreview(delta)
     }

@@ -240,7 +240,9 @@
     "Saving…": "Guardando…",
     "Draft saved": "Borrador guardado",
     "Saved automatically": "Guardado automáticamente",
-    "Reply saved as a draft": "Respuesta guardada como borrador"
+    "Reply saved as a draft": "Respuesta guardada como borrador",
+    "Drop to attach": "Suelta para adjuntar",
+    "Web links are not attached: %1": "Los enlaces web no se adjuntan: %1"
   },
   "quick reply": {
     "To": "Para",
@@ -257,7 +259,8 @@
     "Sending…": "Enviando…",
     "With 1 attachment": "Con 1 adjunto",
     "With %1 attachments": "Con %1 adjuntos",
-    "Without attachments": "Sin adjuntos"
+    "Without attachments": "Sin adjuntos",
+    "Invalid recipient address: %1": "Dirección de destinatario no válida: %1"
   },
   "preview footer": {
     "Plain-text preview — open in web for the full message.": "Vista previa en texto plano — abre en web para el mensaje completo."

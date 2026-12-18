@@ -50,7 +50,7 @@
   納入獨家開發與維護的系統生態組件，包括圖形化 `VelLoader`（完全重構的開機自啟動管理架構與無縫登入過渡 Splash）、`Scrcpy Launcher`、Material You 膠囊輸入法主題、`vtoyboot-enhanced`（支援 `systemd` initramfs 與指定磁碟部署）以及為桌面與可攜式體驗打磨的專屬補釘。
 
 - **精調的系統預設**
-  從 Apple Magic Trackpad 滑動曲線與雙段壓感、磨砂玻璃視覺透明度，到 Niri 模組化配置檔案、預設快捷鍵、視窗規則與字體排版，開機即呈現調校完成的最佳狀態。
+  從 Apple Magic Trackpad 滑動曲線與雙段壓感、磨砂玻璃視覺透明度，到 Niri 模組化配置檔案、預設快捷鍵、視窗規則與字體排版，開機即呈現調校完成的最佳狀態。Google Chrome 亦透過系統層級 `initial_preferences` 預先套用 GTK 主題、系統標題列與邊框、顯示首頁按鈕與隱藏書籤列，並自動安裝且啟用 **Vel New Tab** 新分頁擴充功能（使用者之後仍可自由調整或移除，且無企業管理提示）。
 
 - **深度訂製的自動化腳本**
   內建多套系統級與安裝部署腳本，涵蓋跨硬體顯卡偵測切換、使用者環境初始化泛化、以及多模式自動化安裝與設定繼承。
@@ -150,6 +150,9 @@ VelOS 內建自主設計的圖形化安裝精靈，從開機進入 Live 環境�
 - **內建分區管理員與並行加速**：支援全自動 GPT 分區或雙系統手動指定分區（含內建分區管理與空間預留計算）；選定磁碟與引導後立即於背景開始安裝基礎系統，同時進行區域與帳號設定，大幅縮短等待時間。
 
 - **雲端「可選組件」按需擴充**：獨立管理於 `optional-components/`，不佔用 ISO 本體體積，安裝時即時自 GitHub 拉取清單。支援一鍵套用各分類預設組合（系統外觀、Windows 執行環境與遊戲、辦公、WeChat、開發者套裝、虛擬機、網安與運維），亦可展開進行進階自訂或替換預裝組件，並支援 OEM 模式與新建使用者自動繼承。
+- **雲安裝版與離線安裝版雙模式**：
+  - **雲安裝版（預設／`--release`）**：體積輕巧，安裝時自 GitHub 目標分支（正式版 `Stable`、測試版 `main`）即時取得最新 `configs`、`optional-components` 與 `packages`（其中 `packages` 保留 ISO 本地副本作為回落備援），須通過網路與鏡像站測速後開始安裝。
+  - **離線安裝版（`--offline`，不推薦／官方不發布）**：將 `configs`、`optional-components`、`packages`、AUR 與官方套件依賴完整封裝進 ISO。**連網時仍優先採用線上最新方案與鏡像站優選**；斷網或線上安裝失敗時可自動無縫回落至內建離線倉庫完成安裝。官方不會提供此版本的預建映像，如有需要請自行建置，且**僅在確實需要在無法連網的機器上安裝時才使用**。
 
 ---
 
@@ -195,9 +198,9 @@ VelOS 內建自主設計的圖形化安裝精靈，從開機進入 Live 環境�
 VelOS_ISO/
 ├── configs/           # 系統與桌面預設外觀及使用者環境模板
 ├── installer/         # 圖形化安裝嚮導介面與安裝流程
-├── iso-builder/       # 光碟映像檔（ISO）打包設定
-├── optional-assets/   # 可選附帶的高畫質桌布包
-├── packages/          # 各類系統與桌面元件清單
+├── iso-builder/         # 光碟映像檔（ISO）打包設定
+├── optional-components/ # 雲端按需拉取的可選組件（含桌布包、應用與配置）
+├── packages/            # 各類系統與桌面元件清單（優先自 GitHub 拉取，保留本地回落）
 └── scripts/           # 維護、同步與虛擬機測試腳本
 ```
 
@@ -216,10 +219,12 @@ VelOS_ISO/
 
 ### 3. 建置測試用本地倉庫（`scripts/build-test-repo.sh`）
 - **功能**：解析 `packages/core/aur.txt` 的 AUR 套件與相依樹並打包至 `local-repo/`，供測試模式 ISO 使用，避免反覆安裝測試時重複編譯或觸發 AUR Rate Limit。
-- **增量更新**：預設會自動檢查並補齊 `local-repo/` 中缺失或有新版可更新的套件；若需全部重打才加上 `--clean`。
+- **增量更新與可選組件支援**：預設會自動檢查並補齊 `local-repo/` 中缺失或有新版可更新的套件；加上 `--include-optional` 會一併納入 `optional-components/manifest.json` 內的 AUR 套件與相依樹（`--offline` 打包會自動呼叫此選項）；若需全部重打則加上 `--clean`。
 
 ```bash
 ./scripts/build-test-repo.sh
+# 一併建置可選組件所需的 AUR 套件
+./scripts/build-test-repo.sh --include-optional
 ```
 
 ### 4. QEMU 虛擬機完整測試（`scripts/test-vm.sh`）
@@ -253,9 +258,17 @@ VelOS_ISO/
 
 > **強烈建議**：在將映像檔正式打包（`--release`）並用於實體機安裝之前，請務必先透過 QEMU 完成至少一次完整的安裝與開機測試，確認流程、桌面與登入畫面皆正常無誤。
 
-### 5. 打包正式發布版映像檔（純淨網路模式）
-正式模式不會將 `local-repo/` 打入 ISO，安裝過程全數從網路取得最新套件；建置完成的映像檔會存放在 `out/` 目錄中：
+### 5. 打包正式發布版與離線安裝版映像檔
+- **正式雲安裝版（`--release`）**：不附帶 `local-repo/`，安裝時全數自 `Stable` 分支與線上軟體源取得最新配置與套件；建置完成的映像檔會存放在 `out/` 目錄中。
+- **離線安裝版（`--offline`，不推薦／官方不發布）**：可單獨使用（測試離線版，輸出 `velos-offline-test-x86_64.iso`）或搭配 `--release`（正式離線版）。腳本會自動執行 `build-test-repo.sh --include-optional` 更新所有核心與可選組件 AUR 套件，並遞迴解析快取官方 `pacman` 依賴至 `offline-repo/`，連同 `configs/` 與 `optional-components/` 一併打包進 ISO。離線版安裝時仍優先走線上最新方案，斷網或連線失敗時自動回落本地倉庫。官方不會發布離線版映像，**僅在確實需要在無法連網的機器上安裝時才自行建置使用**。
 
 ```bash
+# 正式雲安裝版
 sudo ./iso-builder/build-iso.sh --release
+
+# 測試離線安裝版
+sudo ./iso-builder/build-iso.sh --offline
+
+# 正式離線安裝版
+sudo ./iso-builder/build-iso.sh --release --offline
 ```

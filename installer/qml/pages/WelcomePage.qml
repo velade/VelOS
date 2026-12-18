@@ -338,7 +338,7 @@ Item {
             }
         }
 
-        // 網路與四段式線路優選卡片（單一膠囊進度條含四段光條）
+        // 網路與四段式線路優選卡片（單一膠囊進度條含四段光條；離線版保留檢測，斷網仍可繼續）
         Rectangle {
             id: netOptCard
             Layout.fillWidth: true
@@ -487,15 +487,15 @@ Item {
             }
         }
 
-        // 置中「開始設定」主按鈕（須網路與三步驟鏡像站皆測試通過才能繼續）
+        // 置中「開始設定」主按鈕（雲安裝版須全數測試通過；離線版斷網時仍可直接繼續）
         M3Button {
             text: I18n.tr(I18n.lang, "btn_start")
             filled: true
             enabled: backend
-                ? (backend.networkOk
+                ? (backend.offlineMode || (backend.networkOk
                     && backend.archMirrorState === "ok"
                     && backend.aurMirrorState === "ok"
-                    && backend.githubMirrorState === "ok")
+                    && backend.githubMirrorState === "ok"))
                 : false
             implicitWidth: 200
             implicitHeight: 44

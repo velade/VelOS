@@ -9,6 +9,7 @@ import (
 	"html"
 	"mime"
 	"net/http"
+	"net/mail"
 	"net/url"
 	"os"
 	"os/exec"
@@ -36,6 +37,34 @@ import (
 )
 
 func parseUUID(s string) (uuid.UUID, error) { return uuid.Parse(s) }
+
+// validateRecipientAddresses rejects free text or malformed addresses before
+// queueing an outbound message so providers (e.g. Gmail's "Invalid To header")
+// never fail asynchronously on bad user input.
+func validateRecipientAddresses(lists ...[]string) error {
+	for _, list := range lists {
+		for _, raw := range list {
+			s := strings.TrimSpace(raw)
+			if s == "" || strings.ContainsAny(s, "\r\n") {
+				return fmt.Errorf("invalid recipient address %q", raw)
+			}
+			addr, err := mail.ParseAddress(s)
+			if err != nil {
+				return fmt.Errorf("invalid recipient address %q", raw)
+			}
+			at := strings.LastIndex(addr.Address, "@")
+			if at <= 0 || at >= len(addr.Address)-1 {
+				return fmt.Errorf("invalid recipient address %q", raw)
+			}
+			domain := addr.Address[at+1:]
+			dot := strings.LastIndex(domain, ".")
+			if dot <= 0 || dot >= len(domain)-1 || strings.Contains(domain, "..") {
+				return fmt.Errorf("invalid recipient address %q", raw)
+			}
+		}
+	}
+	return nil
+}
 
 // registerIPC wires every daemon-side method. Mutations flow through the
 // queue; reads go through repo.
@@ -195,6 +224,9 @@ func (d *daemon) registerIPC(srv *ipc.Server) {
 		draftID, _ := p["draftId"].(string)
 		if len(draft.To) == 0 && len(draft.Cc) == 0 && len(draft.Bcc) == 0 {
 			return nil, fmt.Errorf("no recipients")
+		}
+		if err := validateRecipientAddresses(draft.To, draft.Cc, draft.Bcc); err != nil {
+			return nil, err
 		}
 		if len(provAtts) > 0 {
 			provAtts, _, err = d.hydrateOutgoingAttachments(ctx, accountID, draftID, provAtts, viewAtts)
@@ -423,19 +455,10 @@ func (d *daemon) registerIPC(srv *ipc.Server) {
 		if err != nil {
 			return nil, err
 		}
-		destDir, _ := p["destDir"].(string)
-		destDir = expandUserDir(destDir)
-		if destDir == "" {
-			return nil, fmt.Errorf("destination directory is required")
-		}
-		if err := os.MkdirAll(destDir, 0o755); err != nil {
+		outPath, err := attachmentSaveTarget(p, cleanName)
+		if err != nil {
 			return nil, err
 		}
-		destName, _ := p["destName"].(string)
-		if strings.TrimSpace(destName) != "" {
-			cleanName = sanitizeAttachmentFilename(destName)
-		}
-		outPath := uniqueDestPath(destDir, cleanName)
 		raw, err := os.ReadFile(cachedPath)
 		if err != nil {
 			return nil, err
@@ -496,6 +519,9 @@ func (d *daemon) registerIPC(srv *ipc.Server) {
 		}
 		if len(to) == 0 {
 			return nil, fmt.Errorf("no recipients")
+		}
+		if err := validateRecipientAddresses(to); err != nil {
+			return nil, err
 		}
 		note, _ := p["body"].(string)
 		noteHTML, _ := p["htmlBody"].(string)
@@ -1727,6 +1753,30 @@ func sanitizeAttachmentFilename(name string) string {
 		return "attachment"
 	}
 	return s
+}
+
+// attachmentSaveTarget honours destPath, the file the user confirmed in a
+// save dialog (overwrite included); otherwise it picks a free name in destDir.
+func attachmentSaveTarget(p map[string]any, cleanName string) (string, error) {
+	if destPath, _ := p["destPath"].(string); strings.TrimSpace(destPath) != "" {
+		destPath = filepath.Clean(destPath)
+		if !filepath.IsAbs(destPath) {
+			return "", fmt.Errorf("destination path must be absolute")
+		}
+		return destPath, os.MkdirAll(filepath.Dir(destPath), 0o755)
+	}
+	destDir, _ := p["destDir"].(string)
+	destDir = expandUserDir(destDir)
+	if destDir == "" {
+		return "", fmt.Errorf("destination directory is required")
+	}
+	if err := os.MkdirAll(destDir, 0o755); err != nil {
+		return "", err
+	}
+	if destName, _ := p["destName"].(string); strings.TrimSpace(destName) != "" {
+		cleanName = sanitizeAttachmentFilename(destName)
+	}
+	return uniqueDestPath(destDir, cleanName), nil
 }
 
 func expandUserDir(raw string) string {

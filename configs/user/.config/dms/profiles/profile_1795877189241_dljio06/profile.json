@@ -30,7 +30,7 @@
     "general"
   ],
   "sync": true,
-  "configVersion": 51,
+  "configVersion": 52,
   "sessionConfigVersion": 8,
   "settings": {
     "currentThemeName": "dynamic",
@@ -520,6 +520,7 @@
         "spacing": 16,
         "itemSpacing": 5.12,
         "margin": 10,
+        "notch": false,
         "bottomGap": 0,
         "transparency": 0.5,
         "followInterfaceStyle": true,
@@ -1239,7 +1240,7 @@
   "session": {
     "materialWallpapers": {},
     "materialWallpaperProfiles": {},
-    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/017.jpg",
+    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/003.jpg",
     "perMonitorWallpaper": false,
     "perModeWallpaper": false,
     "monitorWallpapers": {},

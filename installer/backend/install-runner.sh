@@ -166,25 +166,50 @@ else
 fi
 VELOS_REMOTE_DIR="/tmp/velos-remote-repo"
 export VELOS_CONFIGS_DIR="$REPO_ROOT/configs"
+export VELOS_PACKAGES_DIR="$REPO_ROOT/packages"
+
+# 偵測當前是否連網（供離線版決定優先走線上或直接回落本地倉庫）
+VELOS_HAS_NETWORK="false"
+for _net_probe in "https://archlinux.org" "https://tsinghua.edu.cn"; do
+    if curl -Is --connect-timeout 3 "$_net_probe" >/dev/null 2>&1; then
+        VELOS_HAS_NETWORK="true"
+        break
+    fi
+done
+export VELOS_HAS_NETWORK
+
+_select_packages_dir() {
+    if [[ -d "$VELOS_REMOTE_DIR/packages/core" ]]; then
+        export VELOS_PACKAGES_DIR="$VELOS_REMOTE_DIR/packages"
+    elif [[ -d "$REPO_ROOT/packages/core" ]]; then
+        echo "[回落] 未於遠端分支取得 packages，回落使用 ISO 本地套件清單。" >&2
+        export VELOS_PACKAGES_DIR="$REPO_ROOT/packages"
+    else
+        echo "錯誤：無法從 ${VELOS_REMOTE_BRANCH} 分支或本地取得套件清單 packages。" >&2
+        exit 1
+    fi
+}
 
 ensure_remote_configs() {
     local quiet="${1:-0}"
     if [[ -d "$REPO_ROOT/configs/system" && -d "$REPO_ROOT/configs/user" ]]; then
         export VELOS_CONFIGS_DIR="$REPO_ROOT/configs"
+        export VELOS_PACKAGES_DIR="$REPO_ROOT/packages"
         return 0
     fi
 
     if [[ -d "$VELOS_REMOTE_DIR/configs/system" && -d "$VELOS_REMOTE_DIR/configs/user" ]]; then
         export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
+        _select_packages_dir
         return 0
     fi
 
-    [[ "$quiet" != "1" ]] && report_progress 2 "正在從 ${VELOS_REMOTE_BRANCH} 穩定分支拉取系統與桌面配置..."
+    [[ "$quiet" != "1" ]] && report_progress 2 "正在從 ${VELOS_REMOTE_BRANCH} 分支拉取系統配置與套件清單..."
     rm -rf "$VELOS_REMOTE_DIR"
     mkdir -p "$VELOS_REMOTE_DIR"
 
-    local sparse_dirs=("configs")
-    local tar_wildcards=("*/configs/*")
+    local sparse_dirs=("configs" "packages")
+    local tar_wildcards=("*/configs/*" "*/packages/*")
 
     if command -v git >/dev/null 2>&1; then
         for repo_u in "$VELOS_REMOTE_REPO_URL" "$VELOS_DIRECT_REPO_URL"; do
@@ -197,6 +222,7 @@ ensure_remote_configs() {
                     timeout 25 git -C "$VELOS_REMOTE_DIR" sparse-checkout set "${sparse_dirs[@]}"; then
                     if [[ -d "$VELOS_REMOTE_DIR/configs/system" && -d "$VELOS_REMOTE_DIR/configs/user" ]]; then
                         export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
+                        _select_packages_dir
                         return 0
                     fi
                 fi
@@ -204,7 +230,7 @@ ensure_remote_configs() {
         done
     fi
 
-    echo "[備援] 改用歸檔壓縮包拉取 ${VELOS_REMOTE_BRANCH} 分支配置..." >&2
+    echo "[備援] 改用歸檔壓縮包拉取 ${VELOS_REMOTE_BRANCH} 分支配置與套件清單..." >&2
     rm -rf "$VELOS_REMOTE_DIR"
     mkdir -p "$VELOS_REMOTE_DIR"
     local archive_tmp="/tmp/velos-stable-configs.tar.gz"
@@ -228,23 +254,14 @@ ensure_remote_configs() {
     fi
 
     export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
+    _select_packages_dir
 }
 
 REMOTE_FETCH_PID=""
 if [[ ! -d "$REPO_ROOT/configs/system" || ! -d "$REPO_ROOT/configs/user" ]]; then
     export VELOS_CONFIGS_DIR="$VELOS_REMOTE_DIR/configs"
-    if [[ "$PHASE" == "base" || "$PHASE" == "all" ]]; then
-        if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; then
-            # 隨身碟 / vtoy 模式在 01-disk.sh 即需用到 configs/ventoy
-            ensure_remote_configs 0
-        else
-            # 本機 / OEM 模式：在 01-disk + 02-base (pacstrap) 期間於背景並行拉取配置
-            ensure_remote_configs 1 > /tmp/velos-remote-fetch.log 2>&1 &
-            REMOTE_FETCH_PID=$!
-        fi
-    else
-        ensure_remote_configs 0
-    fi
+    # 所有模式在執行前先同步拉取 configs 與 packages（02-base.sh 需優先使用遠端 packages，失敗時自動回落本地 ISO）
+    ensure_remote_configs 0
 fi
 
 case "$PHASE" in
@@ -288,6 +305,10 @@ if [[ -n "$REMOTE_FETCH_PID" ]]; then
 fi
 
 if [[ "$PHASE" != "base" ]]; then
+    if grep -q "\[velos-offline\]" "$TARGET_MOUNT/etc/pacman.conf" 2>/dev/null; then
+        sed -i '/\[velos-offline\]/,+2d' "$TARGET_MOUNT/etc/pacman.conf"
+        rm -rf "$TARGET_MOUNT/opt/velos-offline-repo"
+    fi
     sync
     mkdir -p "$TARGET_MOUNT/var/log"
     cp -f "$LOG_FILE" "$TARGET_MOUNT/var/log/velos-install.log" 2>/dev/null || true

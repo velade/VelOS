@@ -1,5 +1,7 @@
 out/
 local-repo/
+offline-repo/
+OFFLINE_MODE
 .build-work/
 .build-aur/
 .build-portable-app/

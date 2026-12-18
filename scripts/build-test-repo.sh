@@ -6,29 +6,48 @@ LOCAL_REPO="$REPO_ROOT/local-repo"
 BUILD_TMP="$REPO_ROOT/.build-aur"
 trap 'rm -rf "$BUILD_TMP"' EXIT
 
-if [[ "${1:-}" == "--clean" ]]; then
-    echo "==> [全量重建模式] 清理舊的 local-repo..."
-    rm -rf "$LOCAL_REPO"
-fi
+INCLUDE_OPTIONAL=false
+for arg in "$@"; do
+    case "$arg" in
+        --clean)
+            echo "==> [全量重建模式] 清理舊的 local-repo..."
+            rm -rf "$LOCAL_REPO"
+            ;;
+        --include-optional)
+            INCLUDE_OPTIONAL=true
+            ;;
+    esac
+done
 
 mkdir -p "$LOCAL_REPO" "$BUILD_TMP"
 
 echo "==> 1. 取得本機所有非官方源 (AUR) 套件清單..."
 FOREIGN_PKGS=$(pacman -Qmq | sort -u)
 
-echo "==> 2. 遞迴解析 packages/core/aur.txt 的完整依賴樹..."
+echo "==> 2. 遞迴解析 packages/core/aur.txt$( [[ "$INCLUDE_OPTIONAL" == "true" ]] && echo ' 與 optional-components' ) 的完整依賴樹..."
+OPT_AUR=""
+if [[ "$INCLUDE_OPTIONAL" == "true" && -f "$REPO_ROOT/optional-components/manifest.json" ]]; then
+    OPT_AUR=$(jq -r '.components[] | (.aur // [])[]' "$REPO_ROOT/optional-components/manifest.json" 2>/dev/null | sort -u || true)
+fi
+
+RAW_AUR=$(
+    {
+        grep -vE '^\s*#|^\s*$' "$REPO_ROOT/packages/core/aur.txt" || true
+        [[ -n "$OPT_AUR" ]] && printf '%s\n' "$OPT_AUR"
+    } | sort -u
+)
+
 ALL_NEEDED_AUR=$(
     {
         echo "yay-bin"
-        grep -vE '^\s*#|^\s*$' "$REPO_ROOT/packages/core/aur.txt"
+        [[ -n "$RAW_AUR" ]] && printf '%s\n' "$RAW_AUR"
     } | while read -r pkg; do
         pactree -u "$pkg" 2>/dev/null || echo "$pkg"
     done | sort -u | comm -12 - <(echo "$FOREIGN_PKGS")
 )
 
-# 加上不在本機安裝但寫在 aur.txt 裡的新增套件
-RAW_AUR=$(grep -vE '^\s*#|^\s*$' "$REPO_ROOT/packages/core/aur.txt" || true)
-TARGET_PKGS=$(printf "%s\n%s\nyay-bin\n" "$ALL_NEEDED_AUR" "$RAW_AUR" | sort -u)
+# 加上不在本機安裝但寫在清單裡的新增套件
+TARGET_PKGS=$(printf "%s\n%s\nyay-bin\n" "$ALL_NEEDED_AUR" "$RAW_AUR" | sed '/^\s*$/d' | sort -u)
 
 echo "==> 共解析出 $(echo "$TARGET_PKGS" | wc -l) 個全量 AUR 套件（含所有深層依賴）。"
 

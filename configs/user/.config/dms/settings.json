@@ -731,7 +731,7 @@
   },
   "clipboardClickToPaste": true,
   "clipboardEnterToPaste": true,
-  "configVersion": 51,
+  "configVersion": 52,
   "lockScreenWidgetInstances": [
     {
       "id": "lock_clock",
@@ -935,6 +935,7 @@
       "spacing": 16,
       "itemSpacing": 5.12,
       "margin": 10,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 0.5,
       "followInterfaceStyle": true,

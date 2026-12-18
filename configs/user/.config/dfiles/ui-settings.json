@@ -1,5 +1,5 @@
 {
-    "animationDuration": 300,
+    "archiveOpen": "browse",
     "blurEnabled": false,
     "clickToOpen": "double",
     "closeBehavior": "hide",
@@ -14,7 +14,7 @@
     "displayFontFamily": "",
     "dragAction": "auto",
     "enableRippleEffects": true,
-    "extractOnOpen": true,
+    "fileNameSize": 14,
     "floatingWindowForegroundLayers": true,
     "floatingWindowForegroundTransparency": 1,
     "floatingWindowTransparency": 1,
@@ -32,6 +32,7 @@
     "language": "",
     "listTyping": "jump",
     "monoFontFamily": "",
+    "motionDuration": 0,
     "mountOnClick": true,
     "networkThumbnails": true,
     "newTabFolder": "current",
@@ -39,7 +40,7 @@
     "openLocationIn": "tab",
     "opener": "",
     "presetTheme": "purple",
-    "radiusStrength": 50,
+    "radiusStrength": 64,
     "recentFiles": true,
     "reduceMotion": false,
     "registerFileManager": true,
@@ -47,6 +48,7 @@
     "searchExcludes": [
     ],
     "searchHidden": false,
+    "settingsWindow": "window",
     "showDevicesSidebar": true,
     "showExtensions": true,
     "showGameFolders": true,
@@ -59,6 +61,7 @@
     "showNetworkSidebar": true,
     "showSteamGames": true,
     "showSystemPartitions": true,
+    "showUnmountedNetworkMounts": true,
     "sidebarCollapsed": false,
     "springBounce": 0,
     "startupFolder": "home",
@@ -67,5 +70,6 @@
     "thumbnailSizeLimitMb": 256,
     "thumbnails": true,
     "vimKeys": false,
+    "windowLayout": "hidden",
     "windowTitleBars": false
 }

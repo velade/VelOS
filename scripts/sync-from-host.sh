@@ -113,18 +113,28 @@ for dms_set in "$REPO_ROOT/configs/user/.config/DankMaterialShell/settings.json"
     fi
 done
 
-# 2.7 同步並淨化 Google Chrome 預設外觀設定（僅保留使用系統邊框與主題模式，不含個人資料）
+# 2.7 同步並淨化 Google Chrome 預設外觀設定至系統層級 initial_preferences（所有新使用者首次啟動自動套用，不含個人資料）
 CHROME_PREF="$HOME/.config/google-chrome/Default/Preferences"
 if [[ -f "$CHROME_PREF" ]]; then
-    mkdir -p "$REPO_ROOT/configs/user/.config/google-chrome/Default"
+    mkdir -p "$REPO_ROOT/configs/system/opt/google/chrome"
     jq '{
+        bookmark_bar: {
+            show_on_all_tabs: (if (.bookmark_bar | type) == "object" and (.bookmark_bar | has("show_on_all_tabs")) then .bookmark_bar.show_on_all_tabs else false end),
+            visibility_state: (.bookmark_bar.visibility_state // 2)
+        },
         browser: {
             custom_chrome_frame: (if .browser | has("custom_chrome_frame") then .browser.custom_chrome_frame else false end),
+            show_home_button: (if .browser | has("show_home_button") then .browser.show_home_button else true end),
             theme: {
                 color_scheme2: (.browser.theme.color_scheme2 // 0)
             }
+        },
+        extensions: {
+            theme: {
+                system_theme: (.extensions.theme.system_theme // 1)
+            }
         }
-    }' "$CHROME_PREF" > "$REPO_ROOT/configs/user/.config/google-chrome/Default/Preferences"
+    }' "$CHROME_PREF" > "$REPO_ROOT/configs/system/opt/google/chrome/initial_preferences"
 fi
 
 # 3. 導出 Gear Lever dconf 設定

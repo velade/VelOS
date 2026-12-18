@@ -80,19 +80,44 @@ else
 fi
 
 report_progress 87 "正在安裝 Dux Shell、Chrome、Pamac 與專屬字體..."
+PACKAGES_DIR="${VELOS_PACKAGES_DIR:-$REPO_ROOT/packages}"
+if [[ ! -d "$PACKAGES_DIR/core" ]]; then
+    PACKAGES_DIR="$REPO_ROOT/packages"
+fi
+
 AUR_PKGS=()
 while IFS= read -r line || [[ -n "$line" ]]; do
     [[ -z "$line" || "$line" =~ ^# ]] && continue
     AUR_PKGS+=("$line")
-done < "$REPO_ROOT/packages/core/aur.txt"
+done < "$PACKAGES_DIR/core/aur.txt"
 
 if [[ ${#AUR_PKGS[@]} -gt 0 ]]; then
-    retry_cmd arch-chroot "$TARGET_MOUNT" su - "$BUILD_USER" -c "
-        export SUDO_ASKPASS=/var/tmp/velos-askpass.sh
-        yay --sudo /var/tmp/velos-sudo.sh --save && \
-        yay -S --noconfirm --needed --answerdiff None --answerclean None --answeredit None --answerupgrade None --batchinstall ${AUR_PKGS[*]} && \
-        yay --sudo /usr/bin/sudo --save
-    " < /dev/null
+    AUR_OK="false"
+    if [[ ! -f "$REPO_ROOT/OFFLINE_MODE" || "${VELOS_HAS_NETWORK:-false}" == "true" ]]; then
+        if [[ -f "$REPO_ROOT/OFFLINE_MODE" ]]; then
+            if arch-chroot "$TARGET_MOUNT" su - "$BUILD_USER" -c "
+                export SUDO_ASKPASS=/var/tmp/velos-askpass.sh
+                yay --sudo /var/tmp/velos-sudo.sh --save && \
+                yay -S --noconfirm --needed --answerdiff None --answerclean None --answeredit None --answerupgrade None --batchinstall ${AUR_PKGS[*]} && \
+                yay --sudo /usr/bin/sudo --save
+            " < /dev/null; then
+                AUR_OK="true"
+            else
+                echo "[回落] 線上安裝 AUR 失敗，改用 ISO 內建本地倉庫..." >&2
+            fi
+        else
+            retry_cmd arch-chroot "$TARGET_MOUNT" su - "$BUILD_USER" -c "
+                export SUDO_ASKPASS=/var/tmp/velos-askpass.sh
+                yay --sudo /var/tmp/velos-sudo.sh --save && \
+                yay -S --noconfirm --needed --answerdiff None --answerclean None --answeredit None --answerupgrade None --batchinstall ${AUR_PKGS[*]} && \
+                yay --sudo /usr/bin/sudo --save
+            " < /dev/null
+            AUR_OK="true"
+        fi
+    fi
+    if [[ "$AUR_OK" != "true" && -f "$REPO_ROOT/OFFLINE_MODE" && -d "$TARGET_MOUNT/opt/velos-local-repo" ]]; then
+        arch-chroot "$TARGET_MOUNT" pacman -S --noconfirm --needed "${AUR_PKGS[@]}"
+    fi
 fi
 
 if [[ "$INSTALL_MODE" == "oem" ]]; then
