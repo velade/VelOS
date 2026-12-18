@@ -6,10 +6,12 @@ import "../i18n"
 
 Rectangle {
     id: dlg
+    parent: Overlay.overlay
     anchors.fill: parent
     visible: false
-    z: 99
-    color: M3Theme.isDark ? "#CC0b0e14" : "#CCe2e6f0"
+    z: 100
+    radius: 18
+    color: "#75000000"
 
     property string currentDisk: ""
     property var layoutData: ({ "ok": true, "table": "unknown", "sizeBytes": 0, "size": "0 B", "items": [] })
