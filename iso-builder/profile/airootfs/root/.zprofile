@@ -10,6 +10,14 @@ if [[ -z $DISPLAY && -z $WAYLAND_DISPLAY && $(tty) == /dev/tty1 ]]; then
     export QT_QPA_PLATFORM=wayland
     export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 
+    # Wait briefly for seatd socket to avoid racing seatd.service on fast NVMe boots
+    if [[ "$LIBSEAT_BACKEND" == "seatd" && ! -S /run/seatd.sock ]]; then
+        for _ in {1..50}; do
+            [[ -S /run/seatd.sock ]] && break
+            sleep 0.1
+        done
+    fi
+
     LOG_FILE="/tmp/velos-gui.log"
 
     run_gui_hw() {
