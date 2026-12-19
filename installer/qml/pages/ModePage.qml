@@ -39,12 +39,15 @@ Item {
 
         Item { Layout.fillHeight: true }
 
-        RowLayout {
-            id: cardsRow
+        GridLayout {
+            id: cardsGrid
+            readonly property bool isWide: pageCol.width >= 720
             Layout.fillWidth: true
-            spacing: Math.max(12, Math.min(22, (pageCol.width - 740) * 0.15))
-
-            Item { Layout.fillWidth: true }
+            Layout.maximumWidth: isWide ? 946 : pageCol.width
+            Layout.alignment: Qt.AlignHCenter
+            columns: isWide ? 4 : 2
+            columnSpacing: isWide ? Math.max(10, Math.min(22, (pageCol.width - 700) * 0.12)) : 12
+            rowSpacing: 12
 
             Repeater {
                 property bool isDesktopTool: backend && backend.desktopLauncherMode !== ""
@@ -85,9 +88,11 @@ Item {
 
                 AbstractButton {
                     id: modeCard
-                    readonly property real cardW: Math.min(220, Math.max(176, (pageCol.width - 48) / 4))
-                    implicitWidth: cardW
-                    implicitHeight: Math.min(390, Math.max(335, pageCol.height - 145))
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    implicitHeight: cardsGrid.isWide
+                        ? Math.min(390, Math.max(290, pageCol.height - 145))
+                        : Math.min(250, Math.max(180, (pageCol.height - 165) / 2))
                     enabled: modelData.available
                     opacity: modelData.available ? 1.0 : 0.6
 
@@ -108,20 +113,20 @@ Item {
 
                     contentItem: ColumnLayout {
                         anchors.fill: parent
-                        anchors.margins: 16
-                        spacing: 10
+                        anchors.margins: cardsGrid.isWide ? 16 : 12
+                        spacing: cardsGrid.isWide ? 10 : 8
 
                         // 頂部 Material 風格圓角圖示容器
                         Rectangle {
-                            width: 52
-                            height: 52
-                            radius: 16
+                            width: cardsGrid.isWide ? 52 : 42
+                            height: cardsGrid.isWide ? 52 : 42
+                            radius: cardsGrid.isWide ? 16 : 12
                             color: modeCard.enabled ? M3Theme.primaryContainer : M3Theme.surfaceContainerHighest
 
                             Image {
                                 anchors.centerIn: parent
-                                width: 28
-                                height: 28
+                                width: cardsGrid.isWide ? 28 : 22
+                                height: cardsGrid.isWide ? 28 : 22
                                 sourceSize: Qt.size(56, 56)
                                 source: makeSvgUri(
                                     modelData.iconPath,
@@ -135,7 +140,7 @@ Item {
                             text: I18n.tr(I18n.lang, modelData.titleKey)
                             color: modeCard.enabled ? M3Theme.textOnSurface : M3Theme.textOnSurfaceVariant
                             font.family: M3Theme.uiFont
-                            font.pixelSize: 17
+                            font.pixelSize: cardsGrid.isWide ? 17 : 15
                             font.bold: true
                             lineHeight: 1.2
                             wrapMode: Text.WordWrap
@@ -157,7 +162,7 @@ Item {
                                 text: I18n.tr(I18n.lang, modelData.descKey)
                                 color: M3Theme.textOnSurfaceVariant
                                 font.family: M3Theme.uiFont
-                                font.pixelSize: 13
+                                font.pixelSize: cardsGrid.isWide ? 13 : 12
                                 lineHeight: 1.3
                                 wrapMode: Text.WordWrap
                             }
@@ -165,8 +170,8 @@ Item {
 
                         Rectangle {
                             Layout.fillWidth: true
-                            implicitHeight: 38
-                            radius: 19
+                            implicitHeight: cardsGrid.isWide ? 38 : 34
+                            radius: cardsGrid.isWide ? 19 : 17
                             color: modeCard.enabled ? M3Theme.primary : M3Theme.surfaceContainerHighest
 
                             Text {
@@ -181,8 +186,6 @@ Item {
                     }
                 }
             }
-
-            Item { Layout.fillWidth: true }
         }
 
         Item { Layout.fillHeight: true }
