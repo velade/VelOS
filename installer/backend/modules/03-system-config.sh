@@ -97,12 +97,27 @@ if [[ "$GPU_VENDORS" == *"nvidia"* ]]; then
     KERNEL_PARAMS="$KERNEL_PARAMS nvidia.NVreg_EnableGpuFirmware=1 nvidia-drm.modeset=1 nvidia-drm.fbdev=1"
 fi
 
+# 決定安裝後開機選單是否隱藏：
+# - Portable 模式（usb_ventoy / vtoy_image）：無條件隱藏（timeout=0，由外層 Ventoy 負責選單）
+# - 本機 / OEM 模式：若當前引導程式僅有 VelOS 單一啟動項（無其它系統，或作為二級引導），則自動隱藏
+IS_PORTABLE_MODE=false
+if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; then
+    IS_PORTABLE_MODE=true
+fi
+
 case "$BOOTLOADER" in
     systemd-boot)
         arch-chroot "$TARGET_MOUNT" bootctl install
+        SD_TIMEOUT=0
+        if [[ "$IS_PORTABLE_MODE" != "true" ]]; then
+            OTHER_SD_ENTRIES=$(find "$TARGET_MOUNT/boot/loader/entries" -maxdepth 1 -type f -name '*.conf' ! -name 'velos.conf' 2>/dev/null | wc -l)
+            if [[ "$OTHER_SD_ENTRIES" -gt 0 || -f "$TARGET_MOUNT/boot/EFI/Microsoft/Boot/bootmgfw.efi" ]]; then
+                SD_TIMEOUT=3
+            fi
+        fi
         cat << BOOTEOF > "$TARGET_MOUNT/boot/loader/loader.conf"
 default velos.conf
-timeout 3
+timeout ${SD_TIMEOUT}
 console-mode max
 editor no
 BOOTEOF
@@ -118,12 +133,39 @@ ENTRYEOF
         sed -i "s|^GRUB_CMDLINE_LINUX_DEFAULT=.*|GRUB_CMDLINE_LINUX_DEFAULT=\"${KERNEL_PARAMS}\"|" "$TARGET_MOUNT/etc/default/grub"
         arch-chroot "$TARGET_MOUNT" grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=VelOS
         arch-chroot "$TARGET_MOUNT" grub-mkconfig -o /boot/grub/grub.cfg
+        GRUB_HIDE_MENU=true
+        if [[ "$IS_PORTABLE_MODE" != "true" ]]; then
+            # 計算 grub.cfg 中除了 VelOS/Arch 主項目與系統工具（UEFI/Memtest）之外的其它作業系統啟動項數量
+            OTHER_GRUB_OS=$(grep -E "^menuentry " "$TARGET_MOUNT/boot/grub/grub.cfg" 2>/dev/null \
+                | grep -viE "UEFI Firmware Settings|Memtest|Memory test|System shutdown|System restart" \
+                | wc -l || true)
+            if [[ "${OTHER_GRUB_OS:-0}" -gt 1 ]]; then
+                GRUB_HIDE_MENU=false
+            fi
+        fi
+        if [[ "$GRUB_HIDE_MENU" == "true" ]]; then
+            sed -i -E 's|^#?GRUB_TIMEOUT=.*|GRUB_TIMEOUT=0|' "$TARGET_MOUNT/etc/default/grub"
+            if grep -qE '^#?GRUB_TIMEOUT_STYLE=' "$TARGET_MOUNT/etc/default/grub"; then
+                sed -i -E 's|^#?GRUB_TIMEOUT_STYLE=.*|GRUB_TIMEOUT_STYLE=hidden|' "$TARGET_MOUNT/etc/default/grub"
+            else
+                echo 'GRUB_TIMEOUT_STYLE=hidden' >> "$TARGET_MOUNT/etc/default/grub"
+            fi
+        else
+            sed -i -E 's|^#?GRUB_TIMEOUT=.*|GRUB_TIMEOUT=3|' "$TARGET_MOUNT/etc/default/grub"
+            if grep -qE '^#?GRUB_TIMEOUT_STYLE=' "$TARGET_MOUNT/etc/default/grub"; then
+                sed -i -E 's|^#?GRUB_TIMEOUT_STYLE=.*|GRUB_TIMEOUT_STYLE=menu|' "$TARGET_MOUNT/etc/default/grub"
+            else
+                echo 'GRUB_TIMEOUT_STYLE=menu' >> "$TARGET_MOUNT/etc/default/grub"
+            fi
+        fi
+        arch-chroot "$TARGET_MOUNT" grub-mkconfig -o /boot/grub/grub.cfg
         ;;
     limine)
         mkdir -p "$TARGET_MOUNT/boot/EFI/BOOT"
         cp "$TARGET_MOUNT/usr/share/limine/BOOTX64.EFI" "$TARGET_MOUNT/boot/EFI/BOOT/"
+        # limine.conf 僅建立單一 VelOS 啟動項（無其它系統或 Portable 模式皆設為 0）
         cat << LIMINEEOF > "$TARGET_MOUNT/boot/limine.conf"
-timeout: 3
+timeout: 0
 
 /VelOS Linux
     protocol: linux

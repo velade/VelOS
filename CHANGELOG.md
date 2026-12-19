@@ -9,6 +9,7 @@
 ## [Unreleased]（下一版本累積更新）
 
 ### ✨ 功能與體驗調整
+- **安裝後開機選單智慧隱藏（`timeout=0`）**：`03-system-config.sh` 在 Portable 模式（`usb_ventoy` / `vtoy_image`）無條件隱藏引導選單；本機／OEM 模式則僅在引導程式實際管理其它作業系統啟動項時顯示選單（`timeout=3`），單系統或作為二級引導時自動隱藏（`systemd-boot`、`grub` 與 `limine` 皆支援）。
 - **桌面製作工具（Portable Creator）新增本機 ISO 版本比對與 Ventoy 啟動項去重**：
   - `tools/portable-creator/app.py` 改為先向 GitHub 查詢最新 Release 版本並與本機 `velos*.iso` 進行版本號比對：線上版較新時自動重新下載；本機版本等於或高於線上版（如自行打包尚未發布的版本）時直接使用本機映像；離線無法查詢 GitHub 時則回落使用本機映像。
   - 強化 `tools/portable-creator/app.py` 與 `installer/backend/lib/vhd_helper.py` 的 `ventoy.json` 寫入邏輯：以正規化路徑／檔名比對（忽略大小寫、斜線方向與開頭 `/` 差異），確保隨身碟已有相關項目時不會重複添加 `menu_alias`、`menu_class` 或 `image_list`。
