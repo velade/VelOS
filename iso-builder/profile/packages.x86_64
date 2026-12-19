@@ -34,6 +34,7 @@ arch-install-scripts
 
 # === 極簡 Wayland 圖形環境與 QML 運行時 ===
 cage
+foot
 seatd
 xorg-xwayland
 mesa

@@ -15,6 +15,13 @@ ApplicationWindow {
 
     onClosing: function(close) { if (backend && backend.isLiveMode) close.accepted = false }
 
+    // 隱藏備援終端機快捷鍵（供進階使用者排錯，類似 Windows 安裝程式 Shift+F10）
+    Shortcut {
+        sequences: ["Ctrl+Alt+T", "Shift+F10"]
+        context: Qt.ApplicationShortcut
+        onActivated: if (backend) backend.open_terminal()
+    }
+
     property int currentStep: 0
     property var stepHistory: [0]
     property bool userChangedTimezone: false

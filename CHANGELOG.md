@@ -9,6 +9,10 @@
 ## [Unreleased]（下一版本累積更新）
 
 ### ✨ 功能與體驗調整
+- **Live 歡迎頁新增 OOBE 式 Wi-Fi 連線彈窗、隱藏終端機快捷鍵與取消安裝（重啟／關機）按鈕**：
+  - 網路檢測失敗（含 8 秒寬限期與連續 2 次失敗防誤報機制）且偵測到無線網卡時，自動彈出 OOBE 式 Wi-Fi 連線視窗（不佔用側邊欄；同時於網路錯誤卡片內提供重新開啟按鈕），並補齊 9 國語言 i18n。
+  - 新增 `foot` 至 Live ISO，於 `main.qml` 綁定 `Ctrl+Alt+T` 與 `Shift+F10` 快捷鍵啟動備援終端機（不放 UI 按鈕）。
+  - 於歡迎頁「開始設定」旁新增「重新啟動」與「關機」按鈕（附確認彈窗，僅顯示於第一屏）。
 - **替換 Live ISO 登入提示（`motd`）與主機名稱為 VelOS 品牌**：移除標準 `archiso` 的 Arch Linux 安裝手冊文字提示，改為簡潔的 VelOS Live 資訊，並於 `.zprofile` 啟動圖形介面之前清除 `tty1` 畫面。
 - **Live ISO UEFI 引導切換為 `uefi.grub` 並內建 VelOS 風格 GRUB2 主題**：透過 `gfxterm` 與 `gfxmode="3840x2160,2560x1440,1920x1080,1280x720,auto"` 直接呼叫 UEFI GOP 取得最高原生解析度並以 `gfxpayload=keep` 交接給 Linux `simpledrm`（不影響安裝後目標系統維持 `systemd-boot`）；同步套用輕量版 VelOS GRUB2 主題（`iso-builder/profile/grub/themes/velos/`，388 KB）。
 - **Portable / `.vhd.vtoy` 模式鎖定使用 `systemd-boot`**：因 `vtoyboot` 不支援 `limine` 且 VelOS 僅支援 UEFI，隨身碟與 `.vhd.vtoy` 映像模式在前端（`ModePage.qml` / `PartitionPage.qml`）隱藏引導程式選擇器並強制鎖定 `systemd-boot`，後端（`02-base.sh` / `03-system-config.sh`）同步覆寫保護。

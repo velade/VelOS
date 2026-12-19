@@ -49,6 +49,8 @@ class InstallerBackend(QObject):
     partitionsChanged = Signal()
     networkStatusChanged = Signal()
     mirrorStatusChanged = Signal()
+    wifiNetworksChanged = Signal()
+    wifiConnectFinished = Signal(bool, str)
     optionalComponentsChanged = Signal()
     timezoneDetected = Signal(str)
     progressChanged = Signal(int, str)
@@ -64,6 +66,9 @@ class InstallerBackend(QObject):
         self._recommended_disk_index = 0
         self._network_ok = False
         self._network_state = "testing"
+        self._wifi_networks = []
+        self._wifi_scanning = False
+        self._wifi_connecting = False
         self._arch_mirror_state = "idle"
         self._arch_mirror_desc = ""
         self._aur_mirror_state = "idle"
@@ -1198,6 +1203,139 @@ class InstallerBackend(QObject):
             QGuiApplication.quit()
             return
         subprocess.Popen(["systemctl", "reboot"])
+
+    @Slot()
+    def poweroff_system(self):
+        if os.environ.get("VELOS_TEST_MODE") == "1":
+            QGuiApplication.quit()
+            return
+        subprocess.Popen(["systemctl", "poweroff"])
+
+    @Slot()
+    def open_terminal(self):
+        for cmd in ("foot", "weston-terminal", "alacritty", "kitty", "xterm"):
+            if shutil.which(cmd):
+                try:
+                    subprocess.Popen([cmd], start_new_session=True)
+                    return
+                except Exception:
+                    continue
+
+    @Property(bool, notify=wifiNetworksChanged)
+    def hasWifi(self):
+        try:
+            for p in Path("/sys/class/net").iterdir():
+                if (p / "wireless").is_dir() or (p / "phy80211").is_dir():
+                    return True
+        except Exception:
+            pass
+        try:
+            res = subprocess.run(
+                ["nmcli", "-t", "-f", "TYPE,DEVICE", "dev"],
+                capture_output=True, text=True, timeout=3
+            )
+            return any(line.startswith("wifi:") for line in res.stdout.splitlines())
+        except Exception:
+            return False
+
+    @Property("QVariantList", notify=wifiNetworksChanged)
+    def wifiNetworks(self):
+        return self._wifi_networks
+
+    @Property(bool, notify=wifiNetworksChanged)
+    def wifiScanning(self):
+        return self._wifi_scanning
+
+    @Property(bool, notify=wifiNetworksChanged)
+    def wifiConnecting(self):
+        return self._wifi_connecting
+
+    @Slot()
+    def scan_wifi(self):
+        if self._wifi_scanning:
+            return
+        self._wifi_scanning = True
+        self.wifiNetworksChanged.emit()
+
+        def _worker():
+            nets = {}
+            try:
+                res = subprocess.run(
+                    ["nmcli", "-t", "-f", "ACTIVE,SSID,SIGNAL,SECURITY", "dev", "wifi", "list", "--rescan", "yes"],
+                    capture_output=True, text=True, timeout=15
+                )
+                for raw in res.stdout.splitlines():
+                    # Unescape nmcli terse colons (\:) safely
+                    parts = []
+                    buf = []
+                    esc = False
+                    for ch in raw:
+                        if esc:
+                            buf.append(ch)
+                            esc = False
+                        elif ch == "\\":
+                            esc = True
+                        elif ch == ":":
+                            parts.append("".join(buf))
+                            buf = []
+                        else:
+                            buf.append(ch)
+                    parts.append("".join(buf))
+                    if len(parts) < 4:
+                        continue
+                    active = parts[0].strip().lower() in ("yes", "是", "true", "1")
+                    ssid = parts[1].strip()
+                    if not ssid:
+                        continue
+                    try:
+                        sig = int(parts[2].strip())
+                    except Exception:
+                        sig = 0
+                    sec = parts[3].strip()
+                    prev = nets.get(ssid)
+                    if prev is None or (active and not prev["active"]) or (active == prev["active"] and sig > prev["signal"]):
+                        nets[ssid] = {"ssid": ssid, "signal": sig, "security": sec, "active": active}
+            except Exception:
+                pass
+            self._wifi_networks = sorted(
+                nets.values(),
+                key=lambda x: (0 if x["active"] else 1, -x["signal"], x["ssid"].lower())
+            )
+            self._wifi_scanning = False
+            self.wifiNetworksChanged.emit()
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    @Slot(str, str)
+    def connect_wifi(self, ssid, password):
+        ssid = (ssid or "").strip()
+        if not ssid or self._wifi_connecting:
+            return
+        self._wifi_connecting = True
+        self.wifiNetworksChanged.emit()
+
+        def _worker():
+            ok = False
+            msg = ""
+            try:
+                cmd = ["nmcli", "dev", "wifi", "connect", ssid]
+                if password:
+                    cmd += ["password", password]
+                res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+                if res.returncode == 0:
+                    ok = True
+                    msg = ssid
+                else:
+                    msg = (res.stderr or res.stdout or "連線失敗").strip()
+            except Exception as e:
+                msg = str(e)
+            self._wifi_connecting = False
+            self.wifiNetworksChanged.emit()
+            self.wifiConnectFinished.emit(ok, msg)
+            if ok:
+                self.check_network()
+
+        threading.Thread(target=_worker, daemon=True).start()
 
 def main():
     if "--test" in sys.argv:

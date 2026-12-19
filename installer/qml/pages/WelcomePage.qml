@@ -9,6 +9,12 @@ Item {
     id: welcomePage
 
     property int greetIndex: 0
+    property int netFailCount: 0
+    property bool wifiAutoPrompted: false
+    property string selectedWifiSsid: ""
+    property string selectedWifiSecurity: ""
+    property string wifiErrorText: ""
+    property string pendingPowerAction: "" // "reboot" | "poweroff"
     readonly property var greetTitles: [
         "歡迎安裝 VelOS",
         "欢迎安装 VelOS",
@@ -26,6 +32,49 @@ Item {
         running: !(backend ? backend.networkOk : false)
         repeat: true
         onTriggered: backend.check_network()
+    }
+
+    // 寬限期：避免剛進入安裝精靈時 DHCP/網卡尚未就緒導致誤報並立即彈出 Wi-Fi 視窗
+    Timer {
+        id: wifiGraceTimer
+        interval: 8000
+        running: true
+        repeat: false
+        onTriggered: welcomePage.maybePromptWifi()
+    }
+
+    function maybePromptWifi() {
+        if (!backend) return
+        if (backend.networkOk) {
+            netFailCount = 0
+            wifiAutoPrompted = false
+            if (wifiDialog.opened) wifiDialog.close()
+            return
+        }
+        if (backend.networkState === "error") {
+            netFailCount += 1
+            if (!wifiAutoPrompted && !wifiGraceTimer.running && netFailCount >= 2 && backend.hasWifi) {
+                wifiAutoPrompted = true
+                wifiErrorText = ""
+                wifiDialog.open()
+                backend.scan_wifi()
+            }
+        }
+    }
+
+    Connections {
+        target: backend
+        function onNetworkStatusChanged() {
+            welcomePage.maybePromptWifi()
+        }
+        function onWifiConnectFinished(ok, msg) {
+            if (ok) {
+                welcomePage.wifiErrorText = ""
+                wifiDialog.close()
+            } else {
+                welcomePage.wifiErrorText = I18n.tr(I18n.lang, "wifi_err").replace("%1", msg)
+            }
+        }
     }
 
     // 多語言歡迎標題平滑淡入淡出輪播
@@ -429,6 +478,19 @@ Item {
                     }
 
                     M3Button {
+                        visible: netOptCard.netFailed && backend && backend.hasWifi
+                        text: I18n.tr(I18n.lang, "wifi_btn")
+                        filled: true
+                        implicitHeight: 32
+                        Layout.alignment: Qt.AlignVCenter
+                        onClicked: {
+                            welcomePage.wifiErrorText = ""
+                            wifiDialog.open()
+                            if (backend) backend.scan_wifi()
+                        }
+                    }
+
+                    M3Button {
                         text: I18n.tr(I18n.lang, "btn_recheck")
                         filled: false
                         tonal: true
@@ -487,23 +549,316 @@ Item {
             }
         }
 
-        // 置中「開始設定」主按鈕（雲安裝版須全數測試通過；離線版斷網時仍可直接繼續）
-        M3Button {
-            text: I18n.tr(I18n.lang, "btn_start")
-            filled: true
-            enabled: backend
-                ? (backend.offlineMode || (backend.networkOk
-                    && backend.archMirrorState === "ok"
-                    && backend.aurMirrorState === "ok"
-                    && backend.githubMirrorState === "ok"))
-                : false
-            implicitWidth: 200
-            implicitHeight: 44
+        // 置中「開始設定」主按鈕，並於旁邊提供低調的「重新啟動」與「關機」按鈕（僅限第一屏）
+        RowLayout {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 4
-            onClicked: root.navigateTo("ModePage.qml")
+            spacing: 12
+
+            M3Button {
+                text: I18n.tr(I18n.lang, "btn_start")
+                filled: true
+                enabled: backend
+                    ? (backend.offlineMode || (backend.networkOk
+                        && backend.archMirrorState === "ok"
+                        && backend.aurMirrorState === "ok"
+                        && backend.githubMirrorState === "ok"))
+                    : false
+                implicitWidth: 200
+                implicitHeight: 44
+                onClicked: root.navigateTo("ModePage.qml")
+            }
+
+            M3Button {
+                text: I18n.tr(I18n.lang, "btn_reboot")
+                filled: false
+                tonal: true
+                implicitHeight: 44
+                onClicked: {
+                    welcomePage.pendingPowerAction = "reboot"
+                    powerConfirmDialog.open()
+                }
+            }
+
+            M3Button {
+                text: I18n.tr(I18n.lang, "btn_poweroff")
+                filled: false
+                tonal: true
+                implicitHeight: 44
+                onClicked: {
+                    welcomePage.pendingPowerAction = "poweroff"
+                    powerConfirmDialog.open()
+                }
+            }
         }
 
         Item { Layout.fillHeight: true }
+    }
+
+    // OOBE 式 Wi-Fi 連線彈窗（網路失敗且偵測到無線網卡時自動觸發）
+    Popup {
+        id: wifiDialog
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(520, parent ? parent.width - 64 : 520)
+        height: Math.min(520, parent ? parent.height - 64 : 520)
+        modal: true
+        focus: true
+        closePolicy: Popup.CloseOnEscape
+
+        Overlay.modal: Rectangle {
+            color: "#75000000"
+            radius: 18
+        }
+
+        background: Rectangle {
+            radius: M3Theme.radiusExtraLarge
+            color: M3Theme.surfaceContainer
+            border.width: 1
+            border.color: M3Theme.outlineVariant
+        }
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 24
+            spacing: 12
+
+            RowLayout {
+                Layout.fillWidth: true
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    Text {
+                        text: I18n.tr(I18n.lang, "wifi_title")
+                        color: M3Theme.textOnSurface
+                        font.family: M3Theme.uiFont
+                        font.pixelSize: 20
+                        font.bold: true
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: I18n.tr(I18n.lang, "wifi_desc")
+                        color: M3Theme.textOnSurfaceVariant
+                        font.family: M3Theme.uiFont
+                        font.pixelSize: 12
+                        wrapMode: Text.WordWrap
+                    }
+                }
+                M3Button {
+                    text: I18n.tr(I18n.lang, "wifi_rescan")
+                    filled: false
+                    tonal: true
+                    enabled: backend ? (!backend.wifiScanning && !backend.wifiConnecting) : false
+                    implicitHeight: 34
+                    onClicked: if (backend) backend.scan_wifi()
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                radius: M3Theme.radiusLarge
+                color: M3Theme.surfaceContainerLow
+                border.width: 1
+                border.color: M3Theme.outlineVariant
+                clip: true
+
+                ListView {
+                    id: wifiList
+                    anchors.fill: parent
+                    anchors.margins: 8
+                    spacing: 6
+                    model: backend ? backend.wifiNetworks : []
+                    clip: true
+                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+
+                    delegate: AbstractButton {
+                        id: ssidItem
+                        width: wifiList.width - 6
+                        implicitHeight: 48
+                        property bool isSel: welcomePage.selectedWifiSsid === modelData.ssid
+                        onClicked: {
+                            welcomePage.selectedWifiSsid = modelData.ssid
+                            welcomePage.selectedWifiSecurity = modelData.security || ""
+                            welcomePage.wifiErrorText = ""
+                            wifiPwField.text = ""
+                            if ((modelData.security || "") !== "") {
+                                wifiPwField.forceActiveFocus()
+                            }
+                        }
+                        background: Rectangle {
+                            radius: 12
+                            color: ssidItem.isSel
+                                ? M3Theme.primaryContainer
+                                : (ssidItem.hovered ? M3Theme.surfaceContainerHigh : "transparent")
+                            border.width: ssidItem.isSel ? 1.5 : 0
+                            border.color: M3Theme.primary
+                        }
+                        contentItem: RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 14
+                            anchors.rightMargin: 14
+                            spacing: 10
+                            Text {
+                                text: modelData.security ? "🔒" : "📶"
+                                font.pixelSize: 14
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: modelData.ssid
+                                color: ssidItem.isSel ? M3Theme.textOnPrimaryContainer : M3Theme.textOnSurface
+                                font.family: M3Theme.uiFont
+                                font.pixelSize: 14
+                                font.weight: modelData.active || ssidItem.isSel ? Font.Bold : Font.Normal
+                                elide: Text.ElideRight
+                            }
+                            Text {
+                                text: modelData.active
+                                    ? I18n.tr(I18n.lang, "wifi_connected").replace("%1", "").trim()
+                                    : (modelData.signal + "%")
+                                color: modelData.active ? M3Theme.primary : M3Theme.textOnSurfaceVariant
+                                font.family: M3Theme.uiFont
+                                font.pixelSize: 12
+                            }
+                        }
+                    }
+                }
+
+                Text {
+                    anchors.centerIn: parent
+                    visible: !backend || (backend.wifiNetworks.length === 0)
+                    text: (backend && backend.wifiScanning)
+                        ? I18n.tr(I18n.lang, "wifi_scanning")
+                        : I18n.tr(I18n.lang, "wifi_empty")
+                    color: M3Theme.textOnSurfaceVariant
+                    font.family: M3Theme.uiFont
+                    font.pixelSize: 13
+                }
+            }
+
+            M3TextField {
+                id: wifiPwField
+                visible: welcomePage.selectedWifiSsid !== "" && welcomePage.selectedWifiSecurity !== ""
+                Layout.fillWidth: true
+                placeholderText: I18n.tr(I18n.lang, "wifi_pw_ph") + " (" + welcomePage.selectedWifiSsid + ")"
+                echoMode: TextInput.Password
+                onAccepted: {
+                    if (backend && !backend.wifiConnecting && welcomePage.selectedWifiSsid !== "") {
+                        welcomePage.wifiErrorText = ""
+                        backend.connect_wifi(welcomePage.selectedWifiSsid, text)
+                    }
+                }
+            }
+
+            Text {
+                visible: welcomePage.wifiErrorText !== ""
+                Layout.fillWidth: true
+                text: welcomePage.wifiErrorText
+                color: M3Theme.danger
+                font.family: M3Theme.uiFont
+                font.pixelSize: 12
+                wrapMode: Text.WordWrap
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                M3Button {
+                    text: I18n.tr(I18n.lang, "wifi_skip")
+                    filled: false
+                    tonal: true
+                    onClicked: wifiDialog.close()
+                }
+                Item { Layout.fillWidth: true }
+                M3Button {
+                    text: (backend && backend.wifiConnecting)
+                        ? I18n.tr(I18n.lang, "wifi_connecting")
+                        : I18n.tr(I18n.lang, "wifi_connect")
+                    filled: true
+                    enabled: welcomePage.selectedWifiSsid !== "" && !(backend && backend.wifiConnecting)
+                    onClicked: {
+                        if (backend) {
+                            welcomePage.wifiErrorText = ""
+                            backend.connect_wifi(welcomePage.selectedWifiSsid, wifiPwField.text)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // 取消安裝（重啟／關機）確認彈窗
+    Popup {
+        id: powerConfirmDialog
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: 400
+        modal: true
+        focus: true
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+
+        Overlay.modal: Rectangle {
+            color: "#75000000"
+            radius: 18
+        }
+
+        background: Rectangle {
+            radius: M3Theme.radiusExtraLarge
+            color: M3Theme.surfaceContainer
+            border.width: 1
+            border.color: M3Theme.outlineVariant
+        }
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 24
+            spacing: 14
+
+            Text {
+                text: welcomePage.pendingPowerAction === "reboot"
+                    ? I18n.tr(I18n.lang, "confirm_reboot_t")
+                    : I18n.tr(I18n.lang, "confirm_poweroff_t")
+                color: M3Theme.textOnSurface
+                font.family: M3Theme.uiFont
+                font.pixelSize: 18
+                font.bold: true
+            }
+
+            Text {
+                Layout.fillWidth: true
+                text: welcomePage.pendingPowerAction === "reboot"
+                    ? I18n.tr(I18n.lang, "confirm_reboot_d")
+                    : I18n.tr(I18n.lang, "confirm_poweroff_d")
+                color: M3Theme.textOnSurfaceVariant
+                font.family: M3Theme.uiFont
+                font.pixelSize: 13
+                wrapMode: Text.WordWrap
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Item { Layout.fillWidth: true }
+                M3Button {
+                    text: I18n.tr(I18n.lang, "btn_cancel")
+                    filled: false
+                    tonal: true
+                    onClicked: powerConfirmDialog.close()
+                }
+                M3Button {
+                    text: I18n.tr(I18n.lang, "btn_confirm")
+                    filled: true
+                    onClicked: {
+                        powerConfirmDialog.close()
+                        if (!backend) return
+                        if (welcomePage.pendingPowerAction === "reboot") {
+                            backend.reboot_system()
+                        } else {
+                            backend.poweroff_system()
+                        }
+                    }
+                }
+            }
+        }
     }
 }
