@@ -2,13 +2,13 @@
 # shellcheck disable=SC2034
 
 iso_name="velos"
-iso_label="VELOS_20261219"
+iso_label="VELOS_20261220"
 iso_publisher="VelOS Project"
 iso_application="VelOS Linux Install ISO"
 iso_version="test"
 install_dir="arch"
 bootmodes=('bios.syslinux'
-           'uefi.systemd-boot')
+           'uefi.grub')
 pacman_conf="pacman.conf"
 airootfs_image_type="squashfs"
 airootfs_image_tool_options=('-comp' 'xz' '-Xbcj' 'x86,arm64' '-b' '1M' '-Xdict-size' '1M')

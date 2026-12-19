@@ -9,6 +9,7 @@
 ## [Unreleased]（下一版本累積更新）
 
 ### ✨ 功能與體驗調整
+- **Live ISO UEFI 引導切換為 `uefi.grub` 並內建 VelOS 風格 GRUB2 主題**：透過 `gfxterm` 與 `gfxmode="3840x2160,2560x1440,1920x1080,1280x720,auto"` 直接呼叫 UEFI GOP 取得最高原生解析度並以 `gfxpayload=keep` 交接給 Linux `simpledrm`（不影響安裝後目標系統維持 `systemd-boot`）；同步套用輕量版 VelOS GRUB2 主題（`iso-builder/profile/grub/themes/velos/`，388 KB）。
 - **Portable / `.vhd.vtoy` 模式鎖定使用 `systemd-boot`**：因 `vtoyboot` 不支援 `limine` 且 VelOS 僅支援 UEFI，隨身碟與 `.vhd.vtoy` 映像模式在前端（`ModePage.qml` / `PartitionPage.qml`）隱藏引導程式選擇器並強制鎖定 `systemd-boot`，後端（`02-base.sh` / `03-system-config.sh`）同步覆寫保護。
 - **安裝後開機選單智慧隱藏（`timeout=0`）**：`03-system-config.sh` 在 Portable 模式（`usb_ventoy` / `vtoy_image`）無條件隱藏引導選單；本機／OEM 模式則僅在引導程式實際管理其它作業系統啟動項時顯示選單（`timeout=3`），單系統或作為二級引導時自動隱藏（`systemd-boot`、`grub` 與 `limine` 皆支援）。
 - **桌面製作工具（Portable Creator）新增本機 ISO 版本比對與 Ventoy 啟動項去重**：
