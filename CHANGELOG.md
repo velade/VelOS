@@ -14,7 +14,7 @@
   - 強化 `tools/portable-creator/app.py` 與 `installer/backend/lib/vhd_helper.py` 的 `ventoy.json` 寫入邏輯：以正規化路徑／檔名比對（忽略大小寫、斜線方向與開頭 `/` 差異），確保隨身碟已有相關項目時不會重複添加 `menu_alias`、`menu_class` 或 `image_list`。
 
 ### 🛠️ 問題修復
-- **統一開機選單品牌為 VelOS、移除無效的 `with speech` 項目、並啟用 `console-mode max`**：將 systemd-boot / GRUB / loopback / syslinux 預設項更名為 `VelOS install medium`，移除 `with speech` 項目，並於 `loader.conf` 加入 `console-mode max` 以請求 UEFI GOP 切換至螢幕最高原生解析度。
+- **統一開機選單品牌為 VelOS、移除無效的 `with speech` 項目、並啟用 `console-mode max` + 物理尺寸自適應 HiDPI 縮放**：將 systemd-boot / GRUB / loopback / syslinux 預設項更名為 `VelOS install medium`，移除 `with speech` 項目，於 `loader.conf` 加入 `console-mode max` 以請求 UEFI GOP 切換至最高原生解析度，並於 `.zprofile` 依 EDID 物理尺寸（`≤24"` 等效 1080p、`24–36"` 等效 2K、`36–50"` 等效 4K、`>50"` 等效 8K；無 EDID 時回落解析度分段：4K=`1.5`、5K/6K=`2`、8K=`3`、16K=`6`）自動設定 `QT_SCALE_FACTOR`。
 - **修正安裝模式選擇頁（`ModePage.qml`）在低解析度下第 4 張卡片右側裁切的問題**：改為響應式 `GridLayout`，寬螢幕維持置中 4 欄，窄螢幕自動切換為緊湊 2×2 網格，確保在任何解析度下都能完整顯示。
 - **修正實機（含 NVIDIA RTX 5070 / Blackwell）Live ISO 無法啟動圖形化安裝精靈並卡在開機畫面的問題**：
   - 於 Live ISO 的 systemd-boot、GRUB、loopback 與 syslinux 預設啟動項加入 `modprobe.blacklist=nouveau`（僅影響 Live 環境，目標系統仍會自動偵測 NVIDIA 並安裝 `nvidia-open`），並新增 **Safe Graphics Mode (`nomodeset modprobe.blacklist=nouveau`)** 與 **Legacy NVIDIA (`nouveau`)**（供 GTX 10 系列以前舊 N 卡啟用原生 KMS 解析度）開機選項。
