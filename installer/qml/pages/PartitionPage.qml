@@ -791,9 +791,17 @@ Item {
                         }
                     }
 
-                    // 引導程式
-                    Text { text: I18n.tr(I18n.lang, "boot_label"); color: M3Theme.primary; font.family: M3Theme.uiFont; font.pixelSize: 13; font.weight: Font.DemiBold }
+                    // 引導程式（Portable / .vhd.vtoy 模式為相容 vtoyboot，鎖定使用 systemd-boot）
+                    Text {
+                        visible: root.installConfig.installMode !== "usb_ventoy" && root.installConfig.installMode !== "vtoy_image"
+                        text: I18n.tr(I18n.lang, "boot_label")
+                        color: M3Theme.primary
+                        font.family: M3Theme.uiFont
+                        font.pixelSize: 13
+                        font.weight: Font.DemiBold
+                    }
                     RowLayout {
+                        visible: root.installConfig.installMode !== "usb_ventoy" && root.installConfig.installMode !== "vtoy_image"
                         Layout.fillWidth: true
                         spacing: 12
                         M3OptionCard {

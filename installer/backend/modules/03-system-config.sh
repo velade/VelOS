@@ -9,6 +9,10 @@ HOSTNAME=$(jq -r '.hostname // "velos"' "$CONFIG_FILE")
 USERNAME=$(jq -r '.username // ""' "$CONFIG_FILE")
 PASSWORD=$(jq -r '.password // ""' "$CONFIG_FILE")
 BOOTLOADER=$(jq -r '.bootloader // "systemd-boot"' "$CONFIG_FILE")
+# vtoyboot 與純 UEFI Portable/VHD 鎖定使用 systemd-boot（不支援 limine 且不需 GRUB）
+if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; then
+    BOOTLOADER="systemd-boot"
+fi
 FS_TYPE=$(jq -r '.filesystem // "btrfs"' "$CONFIG_FILE")
 if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; then
     GPU_VENDORS="amd intel nvidia"

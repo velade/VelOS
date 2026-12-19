@@ -98,6 +98,9 @@ Item {
 
                     onClicked: {
                         root.installConfig.installMode = modelData.mode
+                        if (modelData.mode === "usb_ventoy" || modelData.mode === "vtoy_image") {
+                            root.installConfig.bootloader = "systemd-boot"
+                        }
                         root.navigateTo("PartitionPage.qml")
                     }
 

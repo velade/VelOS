@@ -4,6 +4,11 @@ source "$INSTALLER_DIR/backend/lib/hardware.sh"
 
 BOOTLOADER=$(jq -r '.bootloader // "systemd-boot"' "$CONFIG_FILE")
 INSTALL_MODE=$(jq -r '.install_mode // "local"' "$CONFIG_FILE")
+# vtoyboot 與純 UEFI Portable/VHD 鎖定使用 systemd-boot（不支援 limine 且不需 GRUB）
+if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; then
+    BOOTLOADER="systemd-boot"
+fi
+INSTALL_MODE=$(jq -r '.install_mode // "local"' "$CONFIG_FILE")
 CPU_VENDOR=$(detect_cpu_vendor)
 if [[ "$INSTALL_MODE" == "usb_ventoy" || "$INSTALL_MODE" == "vtoy_image" ]]; then
     GPU_VENDORS="amd intel nvidia"
