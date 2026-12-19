@@ -9,6 +9,9 @@
 ## [Unreleased]（下一版本累積更新）
 
 ### 🛠️ 問題修復
+- **修正實機（含 NVIDIA RTX 5070 / Blackwell）Live ISO 無法啟動圖形化安裝精靈並卡在開機畫面的問題**：
+  - 於 Live ISO 的 systemd-boot、GRUB、loopback 與 syslinux 預設啟動項加入 `modprobe.blacklist=nouveau`（僅影響 Live 環境，目標系統仍會自動偵測 NVIDIA 並安裝 `nvidia-open`），並新增 **Safe Graphics Mode (`nomodeset modprobe.blacklist=nouveau`)** 開機選項。
+  - 重構 `iso-builder/profile/airootfs/root/.zprofile`：偵測到 `nomodeset`、未載入專有 `nvidia` 驅動的 NVIDIA 顯示卡，或僅有通用幀緩衝（`simpledrm` / `efifb` / `vesafb`）時，直接啟用安全軟體渲染（`WLR_RENDERER=pixman`、`WLR_DRM_NO_MODIFIERS=1`、`LIBGL_ALWAYS_SOFTWARE=1`、`QT_QUICK_BACKEND=software`）；硬體渲染失敗時自動回落至軟體渲染；移除盲目的無限重啟迴圈，若雙模式皆失敗則於 `tty1` 輸出 `/tmp/velos-gui.log` 最後 25 行並退回可用的 root Shell。
 - **修正分區管理員暗化遮罩僅覆蓋右側內容區的問題**：將 `PartitionManagerDialog.qml` 掛載至 `Overlay.overlay`（`radius: 18`、統一遮罩色 `#75000000`），使其覆蓋整個視窗。
 
 ---
