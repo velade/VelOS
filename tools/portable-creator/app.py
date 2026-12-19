@@ -136,6 +136,27 @@ def _append_vhd_footer(raw_path: Path, size_gb: int):
         f.write(footer)
 
 
+def _norm_vtoy_path(p: str) -> str:
+    return "/" + str(p or "").replace("\\", "/").strip().lstrip("/").lower()
+
+
+def _norm_vtoy_name(k: str) -> str:
+    return Path(str(k or "").replace("\\", "/").strip()).name.lower()
+
+
+def _parse_velos_version(text: str) -> tuple[int, ...] | None:
+    """Parse VelOS release/ISO version (e.g. v2026.12.19-0652) into a comparable tuple."""
+    if not text:
+        return None
+    m = re.search(r"(\d{4})\.(\d{1,2})\.(\d{1,2})(?:[-._](\d{1,6}))?", text)
+    if m:
+        return tuple(int(g) if g is not None else 0 for g in m.groups())
+    m = re.search(r"\bv?(\d+)\.(\d+)(?:\.(\d+))?(?:[-._](\d+))?\b", text)
+    if m:
+        return tuple(int(g) if g is not None else 0 for g in m.groups())
+    return None
+
+
 def _setup_ventoy_config(
     mnt_dir: Path,
     lang: str = "zh_TW",
@@ -198,10 +219,30 @@ def _setup_ventoy_config(
     if has_arch:
         ordered_items.append((arch_rel, loc["arch_alias"], "archcraft"))
 
-    managed_rels = {rel for rel, _, _ in ordered_items}
-    managed_names = {Path(rel).name for rel, _, _ in ordered_items}
-    old_aliases = [e for e in cfg.get("menu_alias", []) if e.get("image") not in managed_rels]
-    old_classes = [e for e in cfg.get("menu_class", []) if e.get("key") not in managed_names]
+    managed_rels_norm = {_norm_vtoy_path(rel) for rel, _, _ in ordered_items}
+    managed_names_norm = {_norm_vtoy_name(Path(rel).name) for rel, _, _ in ordered_items}
+
+    old_aliases = []
+    seen_alias = set()
+    for e in cfg.get("menu_alias", []):
+        if not isinstance(e, dict):
+            continue
+        norm_img = _norm_vtoy_path(e.get("image", ""))
+        if norm_img in managed_rels_norm or norm_img in seen_alias:
+            continue
+        seen_alias.add(norm_img)
+        old_aliases.append(e)
+
+    old_classes = []
+    seen_class = set()
+    for e in cfg.get("menu_class", []):
+        if not isinstance(e, dict):
+            continue
+        norm_key = _norm_vtoy_name(e.get("key", ""))
+        if norm_key in managed_names_norm or norm_key in seen_class:
+            continue
+        seen_class.add(norm_key)
+        old_classes.append(e)
 
     if preserve_existing:
         # Put VelOS Portable first if selected; append other newly selected items while preserving user entries
@@ -210,16 +251,32 @@ def _setup_ventoy_config(
         cfg["menu_alias"] = new_head + old_aliases + new_tail
         cfg["menu_class"] = old_classes + [{"key": Path(rel).name, "class": cls} for rel, _, cls in ordered_items]
         if isinstance(cfg.get("image_list"), list):
-            existing_imgs = list(cfg["image_list"])
+            existing_imgs = []
+            seen_imgs = set()
+            for x in cfg["image_list"]:
+                norm_x = _norm_vtoy_path(x)
+                if norm_x in seen_imgs:
+                    continue
+                seen_imgs.add(norm_x)
+                existing_imgs.append(x)
             for rel, _, _ in ordered_items:
-                if rel not in existing_imgs:
+                norm_rel = _norm_vtoy_path(rel)
+                if norm_rel not in seen_imgs:
+                    seen_imgs.add(norm_rel)
                     if rel == portable_rel:
                         existing_imgs.insert(0, rel)
                     else:
                         existing_imgs.append(rel)
             cfg["image_list"] = existing_imgs
     else:
-        old_imgs = [x for x in cfg.get("image_list", []) if x not in managed_rels]
+        old_imgs = []
+        seen_imgs = set(managed_rels_norm)
+        for x in cfg.get("image_list", []):
+            norm_x = _norm_vtoy_path(x)
+            if norm_x in seen_imgs:
+                continue
+            seen_imgs.add(norm_x)
+            old_imgs.append(x)
         cfg["menu_alias"] = [{"image": rel, "alias": al} for rel, al, _ in ordered_items] + old_aliases
         cfg["menu_class"] = [{"key": Path(rel).name, "class": cls} for rel, _, cls in ordered_items] + old_classes
         cfg["image_list"] = [rel for rel, _, _ in ordered_items] + old_imgs
@@ -524,39 +581,77 @@ class LauncherBackend(QObject):
         return done
 
     @staticmethod
-    def _find_local_iso(prefix: str) -> Path | None:
+    def _find_local_isos(prefix: str) -> list[Path]:
+        found: list[Path] = []
+        seen: set[Path] = set()
         for search_dir in (APP_DIR, APP_DIR.parent, Path.cwd()):
             if not search_dir.is_dir():
                 continue
-            matches = sorted(
-                (
-                    p for p in search_dir.iterdir()
-                    if p.is_file()
+            for p in search_dir.iterdir():
+                try:
+                    rp = p.resolve()
+                except Exception:
+                    rp = p
+                if (
+                    rp not in seen
+                    and p.is_file()
                     and p.name.lower().startswith(prefix)
                     and p.name.lower().endswith(".iso")
                     and p.stat().st_size > 100 * 1000 * 1000
-                ),
-                key=lambda p: p.name,
-                reverse=True,
-            )
-            if matches:
-                return matches[0]
-        return None
+                ):
+                    seen.add(rp)
+                    found.append(p)
+        return found
+
+    @classmethod
+    def _find_local_iso(cls, prefix: str) -> Path | None:
+        matches = sorted(cls._find_local_isos(prefix), key=lambda p: p.name, reverse=True)
+        return matches[0] if matches else None
+
+    @classmethod
+    def _find_best_local_velos_iso(cls) -> tuple[Path | None, tuple[int, ...] | None]:
+        candidates = cls._find_local_isos("velos")
+        if not candidates:
+            return None, None
+        candidates.sort(
+            key=lambda p: (
+                1 if _parse_velos_version(p.name) is not None else 0,
+                _parse_velos_version(p.name) or (),
+                p.name.lower(),
+            ),
+            reverse=True,
+        )
+        best = candidates[0]
+        return best, _parse_velos_version(best.name)
 
     def _download_velos_iso(self) -> Path:
-        local_iso = self._find_local_iso("velos")
-        if local_iso:
-            self.downloadProgress.emit(1.0, f"已自動識別本機映像：{local_iso.name}")
-            return local_iso
+        local_iso, local_ver = self._find_best_local_velos_iso()
 
         self.taskStatus.emit(True, "正在從 GitHub 取得最新 VelOS Release 資訊...")
-        req = urllib.request.Request(VELOS_RELEASE_API, headers={"User-Agent": "VelOS-Desktop-Launcher"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            rel = json.loads(resp.read().decode("utf-8"))
+        try:
+            req = urllib.request.Request(VELOS_RELEASE_API, headers={"User-Agent": "VelOS-Desktop-Launcher"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                rel = json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            if local_iso:
+                self.downloadProgress.emit(1.0, f"無法連線至 GitHub，改用本機映像：{local_iso.name}")
+                return local_iso
+            raise
 
         tag = rel.get("tag_name") or "latest"
+        remote_ver = _parse_velos_version(tag)
         assets = rel.get("assets", [])
         cached_iso = APP_DIR / f"velos-{tag}.iso"
+
+        # 若本機 ISO 版本號 >= 線上最新版（如自行打包尚未發布的版本），直接使用本機映像
+        if local_iso and local_ver is not None and remote_ver is not None:
+            if local_ver > remote_ver:
+                self.downloadProgress.emit(1.0, f"已使用較新本機映像：{local_iso.name}（高於線上 {tag}）")
+                return local_iso
+            if local_ver == remote_ver:
+                self.downloadProgress.emit(1.0, f"本機映像已是最新版本：{local_iso.name}")
+                return local_iso
+            self.taskStatus.emit(True, f"偵測到線上新版本 {tag}（本機為 {local_iso.name}），準備重新下載...")
 
         iso_asset = next((a for a in assets if a["name"].endswith(".iso")), None)
         split_assets = sorted(

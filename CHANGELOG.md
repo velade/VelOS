@@ -8,6 +8,11 @@
 
 ## [Unreleased]（下一版本累積更新）
 
+### ✨ 功能與體驗調整
+- **桌面製作工具（Portable Creator）新增本機 ISO 版本比對與 Ventoy 啟動項去重**：
+  - `tools/portable-creator/app.py` 改為先向 GitHub 查詢最新 Release 版本並與本機 `velos*.iso` 進行版本號比對：線上版較新時自動重新下載；本機版本等於或高於線上版（如自行打包尚未發布的版本）時直接使用本機映像；離線無法查詢 GitHub 時則回落使用本機映像。
+  - 強化 `tools/portable-creator/app.py` 與 `installer/backend/lib/vhd_helper.py` 的 `ventoy.json` 寫入邏輯：以正規化路徑／檔名比對（忽略大小寫、斜線方向與開頭 `/` 差異），確保隨身碟已有相關項目時不會重複添加 `menu_alias`、`menu_class` 或 `image_list`。
+
 ### 🛠️ 問題修復
 - **修正實機（含 NVIDIA RTX 5070 / Blackwell）Live ISO 無法啟動圖形化安裝精靈並卡在開機畫面的問題**：
   - 於 Live ISO 的 systemd-boot、GRUB、loopback 與 syslinux 預設啟動項加入 `modprobe.blacklist=nouveau`（僅影響 Live 環境，目標系統仍會自動偵測 NVIDIA 並安裝 `nvidia-open`），並新增 **Safe Graphics Mode (`nomodeset modprobe.blacklist=nouveau`)** 與 **Legacy NVIDIA (`nouveau`)**（供 GTX 10 系列以前舊 N 卡啟用原生 KMS 解析度）開機選項。

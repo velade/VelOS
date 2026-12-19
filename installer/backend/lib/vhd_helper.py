@@ -194,10 +194,45 @@ def setup_ventoy(ventoy_dir_str, vtoy_lang, image_rel_path, install_sys=True, co
         if copy_arch:
             ordered_items.append((arch_rel_path, texts["arch_alias"]))
 
-        managed_rels = {rel for rel, _ in ordered_items}
-        other_aliases = [a for a in aliases if a.get("image") not in managed_rels]
-        other_classes = [c for c in classes if c.get("key") not in {Path(r).name for r in managed_rels}]
-        other_imgs = [x for x in img_list if x not in managed_rels]
+        def _norm_path(p):
+            return "/" + str(p or "").replace("\\", "/").strip().lstrip("/").lower()
+
+        def _norm_name(k):
+            return Path(str(k or "").replace("\\", "/").strip()).name.lower()
+
+        managed_rels_norm = {_norm_path(rel) for rel, _ in ordered_items}
+        managed_names_norm = {_norm_name(Path(r).name) for r, _ in ordered_items}
+
+        other_aliases = []
+        seen_alias = set()
+        for a in aliases:
+            if not isinstance(a, dict):
+                continue
+            nk = _norm_path(a.get("image", ""))
+            if nk in managed_rels_norm or nk in seen_alias:
+                continue
+            seen_alias.add(nk)
+            other_aliases.append(a)
+
+        other_classes = []
+        seen_class = set()
+        for c in classes:
+            if not isinstance(c, dict):
+                continue
+            nk = _norm_name(c.get("key", ""))
+            if nk in managed_names_norm or nk in seen_class:
+                continue
+            seen_class.add(nk)
+            other_classes.append(c)
+
+        other_imgs = []
+        seen_imgs = set(managed_rels_norm)
+        for x in img_list:
+            nx = _norm_path(x)
+            if nx in seen_imgs:
+                continue
+            seen_imgs.add(nx)
+            other_imgs.append(x)
 
         cfg["menu_alias"] = [{"image": rel, "alias": al} for rel, al in ordered_items] + other_aliases
         cfg["menu_class"] = [
