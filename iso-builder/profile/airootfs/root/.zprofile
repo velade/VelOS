@@ -40,9 +40,10 @@ if [[ -z $DISPLAY && -z $WAYLAND_DISPLAY && $(tty) == /dev/tty1 ]]; then
         use_sw=1
     fi
 
-    # NVIDIA GPUs (especially RTX 50-series / Blackwell) without the proprietary
-    # nvidia module loaded should go straight to safe software rendering on the Live ISO.
-    if [[ $use_sw -eq 0 && ! -d /sys/module/nvidia ]]; then
+    # NVIDIA GPUs (especially RTX 50-series / Blackwell) without either the proprietary
+    # nvidia module or an explicitly enabled nouveau module should go straight to safe
+    # software rendering on the Live ISO.
+    if [[ $use_sw -eq 0 && ! -d /sys/module/nvidia && ! -d /sys/module/nouveau ]]; then
         for vendor_file in /sys/bus/pci/devices/*/vendor(N); do
             if [[ "$(cat "$vendor_file" 2>/dev/null)" == "0x10de" ]]; then
                 use_sw=1
