@@ -28,7 +28,7 @@ terminal-border: "0"
     width = 64%
     align = "left"
     id = "__timeout__"
-    text = "%d 秒後啟動所選項目 / Booting selected entry in %d seconds..."
+    text = "即將自動啟動 / Booting in %d s..."
     color = "#5A6582"
     font = "VelOS Sans 26"
 }
