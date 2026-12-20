@@ -8,6 +8,10 @@
 
 ## [Unreleased]（下一版本累積更新）
 
+---
+
+## [v2026.12.20-0920] - 2026-12-20
+
 ### ✨ 功能與體驗調整
 - **統一全介面字體為 PingFang TC/SC**：
   - `M3Theme.qml` 將 `uiFont` 設為 `PingFang TC, PingFang SC, Noto Sans CJK TC, sans-serif`。
