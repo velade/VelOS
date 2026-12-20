@@ -43,19 +43,41 @@ Item {
         onTriggered: welcomePage.maybePromptWifi()
     }
 
+    function getFailedNetworkStageLabel() {
+        if (!backend) return ""
+        var list = []
+        if (backend.networkState === "error") list.push(I18n.tr(I18n.lang, "net_err_title"))
+        if (backend.archMirrorState === "error") list.push(I18n.tr(I18n.lang, "mirror_name_arch"))
+        if (backend.aurMirrorState === "error") list.push(I18n.tr(I18n.lang, "mirror_name_aur"))
+        if (backend.githubMirrorState === "error") list.push(I18n.tr(I18n.lang, "mirror_name_gh"))
+        return list.join(" / ")
+    }
+
     function maybePromptWifi() {
         if (!backend) return
-        if (backend.networkOk) {
+        var allOk = backend.networkOk
+            && backend.archMirrorState === "ok"
+            && backend.aurMirrorState === "ok"
+            && backend.githubMirrorState === "ok"
+        if (allOk) {
             netFailCount = 0
             wifiAutoPrompted = false
+            wifiErrorText = ""
             if (wifiDialog.opened) wifiDialog.close()
             return
         }
-        if (backend.networkState === "error") {
+        var anyTesting = backend.networkState === "testing"
+            || backend.archMirrorState === "testing"
+            || backend.aurMirrorState === "testing"
+            || backend.githubMirrorState === "testing"
+        if (anyTesting) return
+
+        var failedLabel = getFailedNetworkStageLabel()
+        if (failedLabel !== "") {
             netFailCount += 1
-            if (!wifiAutoPrompted && !wifiGraceTimer.running && netFailCount >= 2 && backend.hasWifi) {
+            if (!wifiAutoPrompted && !wifiGraceTimer.running && netFailCount >= 1 && backend.hasWifi) {
                 wifiAutoPrompted = true
-                wifiErrorText = ""
+                wifiErrorText = I18n.tr(I18n.lang, "wifi_switch_hint").replace("%1", failedLabel)
                 wifiDialog.open()
                 backend.scan_wifi()
             }
@@ -67,9 +89,15 @@ Item {
         function onNetworkStatusChanged() {
             welcomePage.maybePromptWifi()
         }
+        function onMirrorStatusChanged() {
+            welcomePage.maybePromptWifi()
+        }
         function onWifiConnectFinished(ok, msg) {
             if (ok) {
+                // 連線成功後重啟完整網路與鏡像站測速，若任一環節失敗將重新彈窗提示更換網路
                 welcomePage.wifiErrorText = ""
+                welcomePage.wifiAutoPrompted = false
+                welcomePage.netFailCount = 0
                 wifiDialog.close()
             } else {
                 welcomePage.wifiErrorText = I18n.tr(I18n.lang, "wifi_err").replace("%1", msg)
@@ -478,13 +506,14 @@ Item {
                     }
 
                     M3Button {
-                        visible: netOptCard.netFailed && backend && backend.hasWifi
+                        visible: netOptCard.hasError && backend && backend.hasWifi
                         text: I18n.tr(I18n.lang, "wifi_btn")
                         filled: true
                         implicitHeight: 32
                         Layout.alignment: Qt.AlignVCenter
                         onClicked: {
-                            welcomePage.wifiErrorText = ""
+                            var fl = welcomePage.getFailedNetworkStageLabel()
+                            welcomePage.wifiErrorText = fl !== "" ? I18n.tr(I18n.lang, "wifi_switch_hint").replace("%1", fl) : ""
                             wifiDialog.open()
                             if (backend) backend.scan_wifi()
                         }
@@ -549,11 +578,11 @@ Item {
             }
         }
 
-        // 置中「開始設定」主按鈕，並於旁邊提供低調的「重新啟動」與「關機」按鈕（僅限第一屏）
+        // 置中「開始設定」與同尺寸「取消安裝」（重新啟動）按鈕（僅限第一屏）
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 4
-            spacing: 12
+            spacing: 14
 
             M3Button {
                 text: I18n.tr(I18n.lang, "btn_start")
@@ -570,23 +599,13 @@ Item {
             }
 
             M3Button {
-                text: I18n.tr(I18n.lang, "btn_reboot")
+                text: I18n.tr(I18n.lang, "btn_cancel_install")
                 filled: false
                 tonal: true
+                implicitWidth: 200
                 implicitHeight: 44
                 onClicked: {
                     welcomePage.pendingPowerAction = "reboot"
-                    powerConfirmDialog.open()
-                }
-            }
-
-            M3Button {
-                text: I18n.tr(I18n.lang, "btn_poweroff")
-                filled: false
-                tonal: true
-                implicitHeight: 44
-                onClicked: {
-                    welcomePage.pendingPowerAction = "poweroff"
                     powerConfirmDialog.open()
                 }
             }
