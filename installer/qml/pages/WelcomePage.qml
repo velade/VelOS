@@ -621,6 +621,7 @@ Item {
         anchors.centerIn: parent
         width: Math.min(520, parent ? parent.width - 64 : 520)
         height: Math.min(520, parent ? parent.height - 64 : 520)
+        padding: 0
         modal: true
         focus: true
         closePolicy: Popup.CloseOnEscape
@@ -811,7 +812,8 @@ Item {
         id: powerConfirmDialog
         parent: Overlay.overlay
         anchors.centerIn: parent
-        width: 400
+        width: 420
+        padding: 24
         modal: true
         focus: true
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
@@ -828,9 +830,7 @@ Item {
             border.color: M3Theme.outlineVariant
         }
 
-        ColumnLayout {
-            anchors.fill: parent
-            anchors.margins: 24
+        contentItem: ColumnLayout {
             spacing: 14
 
             Text {
@@ -856,6 +856,7 @@ Item {
 
             RowLayout {
                 Layout.fillWidth: true
+                Layout.topMargin: 4
                 spacing: 10
                 Item { Layout.fillWidth: true }
                 M3Button {

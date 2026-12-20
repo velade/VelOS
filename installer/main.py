@@ -51,6 +51,8 @@ class InstallerBackend(QObject):
     mirrorStatusChanged = Signal()
     wifiNetworksChanged = Signal()
     wifiConnectFinished = Signal(bool, str)
+    bluetoothDevicesChanged = Signal()
+    bluetoothActionFinished = Signal(bool, str)
     optionalComponentsChanged = Signal()
     timezoneDetected = Signal(str)
     progressChanged = Signal(int, str)
@@ -69,6 +71,9 @@ class InstallerBackend(QObject):
         self._wifi_networks = []
         self._wifi_scanning = False
         self._wifi_connecting = False
+        self._bt_devices = []
+        self._bt_scanning = False
+        self._bt_busy = False
         self._arch_mirror_state = "idle"
         self._arch_mirror_desc = ""
         self._aur_mirror_state = "idle"
@@ -1334,6 +1339,100 @@ class InstallerBackend(QObject):
             self.wifiConnectFinished.emit(ok, msg)
             if ok:
                 self.check_network()
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    @Property(bool, notify=bluetoothDevicesChanged)
+    def hasBluetooth(self):
+        try:
+            bt_dir = Path("/sys/class/bluetooth")
+            if bt_dir.is_dir() and any(p.name.startswith("hci") for p in bt_dir.iterdir()):
+                return True
+        except Exception:
+            pass
+        return False
+
+    @Property("QVariantList", notify=bluetoothDevicesChanged)
+    def bluetoothDevices(self):
+        return self._bt_devices
+
+    @Property(bool, notify=bluetoothDevicesChanged)
+    def bluetoothScanning(self):
+        return self._bt_scanning
+
+    @Property(bool, notify=bluetoothDevicesChanged)
+    def bluetoothBusy(self):
+        return self._bt_busy
+
+    @Slot()
+    def scan_bluetooth(self):
+        if self._bt_scanning:
+            return
+        self._bt_scanning = True
+        self.bluetoothDevicesChanged.emit()
+
+        def _worker():
+            devices = {}
+            try:
+                subprocess.run(["bluetoothctl", "power", "on"], capture_output=True, text=True, timeout=5)
+                subprocess.run(["bluetoothctl", "--timeout", "6", "scan", "on"], capture_output=True, text=True, timeout=10)
+                res_all = subprocess.run(["bluetoothctl", "devices"], capture_output=True, text=True, timeout=5)
+                res_conn = subprocess.run(["bluetoothctl", "devices", "Connected"], capture_output=True, text=True, timeout=5)
+                res_pair = subprocess.run(["bluetoothctl", "devices", "Paired"], capture_output=True, text=True, timeout=5)
+                conn_macs = {ln.split()[1] for ln in res_conn.stdout.splitlines() if ln.startswith("Device ") and len(ln.split()) >= 2}
+                pair_macs = {ln.split()[1] for ln in res_pair.stdout.splitlines() if ln.startswith("Device ") and len(ln.split()) >= 2}
+                for ln in res_all.stdout.splitlines():
+                    if not ln.startswith("Device "):
+                        continue
+                    parts = ln.split(None, 2)
+                    if len(parts) < 3:
+                        continue
+                    mac, name = parts[1].strip(), parts[2].strip()
+                    devices[mac] = {
+                        "mac": mac,
+                        "name": name,
+                        "connected": mac in conn_macs,
+                        "paired": mac in pair_macs,
+                    }
+            except Exception:
+                pass
+            self._bt_devices = sorted(
+                devices.values(),
+                key=lambda x: (0 if x["connected"] else (1 if x["paired"] else 2), x["name"].lower())
+            )
+            self._bt_scanning = False
+            self.bluetoothDevicesChanged.emit()
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    @Slot(str)
+    def connect_bluetooth(self, mac):
+        mac = (mac or "").strip()
+        if not mac or self._bt_busy:
+            return
+        self._bt_busy = True
+        self.bluetoothDevicesChanged.emit()
+
+        def _worker():
+            ok = False
+            msg = ""
+            try:
+                subprocess.run(["bluetoothctl", "power", "on"], capture_output=True, text=True, timeout=5)
+                subprocess.run(["bluetoothctl", "pair", mac], capture_output=True, text=True, timeout=15)
+                subprocess.run(["bluetoothctl", "trust", mac], capture_output=True, text=True, timeout=5)
+                res = subprocess.run(["bluetoothctl", "connect", mac], capture_output=True, text=True, timeout=15)
+                if res.returncode == 0 or "Connection successful" in (res.stdout or ""):
+                    ok = True
+                    msg = mac
+                else:
+                    msg = (res.stderr or res.stdout or "配對或連線失敗").strip()
+            except Exception as e:
+                msg = str(e)
+            self._bt_busy = False
+            self.bluetoothDevicesChanged.emit()
+            self.bluetoothActionFinished.emit(ok, msg)
+            if ok:
+                self.scan_bluetooth()
 
         threading.Thread(target=_worker, daemon=True).start()
 

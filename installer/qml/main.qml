@@ -25,6 +25,7 @@ ApplicationWindow {
     property int currentStep: 0
     property var stepHistory: [0]
     property bool userChangedTimezone: false
+    property string btErrorText: ""
 
     QtObject {
         id: cfgObj
@@ -320,6 +321,34 @@ ApplicationWindow {
                 Item { Layout.fillHeight: true }
 
                 AbstractButton {
+                    id: btBtn
+                    visible: backend ? backend.hasBluetooth : false
+                    Layout.fillWidth: true
+                    implicitHeight: 40
+                    onClicked: {
+                        btErrorText = ""
+                        btDialog.open()
+                        if (backend) backend.scan_bluetooth()
+                    }
+                    background: Rectangle {
+                        radius: 20
+                        color: btBtn.hovered ? M3Theme.surfaceContainerHigh : M3Theme.surfaceContainerLow
+                        border.color: M3Theme.outlineVariant
+                    }
+                    contentItem: RowLayout {
+                        anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14; spacing: 8
+                        Text { text: "ᛒ"; color: M3Theme.primary; font.pixelSize: 15; font.bold: true }
+                        Text {
+                            text: I18n.tr(I18n.lang, "bt_btn")
+                            color: M3Theme.textOnSurface; font.family: M3Theme.uiFont; font.pixelSize: 13; font.weight: Font.DemiBold
+                        }
+                        Item { Layout.fillWidth: true }
+                    }
+                }
+
+                Item { visible: backend ? backend.hasBluetooth : false; height: 4 }
+
+                AbstractButton {
                     id: themeBtn
                     Layout.fillWidth: true
                     implicitHeight: 40
@@ -386,6 +415,180 @@ ApplicationWindow {
                 }
                 popExit: Transition {
                     NumberAnimation { property: "opacity"; from: 1.0; to: 0.0; duration: 50; easing.type: Easing.Linear }
+                }
+            }
+        }
+    }
+
+    Connections {
+        target: backend
+        function onBluetoothActionFinished(ok, msg) {
+            if (ok) {
+                root.btErrorText = ""
+            } else {
+                root.btErrorText = I18n.tr(I18n.lang, "bt_err").replace("%1", msg)
+            }
+        }
+    }
+
+    Popup {
+        id: btDialog
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(500, parent ? parent.width - 64 : 500)
+        height: Math.min(480, parent ? parent.height - 64 : 480)
+        padding: 24
+        modal: true
+        focus: true
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+
+        Overlay.modal: Rectangle {
+            color: "#75000000"
+            radius: 18
+        }
+
+        background: Rectangle {
+            radius: M3Theme.radiusExtraLarge
+            color: M3Theme.surfaceContainer
+            border.width: 1
+            border.color: M3Theme.outlineVariant
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 12
+
+            RowLayout {
+                Layout.fillWidth: true
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    Text {
+                        text: I18n.tr(I18n.lang, "bt_title")
+                        color: M3Theme.textOnSurface
+                        font.family: M3Theme.uiFont
+                        font.pixelSize: 20
+                        font.bold: true
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: I18n.tr(I18n.lang, "bt_desc")
+                        color: M3Theme.textOnSurfaceVariant
+                        font.family: M3Theme.uiFont
+                        font.pixelSize: 12
+                        wrapMode: Text.WordWrap
+                    }
+                }
+                M3Button {
+                    text: I18n.tr(I18n.lang, "bt_scan")
+                    filled: false
+                    tonal: true
+                    enabled: backend ? (!backend.bluetoothScanning && !backend.bluetoothBusy) : false
+                    implicitHeight: 34
+                    onClicked: if (backend) backend.scan_bluetooth()
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                radius: M3Theme.radiusLarge
+                color: M3Theme.surfaceContainerLow
+                border.width: 1
+                border.color: M3Theme.outlineVariant
+                clip: true
+
+                ListView {
+                    id: btList
+                    anchors.fill: parent
+                    anchors.margins: 8
+                    spacing: 6
+                    model: backend ? backend.bluetoothDevices : []
+                    clip: true
+                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+
+                    delegate: Rectangle {
+                        width: btList.width - 6
+                        height: 50
+                        radius: 12
+                        color: M3Theme.surfaceContainer
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 14
+                            anchors.rightMargin: 10
+                            spacing: 10
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 1
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: modelData.name
+                                    color: M3Theme.textOnSurface
+                                    font.family: M3Theme.uiFont
+                                    font.pixelSize: 13
+                                    font.weight: Font.DemiBold
+                                    elide: Text.ElideRight
+                                }
+                                Text {
+                                    text: modelData.mac
+                                    color: M3Theme.textOnSurfaceVariant
+                                    font.family: M3Theme.uiFont
+                                    font.pixelSize: 11
+                                }
+                            }
+                            Text {
+                                visible: modelData.connected || modelData.paired
+                                text: modelData.connected ? I18n.tr(I18n.lang, "bt_connected") : I18n.tr(I18n.lang, "bt_paired")
+                                color: modelData.connected ? M3Theme.primary : M3Theme.textOnSurfaceVariant
+                                font.family: M3Theme.uiFont
+                                font.pixelSize: 11
+                                font.weight: Font.DemiBold
+                            }
+                            M3Button {
+                                visible: !modelData.connected
+                                text: I18n.tr(I18n.lang, "bt_connect")
+                                filled: true
+                                enabled: backend ? !backend.bluetoothBusy : false
+                                implicitHeight: 30
+                                onClicked: {
+                                    root.btErrorText = ""
+                                    if (backend) backend.connect_bluetooth(modelData.mac)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Text {
+                    anchors.centerIn: parent
+                    visible: !backend || (backend.bluetoothDevices.length === 0)
+                    text: (backend && backend.bluetoothScanning)
+                        ? I18n.tr(I18n.lang, "bt_scanning")
+                        : I18n.tr(I18n.lang, "bt_empty")
+                    color: M3Theme.textOnSurfaceVariant
+                    font.family: M3Theme.uiFont
+                    font.pixelSize: 13
+                }
+            }
+
+            Text {
+                visible: root.btErrorText !== ""
+                Layout.fillWidth: true
+                text: root.btErrorText
+                color: M3Theme.danger
+                font.family: M3Theme.uiFont
+                font.pixelSize: 12
+                wrapMode: Text.WordWrap
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Item { Layout.fillWidth: true }
+                M3Button {
+                    text: I18n.tr(I18n.lang, "bt_close")
+                    filled: false
+                    tonal: true
+                    onClicked: btDialog.close()
                 }
             }
         }
