@@ -295,10 +295,10 @@ ApplicationWindow {
                     }
                 }
 
-                // Multi-select Options (3-column Row)
+                // Multi-select Options (1-column full-width stack for clean 9-language fit)
                 GridLayout {
                     Layout.fillWidth: true
-                    columns: 3
+                    columns: 1
                     rowSpacing: 10
                     columnSpacing: 10
                     enabled: !win.busy

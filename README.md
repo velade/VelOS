@@ -195,7 +195,6 @@ VelOS 內建自主設計的圖形化安裝精靈，從開機進入 Live 環境�
   - **建立「安裝 VelOS」選項（預設推薦）**：免虛擬機直接寫入 `/ventoy/Images/ISO/VelOS.iso`，重開機從隨身碟啟動即可進入完整原生安裝精靈（支援本機安裝、OEM 與 Portable 模式）。
   - **將 VelOS-Portable 安裝到隨身碟**：在隨身碟部署 `/ventoy/Images/System/VelOS-Portable.vhd.vtoy`，並自動將「啟動 VelOS Portable」置於 Ventoy 開機選單第一位（若本機缺少 QEMU 會於詢問同意後臨時部署）。
   - **建立／重新建立映像檔**：在自訂路徑建立固定大小的 `.vhd.vtoy` 虛擬映像；若選取已有的 `.vhd.vtoy` 映像檔，將直接啟動安裝精靈進行安裝或維護。
-  - **建立「維護 Arch/VelOS」選項**：自動下載官方最新 `archlinux.iso` 至 `/ventoy/Images/ISO/archlinux.iso`，作為系統救援與維護入口。
 - **智慧 Ventoy 偵測與防呆保護**：
   - 僅列出外接 USB 隨身碟（自動排除本機硬碟），避免誤操作系統碟。
   - **已安裝 Ventoy 的隨身碟絕不格式化**：完整保留原有資料、自訂主題與設定，僅加入本次勾選的開機項目與對應圖標；若偵測到新版 Ventoy 亦會彈窗提供無損升級選項。

@@ -173,7 +173,6 @@ Der **schnellste und einfachste** Weg für VelOS-Installation und Portable-Einsa
   - **„VelOS installieren“-Eintrag (Empfohlen)**: Kopiert `/ventoy/Images/ISO/VelOS.iso` direkt für den nativen VelOS-Installer.
   - **VelOS-Portable auf USB installieren**: Erstellt `/ventoy/Images/System/VelOS-Portable.vhd.vtoy` und setzt „VelOS Portable starten“ an erste Stelle im Ventoy-Menü (lädt QEMU bei Bedarf temporär).
   - **Image erstellen / neu erstellen**: Erzeugt ein `.vhd.vtoy`-Image fester Größe oder startet ein vorhandenes Image direkt im Installer.
-  - **„Arch/VelOS Wartung“-Eintrag**: Lädt automatisch das aktuelle offizielle `archlinux.iso` nach `/ventoy/Images/ISO/archlinux.iso`.
 - **Intelligente Ventoy-Erkennung & Datenschutz**:
   - Zeigt nur externe USB-Laufwerke an.
   - **Bestehende Ventoy-Sticks werden niemals formatiert**: Alle Daten, Themes und Einstellungen bleiben erhalten; nur ausgewählte Einträge und Icons werden ergänzt (inkl. optionalem verlustfreiem Ventoy-Update).

@@ -185,7 +185,6 @@ VelOS の導入・持ち運びを行う**最も手軽で確実な方法**です�
   - **「VelOS インストール」項目を追加（推奨）**：`/ventoy/Images/ISO/VelOS.iso` を書き込み、USB 起動でネイティブインストーラーを利用できます。
   - **VelOS-Portable を USB に導入**：`/ventoy/Images/System/VelOS-Portable.vhd.vtoy` を作成し、「VelOS Portable を起動」を Ventoy メニューの先頭に配置します（QEMU 未導入時は同意の上で一時導入）。
   - **イメージ作成／再作成**：指定パスに固定サイズの `.vhd.vtoy` を作成、または既存イメージを直接選択してインストーラーを起動します。
-  - **「Arch/VelOS メンテナンス」項目を追加**：公式最新の `archlinux.iso` を `/ventoy/Images/ISO/archlinux.iso` として自動取得します。
 - **スマート Ventoy 検出とデータ保護**：
   - 外付け USB ドライブのみを表示し、内蔵ディスクを保護します。
   - **Ventoy 導入済み USB はフォーマットしません**：既存データやテーマを維持したまま選択項目とアイコンのみを追加し、新版がある場合は無損アップデートを提案します。

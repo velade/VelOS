@@ -186,7 +186,6 @@ VelOS 内置自主设计的图形化安装向导，从开机进入 Live 环境�
   - **创建“安装 VelOS”选项（默认推荐）**：免虚拟机直接写入 `/ventoy/Images/ISO/VelOS.iso`，重启从 U 盘启动即可进入完整原生安装向导（支持本机安装、OEM 与 Portable 模式）。
   - **将 VelOS-Portable 安装到 U 盘**：在 U 盘部署 `/ventoy/Images/System/VelOS-Portable.vhd.vtoy`，并自动将“启动 VelOS Portable”置于 Ventoy 启动菜单第一位（若本机缺少 QEMU 会在询问同意后临时部署）。
   - **创建／重新创建映像文件**：在自定义路径创建固定大小的 `.vhd.vtoy` 虚拟映像；若选取已有的 `.vhd.vtoy` 映像文件，将直接启动安装向导进行安装或维护。
-  - **创建“维护 Arch/VelOS”选项**：自动下载官方最新 `archlinux.iso` 至 `/ventoy/Images/ISO/archlinux.iso`，作为系统救援与维护入口。
 - **智能 Ventoy 检测与防呆保护**：
   - 仅列出外接 USB U 盘（自动排除本机硬盘），避免误操作系统盘。
   - **已安装 Ventoy 的 U 盘绝不格式化**：完整保留原有数据、自定义主题与设置，仅添加本次勾选的启动项与对应图标；若检测到新版 Ventoy 也会弹窗提供无损升级选项。

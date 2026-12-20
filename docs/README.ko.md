@@ -185,7 +185,6 @@ VelOS 를 설치하거나 휴대용으로 구성하는 **가장 빠르고 간편
   - **「VelOS 설치」항목 추가 (권장)**: `/ventoy/Images/ISO/VelOS.iso` 를 복사해 재부팅 시 네이티브 설치 프로그램을 바로 실행합니다.
   - **USB 에 VelOS-Portable 설치**: `/ventoy/Images/System/VelOS-Portable.vhd.vtoy` 를 생성하고 Ventoy 메뉴 첫 번째에 배치합니다(QEMU 미설치 시 동의 후 임시 설치).
   - **이미지 생성/재생성**: 지정 경로에 고정 크기 `.vhd.vtoy` 를 생성하거나, 기존 이미지를 선택해 즉시 설치 마법사를 실행합니다.
-  - **「Arch/VelOS 유지보수」항목 추가**: 공식 최신 `archlinux.iso` 를 `/ventoy/Images/ISO/archlinux.iso` 로 자동 다운로드합니다.
 - **스마트 Ventoy 감지 및 데이터 보호**:
   - 외장 USB 드라이브만 표시해 내장 디스크 오조작을 방지합니다.
   - **기존 Ventoy USB 는 포맷하지 않음**: 기존 파일과 테마 설정을 그대로 보존한 채 선택한 항목과 아이콘만 추가하며, 새 버전이 있으면 무손실 업그레이드를 안내합니다.

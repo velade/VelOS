@@ -185,7 +185,6 @@ The **fastest, zero-hassle** way to deploy or carry VelOS:
   - **Add "Install VelOS" Entry (Recommended)**: Copies `/ventoy/Images/ISO/VelOS.iso` without a VM so you can boot straight into the full native VelOS installer (Local Drive, OEM, or Portable mode).
   - **Install VelOS-Portable to USB**: Deploys `/ventoy/Images/System/VelOS-Portable.vhd.vtoy` on your USB drive and places "Boot VelOS Portable" first in the Ventoy boot menu (offers temporary QEMU setup if missing).
   - **Create / Recreate Image**: Builds a fixed-size `.vhd.vtoy` virtual image at your chosen path, or boots an existing `.vhd.vtoy` directly into the installer.
-  - **Add "Arch/VelOS Rescue" Entry**: Downloads the latest official `archlinux.iso` to `/ventoy/Images/ISO/archlinux.iso` as a system rescue entry.
 - **Smart Ventoy Detection & Data Protection**:
   - Lists external USB drives only (internal disks are excluded).
   - **Never formats existing Ventoy drives**: Preserves all existing files, themes, and settings—only adding your selected entries and icons, with an optional non-destructive Ventoy upgrade prompt when an update is available.
