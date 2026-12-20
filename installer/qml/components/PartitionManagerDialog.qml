@@ -9,9 +9,31 @@ Rectangle {
     parent: Overlay.overlay
     anchors.fill: parent
     visible: false
+    opacity: 0.0
     z: 100
     radius: 18
     color: "#75000000"
+
+    property bool _closing: false
+
+    ParallelAnimation {
+        id: openAnim
+        NumberAnimation { target: dlg; property: "opacity"; from: 0.0; to: 1.0; duration: 200; easing.type: Easing.OutCubic }
+        NumberAnimation { target: dlgCard; property: "scale"; from: 0.94; to: 1.0; duration: 220; easing.type: Easing.OutCubic }
+    }
+
+    ParallelAnimation {
+        id: closeAnim
+        NumberAnimation { target: dlg; property: "opacity"; from: 1.0; to: 0.0; duration: 140; easing.type: Easing.InCubic }
+        NumberAnimation { target: dlgCard; property: "scale"; from: 1.0; to: 0.96; duration: 140; easing.type: Easing.InCubic }
+        onStopped: {
+            if (dlg._closing) {
+                dlg._closing = false
+                dlg.visible = false
+                dlg.closed()
+            }
+        }
+    }
 
     property string currentDisk: ""
     property var layoutData: ({ "ok": true, "table": "unknown", "sizeBytes": 0, "size": "0 B", "items": [] })
@@ -53,7 +75,10 @@ Rectangle {
             }
         }
         reloadLayout()
+        _closing = false
+        closeAnim.stop()
         visible = true
+        openAnim.restart()
     }
 
     function reloadLayout() {
@@ -75,7 +100,9 @@ Rectangle {
     MouseArea { anchors.fill: parent } // 阻擋後方點擊
 
     Rectangle {
+        id: dlgCard
         anchors.centerIn: parent
+        transformOrigin: Item.Center
         width: Math.min(parent.width - 24, 880)
         height: Math.min(parent.height - 24, 620)
         radius: M3Theme.radiusXLarge
@@ -131,8 +158,10 @@ Rectangle {
                     filled: true
                     implicitHeight: 34
                     onClicked: {
-                        dlg.visible = false
-                        dlg.closed()
+                        if (dlg._closing) return
+                        dlg._closing = true
+                        openAnim.stop()
+                        closeAnim.restart()
                     }
                 }
             }
