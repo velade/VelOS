@@ -9,6 +9,10 @@
 ## [Unreleased]（下一版本累積更新）
 
 ### ✨ 功能與體驗調整
+- **統一全介面字體為 PingFang TC/SC**：
+  - `M3Theme.qml` 將 `uiFont` 設為 `PingFang TC, PingFang SC, Noto Sans CJK TC, sans-serif`。
+  - `installer/main.py` 與 `tools/portable-creator/app.py` 啟動時自動載入內建 `PingFangTC-Regular.otf`（相容 Linux / Windows / Live ISO）。
+  - `iso-builder/build-iso.sh` 同步將 `PingFangTC-Regular.otf` 打包至 Live ISO `/usr/share/fonts/PingFang/`，並以 `PingFangTC-Regular.otf` 重新子集化生成 GRUB2 雙語字體（`velos_sans_{20,26,32}.pf2`）。
 - **桌面製作工具移除獨立 Arch 維護項並整合為「安裝/維護 VelOS」**：移除 `launcher.qml` 的「建立維護 Arch/VelOS 選項」卡片，改由 VelOS ISO 自身提供命令列維護模式；同步更新 9 國語言標題與 `menu_alias`。
 - **ISO GRUB 引導新增「維護 VelOS（命令列）」模式並改為繁中／英語雙語選單**：新增 `velos_cli=1` 核心參數（`.zprofile` 偵測後直接進入 root Shell）；以 `NotoSansCJK-Regular.ttc`（TC 字形）子集化生成極輕量雙語 `.pf2` 字體（合計 27 KB），完整支援中前英後雙語主題與選單。
 - **Live 歡迎頁新增 OOBE 式 Wi-Fi 連線彈窗、隱藏終端機快捷鍵與取消安裝（重啟／關機）按鈕**：

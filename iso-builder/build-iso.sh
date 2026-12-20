@@ -40,6 +40,10 @@ if [[ -d "/usr/share/icons/Bibata-Material-Deep-Blue" ]]; then
     mkdir -p "$PROFILE_DIR/airootfs/usr/share/icons"
     cp -r "/usr/share/icons/Bibata-Material-Deep-Blue" "$PROFILE_DIR/airootfs/usr/share/icons/"
 fi
+if [[ -f "$REPO_ROOT/configs/ventoy/PingFangTC-Regular.otf" ]]; then
+    mkdir -p "$PROFILE_DIR/airootfs/usr/share/fonts/PingFang"
+    cp -f "$REPO_ROOT/configs/ventoy/PingFangTC-Regular.otf" "$PROFILE_DIR/airootfs/usr/share/fonts/PingFang/"
+fi
 echo "$BUILD_VER" > "$TARGET_OPT/BUILD_VERSION"
 echo "$BUILD_VER" > "$PROFILE_DIR/airootfs/etc/velos-build-version"
 if [[ "$RELEASE_MODE" == "true" ]]; then

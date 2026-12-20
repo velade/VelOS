@@ -19,7 +19,7 @@ import uuid
 from pathlib import Path
 
 from PySide6.QtCore import QObject, Property, Signal, Slot
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QFont, QFontDatabase, QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 APP_DIR = Path(__file__).resolve().parent
@@ -1047,6 +1047,20 @@ mount -o uid={uid},gid={gid} "{data_part}" "{mnt_dir}" 2>/dev/null || mount "{da
 def main():
     signal.signal(signal.SIGINT, signal.SIG_DFL)
     app = QGuiApplication(sys.argv)
+    # 優先載入隨工具打包或專案內建的 PingFang 字體（相容 Windows / Linux）
+    for _fp in (
+        APP_DIR / "ventoy" / "PingFangTC-Regular.otf",
+        APP_DIR.parent.parent / "configs" / "ventoy" / "PingFangTC-Regular.otf",
+        Path("/usr/share/fonts/Apple/PingFang.ttc"),
+    ):
+        if _fp.is_file():
+            _fid = QFontDatabase.addApplicationFont(str(_fp))
+            if _fid >= 0:
+                _fams = QFontDatabase.applicationFontFamilies(_fid)
+                if _fams:
+                    _fam = "PingFang TC" if "PingFang TC" in _fams else _fams[0]
+                    app.setFont(QFont(_fam))
+                    break
     engine = QQmlApplicationEngine()
 
     backend = LauncherBackend(app)

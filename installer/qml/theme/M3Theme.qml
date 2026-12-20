@@ -3,7 +3,7 @@ import QtQuick
 
 QtObject {
     property bool isDark: false
-    property string uiFont: "LXGW Neo XiHei Screen, Noto Sans CJK TC, sans-serif"
+    property string uiFont: "PingFang TC, PingFang SC, Noto Sans CJK TC, sans-serif"
     property string monoFont: "JetBrains Mono, Noto Sans Mono CJK TC, monospace"
 
     // Material 3 Expressive 動態色板（高對比層次、Tertiary 強調色與磨砂透光）

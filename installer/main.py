@@ -13,7 +13,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from PySide6.QtCore import QObject, Signal, Slot, Property, QProcess, QProcessEnvironment, QTimer
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QFont, QFontDatabase, QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtWebEngineQuick import QtWebEngineQuick
 
@@ -1451,6 +1451,20 @@ def main():
 
     QtWebEngineQuick.initialize()
     app = QGuiApplication(sys.argv)
+    # 優先載入隨 ISO / 專案內建的 PingFang 字體（並相容宿主機 Apple PingFang.ttc）
+    for _fp in (
+        Path("/usr/share/fonts/PingFang/PingFangTC-Regular.otf"),
+        Path(__file__).resolve().parent.parent / "configs" / "ventoy" / "PingFangTC-Regular.otf",
+        Path("/usr/share/fonts/Apple/PingFang.ttc"),
+    ):
+        if _fp.is_file():
+            _fid = QFontDatabase.addApplicationFont(str(_fp))
+            if _fid >= 0:
+                _fams = QFontDatabase.applicationFontFamilies(_fid)
+                if _fams:
+                    _fam = "PingFang TC" if "PingFang TC" in _fams else _fams[0]
+                    app.setFont(QFont(_fam))
+                    break
     engine = QQmlApplicationEngine()
 
     backend = InstallerBackend()
