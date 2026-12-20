@@ -46,9 +46,9 @@ ApplicationWindow {
     property bool optVhdImage: false
     property bool optArchRescue: false
 
-    readonly property bool needUsb: optInstallVelos || optPortableUsb || optArchRescue
+    readonly property bool needUsb: optInstallVelos || optPortableUsb
     readonly property bool needQemu: optPortableUsb || optVhdImage
-    readonly property bool hasAnyOpt: optInstallVelos || optPortableUsb || optVhdImage || optArchRescue
+    readonly property bool hasAnyOpt: optInstallVelos || optPortableUsb || optVhdImage
 
     property string selectedUsb: ""
     property bool hasVentoy: false
@@ -295,10 +295,10 @@ ApplicationWindow {
                     }
                 }
 
-                // Multi-select Options (2x2 Grid)
+                // Multi-select Options (3-column Row)
                 GridLayout {
                     Layout.fillWidth: true
-                    columns: 2
+                    columns: 3
                     rowSpacing: 10
                     columnSpacing: 10
                     enabled: !win.busy
@@ -323,13 +323,6 @@ ApplicationWindow {
                         subtitle: I18n.tr(win.lang, "pt_opt_vhd_d")
                         selected: win.optVhdImage
                         onClicked: win.optVhdImage = !win.optVhdImage
-                    }
-                    M3OptionCard {
-                        Layout.fillWidth: true
-                        title: I18n.tr(win.lang, "pt_opt_arch_t")
-                        subtitle: I18n.tr(win.lang, "pt_opt_arch_d")
-                        selected: win.optArchRescue
-                        onClicked: win.optArchRescue = !win.optArchRescue
                     }
                 }
 

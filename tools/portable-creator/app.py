@@ -33,47 +33,47 @@ ARCH_ISO_URLS = [
 VHD_LOCALE_TEXT = {
     "zh_TW": {
         "portable_alias": "啟動 VelOS Portable",
-        "iso_alias": "安裝 VelOS",
+        "iso_alias": "安裝/維護 VelOS",
         "arch_alias": "維護 Arch/VelOS",
     },
     "zh_CN": {
         "portable_alias": "启动 VelOS Portable",
-        "iso_alias": "安装 VelOS",
+        "iso_alias": "安装/维护 VelOS",
         "arch_alias": "维护 Arch/VelOS",
     },
     "en_US": {
         "portable_alias": "Boot VelOS Portable",
-        "iso_alias": "Install VelOS",
+        "iso_alias": "Install / Rescue VelOS",
         "arch_alias": "Maintain Arch/VelOS",
     },
     "ja_JP": {
         "portable_alias": "VelOS Portable を起動",
-        "iso_alias": "VelOS をインストール",
+        "iso_alias": "VelOS インストール/保守",
         "arch_alias": "Arch/VelOS メンテナンス",
     },
     "ko_KR": {
         "portable_alias": "VelOS Portable 부팅",
-        "iso_alias": "VelOS 설치",
+        "iso_alias": "VelOS 설치/복구",
         "arch_alias": "Arch/VelOS 유지보수",
     },
     "de_DE": {
         "portable_alias": "VelOS Portable starten",
-        "iso_alias": "VelOS installieren",
+        "iso_alias": "VelOS installieren / warten",
         "arch_alias": "Arch/VelOS Wartung",
     },
     "fr_FR": {
         "portable_alias": "Démarrer VelOS Portable",
-        "iso_alias": "Installer VelOS",
+        "iso_alias": "Installer / Réparer VelOS",
         "arch_alias": "Maintenance Arch/VelOS",
     },
     "es_ES": {
         "portable_alias": "Iniciar VelOS Portable",
-        "iso_alias": "Instalar VelOS",
+        "iso_alias": "Instalar / Reparar VelOS",
         "arch_alias": "Mantenimiento Arch/VelOS",
     },
     "ru_RU": {
         "portable_alias": "Загрузить VelOS Portable",
-        "iso_alias": "Установить VelOS",
+        "iso_alias": "Установка / Восстановление VelOS",
         "arch_alias": "Обслуживание Arch/VelOS",
     },
 }

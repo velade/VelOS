@@ -1,4 +1,13 @@
 if [[ -z $DISPLAY && -z $WAYLAND_DISPLAY && $(tty) == /dev/tty1 ]]; then
+    # Rescue / CLI maintenance mode selected from bootloader (velos_cli=1)
+    if grep -qw velos_cli /proc/cmdline 2>/dev/null; then
+        echo ""
+        echo "[VelOS] 已進入命令列維護模式 / Rescue Mode (CLI)"
+        echo "        網路設定 / Network: nmtui   重啟 / Reboot: systemctl reboot"
+        echo ""
+        return 0 2>/dev/null || true
+    fi
+
     clear 2>/dev/null || true
     export XDG_RUNTIME_DIR="/run/user/$(id -u)"
     mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"

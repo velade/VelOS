@@ -1,4 +1,4 @@
-# VelOS Live ISO GRUB2 Theme (Material 3 Frosted Light, 4K-ready)
+# VelOS Live ISO GRUB2 Theme (Material 3 Frosted Light, 4K-ready, Bilingual zh_TW/EN)
 title-text: ""
 desktop-image: "background.png"
 desktop-color: "#DCE3F0"
@@ -16,7 +16,7 @@ terminal-border: "0"
     top = 28%
     width = 64%
     align = "left"
-    text = "Live Environment - Select Boot Mode"
+    text = "即時環境 · 選擇啟動模式 / Live Environment - Select Boot Mode"
     color = "#2B3350"
     font = "VelOS Sans 32"
 }
@@ -28,7 +28,7 @@ terminal-border: "0"
     width = 64%
     align = "left"
     id = "__timeout__"
-    text = "Booting selected entry in %d seconds..."
+    text = "%d 秒後啟動所選項目 / Booting selected entry in %d seconds..."
     color = "#5A6582"
     font = "VelOS Sans 26"
 }
@@ -57,7 +57,7 @@ terminal-border: "0"
     top = 80%
     width = 64%
     align = "left"
-    text = "Arrow keys: select   Enter: boot   E: edit parameters   C: console"
+    text = "方向鍵：選擇  Enter：啟動  E：編輯參數  C：命令列  /  Arrows: select, Enter: boot, E: edit, C: console"
     color = "#687391"
     font = "VelOS Sans 20"
 }

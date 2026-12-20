@@ -11,7 +11,7 @@ VHD_LOCALE_TEXT = {
         "prompt": "選擇一個項目來啟動",
         "timeout": "選擇的項目將在 %d 秒後啟動",
         "alias": "啟動 VelOS Portable",
-        "iso_alias": "安裝 VelOS",
+        "iso_alias": "安裝/維護 VelOS",
         "arch_alias": "維護 Arch/VelOS",
     },
     "zh_CN": {
@@ -25,7 +25,7 @@ VHD_LOCALE_TEXT = {
         "prompt": "Select an OS to boot",
         "timeout": "Selected item will boot in %d seconds",
         "alias": "Boot VelOS Portable",
-        "iso_alias": "Install VelOS",
+        "iso_alias": "Install / Rescue VelOS",
         "arch_alias": "Arch/VelOS Rescue",
     },
     "ja_JP": {

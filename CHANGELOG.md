@@ -9,6 +9,8 @@
 ## [Unreleased]（下一版本累積更新）
 
 ### ✨ 功能與體驗調整
+- **桌面製作工具移除獨立 Arch 維護項並整合為「安裝/維護 VelOS」**：移除 `launcher.qml` 的「建立維護 Arch/VelOS 選項」卡片，改由 VelOS ISO 自身提供命令列維護模式；同步更新 9 國語言標題與 `menu_alias`。
+- **ISO GRUB 引導新增「維護 VelOS（命令列）」模式並改為繁中／英語雙語選單**：新增 `velos_cli=1` 核心參數（`.zprofile` 偵測後直接進入 root Shell）；以 `NotoSansCJK-Regular.ttc`（TC 字形）子集化生成極輕量雙語 `.pf2` 字體（合計 27 KB），完整支援中前英後雙語主題與選單。
 - **Live 歡迎頁新增 OOBE 式 Wi-Fi 連線彈窗、隱藏終端機快捷鍵與取消安裝（重啟／關機）按鈕**：
   - 網路檢測失敗（含 8 秒寬限期與連續 2 次失敗防誤報機制）且偵測到無線網卡時，自動彈出 OOBE 式 Wi-Fi 連線視窗（不佔用側邊欄；同時於網路錯誤卡片內提供重新開啟按鈕），並補齊 9 國語言 i18n。
   - 新增 `foot` 至 Live ISO，於 `main.qml` 綁定 `Ctrl+Alt+T` 與 `Shift+F10` 快捷鍵啟動備援終端機（不放 UI 按鈕）。
