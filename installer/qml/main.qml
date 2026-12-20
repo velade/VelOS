@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "theme"
+import "components"
 import "i18n"
 
 ApplicationWindow {
