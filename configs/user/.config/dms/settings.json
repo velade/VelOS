@@ -213,7 +213,7 @@
   "launcherStyle": "full",
   "networkPreference": "ethernet",
   "cursorSettings": {
-    "theme": "Bibata-Material-Ice-Blue",
+    "theme": "Bibata-Material-Beige",
     "size": 24,
     "niri": {
       "hideWhenTyping": true,
@@ -1333,7 +1333,7 @@
   },
   "spotlightBarShowModeChips": false,
   "touchpadDisableOnExternalMouse": false,
-  "reduceMotion": false,
+  "reduceMotion": true,
   "iconFolderRecolor": false,
   "matugenTemplateFcitx5": false,
   "dashTabsEvenlySpaced": true,

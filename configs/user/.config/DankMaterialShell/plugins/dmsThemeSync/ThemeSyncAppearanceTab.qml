@@ -25,6 +25,54 @@ Column {
         text: "Dux appearance"
     }
 
+    Flow {
+        width: parent.width
+        spacing: Theme.spacingS
+        visible: root.hasProfiles
+
+        DButton {
+            iconName: "wallpaper"
+            text: "Wallpaper & presets"
+            onClicked: PopoutService.openSettingsWithTab("personalization")
+        }
+
+        DButton {
+            iconName: "folder"
+            text: "Wallpaper folders"
+            onClicked: PopoutService.openSettingsWithTab("wallpaper_folders")
+        }
+
+        DButton {
+            iconName: "lock"
+            text: "Lock screen preview"
+            onClicked: PopoutService.openSettingsWithTab("lock_screen")
+        }
+
+        DButton {
+            iconName: "style"
+            text: "Switch profile"
+            onClicked: PopoutService.toggleProfilePicker()
+        }
+
+        DButton {
+            iconName: "tune"
+            text: "Manage profiles"
+            onClicked: PopoutService.openSettingsWithTab("profiles")
+        }
+    }
+
+    StyledText {
+        width: parent.width
+        visible: root.hasProfiles
+        text: {
+            const profile = typeof ConfigProfileService !== "undefined" ? ConfigProfileService.activeProfile : null;
+            return (profile ? "Active profile: " + profile.name + ". " : "") + "Profiles apply Dux settings. Theme Sync backups cover application files.";
+        }
+        font.pixelSize: Theme.fontSizeSmall
+        color: Theme.surfaceVariantText
+        wrapMode: Text.WordWrap
+    }
+
     Column {
         width: parent.width
         spacing: Theme.spacingS
@@ -300,6 +348,21 @@ Column {
         }
     }
 
+    DToggle {
+        width: parent.width
+        visible: typeof SettingsData.darkSurfaceStyle !== "undefined"
+        text: "Pure black in dark mode"
+        description: "Use black backgrounds on Dux panels. Set application backgrounds separately in GTK & Qt."
+        checked: SettingsData.darkSurfaceStyle === "black"
+        onToggled: function(isChecked) {
+            const style = isChecked ? "black" : "standard";
+            if (style !== SettingsData.darkSurfaceStyle) {
+                Theme.screenTransition();
+                SettingsData.set("darkSurfaceStyle", style);
+            }
+        }
+    }
+
     Column {
         width: parent.width
         spacing: Theme.spacingS
@@ -370,6 +433,40 @@ Column {
                 const spec = root.specOptions[index].value;
                 if (spec && spec !== SettingsData.matugenSpec)
                     SettingsData.setMatugenSpec(spec);
+            }
+        }
+    }
+
+    Column {
+        width: parent.width
+        spacing: Theme.spacingS
+        visible: root.specControlAvailable && root.isDynamicTheme && root.materialSpec === "dms" && typeof SettingsData.matugenSurfaceTint !== "undefined"
+
+        StyledText {
+            width: parent.width
+            text: "Surface tint · Bold palette"
+            font.pixelSize: Theme.fontSizeMedium
+            font.weight: Font.Medium
+            color: Theme.surfaceText
+        }
+
+        StyledText {
+            width: parent.width
+            text: "Choose how much wallpaper color reaches Dux and themed applications." + (root.appSurfaceTintValue !== "dux" ? " Your GTK & Qt tint overrides this in applications. Choose Dux default there to follow the palette." : "")
+            font.pixelSize: Theme.fontSizeSmall
+            color: Theme.surfaceVariantText
+            wrapMode: Text.WordWrap
+        }
+
+        DButtonGroup {
+            readonly property var values: ["off", "low", "default", "high"]
+            width: parent.width
+            fillWidth: true
+            model: ["Off", "Low", "Default", "High"]
+            currentIndex: values.indexOf(SettingsData.matugenSurfaceTint)
+            onSelectionChanged: function(index, selected) {
+                if (selected && values[index] && values[index] !== SettingsData.matugenSurfaceTint)
+                    SettingsData.set("matugenSurfaceTint", values[index]);
             }
         }
     }
@@ -701,518 +798,34 @@ Column {
     }
 
     SectionHeader {
-        text: "Dux shapes & surfaces"
+        text: "Dux shell surfaces & layout"
     }
 
-    Column {
+    StyledText {
         width: parent.width
-        spacing: Theme.spacingS
-        visible: root.interfaceStyleAvailable
-
-        StyledText {
-            text: "Interface style"
-            font.pixelSize: Theme.fontSizeMedium
-            font.weight: Font.Medium
-            color: Theme.surfaceText
-        }
-
-        StyledText {
-            width: parent.width
-            text: "Dux 2.1 shell chrome style. 'Expressive' enables pill controls and press shape-morphing; 'Classic' uses standard rounded controls, stacked settings cards and defaults to a fixed corner radius."
-            font.pixelSize: Theme.fontSizeSmall
-            color: Theme.surfaceVariantText
-            wrapMode: Text.WordWrap
-        }
-
-        DDropdown {
-            width: parent.width
-            currentValue: SettingsData.interfaceStyle === "classic" ? "Classic" : "Expressive"
-            options: ["Expressive", "Classic"]
-            onValueChanged: function(value) {
-                const style = value === "Classic" ? "classic" : "expressive";
-                if (style !== SettingsData.interfaceStyle) {
-                    if (typeof SettingsData.setInterfaceStyle === "function")
-                        SettingsData.setInterfaceStyle(style);
-                    else
-                        SettingsData.set("interfaceStyle", style);
-                }
-            }
-        }
-
+        text: "Dux owns its internal shell chrome (bar widget colors, Control Center layout, panel shadows, blur, corner radii, and shell surface roles). Those settings do not alter GTK, Qt, KDE, or Flatpak applications; open Dux Settings below to customize the shell itself."
+        font.pixelSize: Theme.fontSizeSmall
+        color: Theme.surfaceVariantText
+        wrapMode: Text.WordWrap
     }
 
-    Column {
+    Flow {
         width: parent.width
         spacing: Theme.spacingS
-        visible: root.densityAvailable
-
-        StyledText {
-            text: "Interface density"
-            font.pixelSize: Theme.fontSizeMedium
-            font.weight: Font.Medium
-            color: Theme.surfaceText
-        }
-
-        StyledText {
-            width: parent.width
-            text: "Spacing and control height inside Dux 2.1 panels and modals. Does not alter GTK or Qt application padding."
-            font.pixelSize: Theme.fontSizeSmall
-            color: Theme.surfaceVariantText
-            wrapMode: Text.WordWrap
-        }
-
-        DDropdown {
-            width: parent.width
-            currentValue: root.labelForValue(root.densityOptions, SettingsData.density || "comfortable")
-            options: root.densityLabels
-            onValueChanged: function(value) {
-                const d = root.valueForLabel(root.densityOptions, value);
-                if (d && d !== SettingsData.density) {
-                    if (typeof SettingsData.setDensity === "function")
-                        SettingsData.setDensity(d);
-                    else
-                        SettingsData.set("density", d);
-                }
-            }
-        }
-
-    }
-
-    Column {
-        width: parent.width
-        spacing: Theme.spacingS
-        visible: root.interfaceStyleAvailable && root.sectionDividerAvailable && SettingsData.interfaceStyle === "classic"
-
-        StyledText {
-            text: "Section dividers"
-            font.pixelSize: Theme.fontSizeMedium
-            font.weight: Font.Medium
-            color: Theme.surfaceText
-        }
-
-        DSlider {
-            width: parent.width
-            minimum: 0
-            maximum: 40
-            unit: "%"
-            wheelEnabled: false
-            value: Math.round((SettingsData.sectionDividerOpacity !== undefined ? SettingsData.sectionDividerOpacity : 0.12) * 100)
-            onSliderDragFinished: function(finalValue) {
-                const nextOpacity = finalValue / 100;
-                if (typeof SettingsData.setSectionDividerOpacity === "function")
-                    SettingsData.setSectionDividerOpacity(nextOpacity);
-                else
-                    SettingsData.set("sectionDividerOpacity", nextOpacity);
-            }
-        }
-
-    }
-
-    Column {
-        width: parent.width
-        spacing: Theme.spacingS
-        visible: root.radiusAvailable
-
-        StyledText {
-            text: "Corner style"
-            font.pixelSize: Theme.fontSizeMedium
-            font.weight: Font.Medium
-            color: Theme.surfaceText
-        }
-
-        StyledText {
-            width: parent.width
-            text: "Dux 2.0 can scale Material shapes or pin one radius. These controls write the same settings as Dux Interface style; GTK and Qt keep their own theme radii, so nothing here is exported to applications."
-            font.pixelSize: Theme.fontSizeSmall
-            color: Theme.surfaceVariantText
-            wrapMode: Text.WordWrap
-        }
-
-        DDropdown {
-            width: parent.width
-            currentValue: root.fixedRadiusMode ? "Fixed radius" : "Material scale"
-            options: ["Material scale", "Fixed radius"]
-            onValueChanged: function(value) {
-                const mode = value === "Fixed radius" ? "fixed" : "scale";
-                if (mode !== SettingsData.radiusMode)
-                    SettingsData.set("radiusMode", mode);
-
-            }
-        }
-
-        Item {
-            width: parent.width
-            height: radiusStrengthTitle.implicitHeight
-            visible: !root.fixedRadiusMode
-
-            StyledText {
-                id: radiusStrengthTitle
-
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                text: "Radius strength"
-                font.pixelSize: Theme.fontSizeMedium
-                font.weight: Font.Medium
-                color: Theme.surfaceText
-            }
-
-        }
-
-        DSlider {
-            width: parent.width
-            visible: !root.fixedRadiusMode
-            minimum: 0
-            maximum: 100
-            unit: "%"
-            wheelEnabled: false
-            value: SettingsData.radiusStrength
-            onSliderDragFinished: function(finalValue) {
-                if (finalValue !== SettingsData.radiusStrength)
-                    SettingsData.set("radiusStrength", finalValue);
-
-            }
-        }
-
-        Item {
-            width: parent.width
-            height: fixedRadiusTitle.implicitHeight
-            visible: root.fixedRadiusMode
-
-            StyledText {
-                id: fixedRadiusTitle
-
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                text: "Corner radius"
-                font.pixelSize: Theme.fontSizeMedium
-                font.weight: Font.Medium
-                color: Theme.surfaceText
-            }
-
-        }
-
-        DSlider {
-            width: parent.width
-            visible: root.fixedRadiusMode
-            minimum: 0
-            maximum: 32
-            unit: "px"
-            wheelEnabled: false
-            value: SettingsData.fixedRadius
-            onSliderDragFinished: function(finalValue) {
-                if (finalValue !== SettingsData.fixedRadius)
-                    SettingsData.set("fixedRadius", finalValue);
-
-            }
-        }
-
-    }
-
-    Column {
-        width: parent.width
-        spacing: Theme.spacingS
-        visible: root.screenCornersAvailable
-
-        DToggle {
-            width: parent.width
-            text: "Rounded screen corners"
-            description: "Draw rounded corner masks at the outer edges of each display (Dux shell overlay; independent of window radii)."
-            checked: !!SettingsData.screenCornersEnabled
-            onToggled: function(isChecked) {
-                if (isChecked !== SettingsData.screenCornersEnabled)
-                    SettingsData.set("screenCornersEnabled", isChecked);
-            }
-        }
-
-        StyledText {
-            visible: !!SettingsData.screenCornersEnabled
-            text: "Screen corner radius"
-            font.pixelSize: Theme.fontSizeSmall
-            color: Theme.surfaceVariantText
-        }
-
-        DSlider {
-            width: parent.width
-            visible: !!SettingsData.screenCornersEnabled
-            minimum: 4
-            maximum: 64
-            unit: "px"
-            wheelEnabled: false
-            value: SettingsData.screenCornerRadius !== undefined ? SettingsData.screenCornerRadius : 16
-            onSliderDragFinished: function(finalValue) {
-                if (finalValue !== SettingsData.screenCornerRadius)
-                    SettingsData.set("screenCornerRadius", finalValue);
-            }
-        }
-
-        DToggle {
-            width: parent.width
-            visible: !!SettingsData.screenCornersEnabled && typeof SettingsData.screenCornersOverFullscreen !== "undefined"
-            text: "Over fullscreen"
-            description: "Keep the rounded screen-corner overlay above fullscreen windows."
-            checked: !!SettingsData.screenCornersOverFullscreen
-            onToggled: function(isChecked) {
-                if (isChecked !== SettingsData.screenCornersOverFullscreen)
-                    SettingsData.set("screenCornersOverFullscreen", isChecked);
-            }
-        }
-
-    }
-
-    Column {
-        width: parent.width
-        spacing: Theme.spacingS
-        visible: typeof SettingsData.containerSaturation !== "undefined"
-
-        Item {
-            width: parent.width
-            height: containerSaturationTitle.implicitHeight
-
-            StyledText {
-                id: containerSaturationTitle
-
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                text: "Container saturation"
-                font.pixelSize: Theme.fontSizeMedium
-                font.weight: Font.Medium
-                color: Theme.surfaceText
-            }
-
-            DActionButton {
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                iconName: "restart_alt"
-                tooltipText: "Reset to default (100%)"
-                onClicked: {
-                    containerSaturationSlider.value = 100;
-                    SettingsData.set("containerSaturation", 100);
-                }
-            }
-
-        }
-
-        StyledText {
-            width: parent.width
-            text: "Strength of Dux's tinted container surfaces across cards, badges and highlights (0% neutral – 200% vivid)."
-            font.pixelSize: Theme.fontSizeSmall
-            color: Theme.surfaceVariantText
-            wrapMode: Text.WordWrap
-        }
-
-        DSlider {
-            id: containerSaturationSlider
-
-            width: parent.width
-            minimum: 0
-            maximum: 200
-            step: 5
-            unit: "%"
-            wheelEnabled: false
-            value: SettingsData.containerSaturation
-            onSliderDragFinished: function(finalValue) {
-                if (finalValue !== SettingsData.containerSaturation)
-                    SettingsData.set("containerSaturation", finalValue);
-            }
-        }
-
-    }
-
-    Column {
-        width: parent.width
-        spacing: Theme.spacingS
-        visible: typeof SettingsData.buttonColorMode !== "undefined"
-
-        StyledText {
-            text: "Button color"
-            font.pixelSize: Theme.fontSizeMedium
-            font.weight: Font.Medium
-            color: Theme.surfaceText
-        }
-
-        StyledText {
-            width: parent.width
-            text: "Palette role used for primary action buttons across Dux shell surfaces."
-            font.pixelSize: Theme.fontSizeSmall
-            color: Theme.surfaceVariantText
-            wrapMode: Text.WordWrap
-        }
-
-        DDropdown {
-            width: parent.width
-            currentValue: root.labelForValue(root.shellButtonColorOptions, SettingsData.buttonColorMode || "primary")
-            options: root.shellButtonColorOptions.map(function(o) {
-                return o.label;
-            })
-            optionColorMap: root.colorMapFromOptions(root.shellButtonColorOptions)
-            onValueChanged: function(label) {
-                const mode = root.valueForLabel(root.shellButtonColorOptions, label);
-                if (mode && mode !== SettingsData.buttonColorMode)
-                    SettingsData.set("buttonColorMode", mode);
-            }
-        }
-
-    }
-
-    Column {
-        width: parent.width
-        spacing: Theme.spacingS
-        visible: typeof SettingsData.controlCenterTileColorMode !== "undefined"
-
-        StyledText {
-            text: "Control Center tile color"
-            font.pixelSize: Theme.fontSizeMedium
-            font.weight: Font.Medium
-            color: Theme.surfaceText
-        }
-
-        StyledText {
-            width: parent.width
-            text: "Palette role used for active tiles inside Dux Control Center."
-            font.pixelSize: Theme.fontSizeSmall
-            color: Theme.surfaceVariantText
-            wrapMode: Text.WordWrap
-        }
-
-        DDropdown {
-            width: parent.width
-            currentValue: root.labelForValue(root.shellButtonColorOptions, SettingsData.controlCenterTileColorMode || "primary")
-            options: root.shellButtonColorOptions.map(function(o) {
-                return o.label;
-            })
-            optionColorMap: root.colorMapFromOptions(root.shellButtonColorOptions)
-            onValueChanged: function(label) {
-                const mode = root.valueForLabel(root.shellButtonColorOptions, label);
-                if (mode && mode !== SettingsData.controlCenterTileColorMode)
-                    SettingsData.set("controlCenterTileColorMode", mode);
-            }
-        }
-
-    }
-
-    Column {
-        width: parent.width
-        spacing: Theme.spacingS
-        visible: root.surfaceRolesAvailable
+        visible: root.dux22Icons
 
         DButton {
-            variant: "tonal"
-            iconName: root.showSurfaceRoles ? "expand_less" : "expand_more"
-            text: root.showSurfaceRoles ? "Hide surface color roles" : "Customize surface color roles (5)"
-            onClicked: root.showSurfaceRoles = !root.showSurfaceRoles
+            text: "Blur & borders"
+            iconName: "blur_on"
+            onClicked: PopoutService.openSettingsWithTab("theme_surfaces")
         }
 
-        Column {
-            width: parent.width
-            spacing: Theme.spacingM
-            visible: root.showSurfaceRoles
-
-            ThemeSyncColorPickerRow {
-                text: "Host surface"
-                description: "Base background role for bars, panels and shell containers."
-                options: root.shellSurfaceColorOptions
-                currentMode: SettingsData.hostSurfaceColor || "default"
-                customColor: Qt.color(SettingsData.hostSurfaceCustomColor || "#6750A4")
-                defaultColor: typeof Theme.surfaceLadder !== "undefined" ? Theme.surfaceLadder.host : Theme.surface
-                pickerTitle: "Host surface custom color"
-                showReset: (SettingsData.hostSurfaceColor || "default") !== "default"
-                onModeSelected: function(mode) {
-                    SettingsData.set("hostSurfaceColor", mode);
-                }
-                onCustomColorSelected: function(c) {
-                    SettingsData.set("hostSurfaceCustomColor", c.toString());
-                }
-                onResetRequested: function() {
-                    SettingsData.set("hostSurfaceColor", "default");
-                }
-            }
-
-            ThemeSyncColorPickerRow {
-                text: "Card surface"
-                description: "Elevated cards inside Dux settings and modal views."
-                options: root.shellSurfaceColorOptions
-                currentMode: SettingsData.cardSurfaceColor || "default"
-                customColor: Qt.color(SettingsData.cardSurfaceCustomColor || "#6750A4")
-                defaultColor: typeof Theme.surfaceLadder !== "undefined" ? Theme.surfaceLadder.card : Theme.surfaceContainer
-                pickerTitle: "Card surface custom color"
-                showReset: (SettingsData.cardSurfaceColor || "default") !== "default"
-                onModeSelected: function(mode) {
-                    SettingsData.set("cardSurfaceColor", mode);
-                }
-                onCustomColorSelected: function(c) {
-                    SettingsData.set("cardSurfaceCustomColor", c.toString());
-                }
-                onResetRequested: function() {
-                    SettingsData.set("cardSurfaceColor", "default");
-                }
-            }
-
-            ThemeSyncColorPickerRow {
-                text: "Chip surface"
-                description: "Dropdown triggers, fields and secondary control fills."
-                options: root.shellSurfaceColorOptions
-                currentMode: SettingsData.chipSurfaceColor || "default"
-                customColor: Qt.color(SettingsData.chipSurfaceCustomColor || "#6750A4")
-                defaultColor: typeof Theme.surfaceLadder !== "undefined" ? Theme.surfaceLadder.chip : Theme.surfaceContainerHigh
-                pickerTitle: "Chip surface custom color"
-                showReset: (SettingsData.chipSurfaceColor || "default") !== "default"
-                onModeSelected: function(mode) {
-                    SettingsData.set("chipSurfaceColor", mode);
-                }
-                onCustomColorSelected: function(c) {
-                    SettingsData.set("chipSurfaceCustomColor", c.toString());
-                }
-                onResetRequested: function() {
-                    SettingsData.set("chipSurfaceColor", "default");
-                }
-            }
-
-            ThemeSyncColorPickerRow {
-                visible: typeof SettingsData.chipSurfaceNestedColor !== "undefined"
-                text: "Nested chip surface"
-                description: "Chips nested inside elevated surface cards."
-                options: root.shellSurfaceColorOptions
-                currentMode: SettingsData.chipSurfaceNestedColor || "default"
-                customColor: Qt.color(SettingsData.chipSurfaceNestedCustomColor || "#6750A4")
-                defaultColor: typeof Theme.surfaceLadder !== "undefined" && Theme.surfaceLadder.chipNested !== undefined ? Theme.surfaceLadder.chipNested : Theme.surfaceContainerHighest
-                pickerTitle: "Nested chip custom color"
-                showReset: (SettingsData.chipSurfaceNestedColor || "default") !== "default"
-                onModeSelected: function(mode) {
-                    SettingsData.set("chipSurfaceNestedColor", mode);
-                }
-                onCustomColorSelected: function(c) {
-                    SettingsData.set("chipSurfaceNestedCustomColor", c.toString());
-                }
-                onResetRequested: function() {
-                    SettingsData.set("chipSurfaceNestedColor", "default");
-                }
-            }
-
-            ThemeSyncColorPickerRow {
-                visible: typeof SettingsData.tooltipSurfaceColor !== "undefined"
-                text: "Tooltip surface"
-                description: "Floating tooltips and rich hover popups."
-                options: root.shellSurfaceColorOptions
-                currentMode: SettingsData.tooltipSurfaceColor || "default"
-                customColor: Qt.color(SettingsData.tooltipSurfaceCustomColor || "#6750A4")
-                defaultColor: Theme.inverseSurface
-                pickerTitle: "Tooltip surface custom color"
-                showReset: (SettingsData.tooltipSurfaceColor || "default") !== "default"
-                onModeSelected: function(mode) {
-                    SettingsData.set("tooltipSurfaceColor", mode);
-                }
-                onCustomColorSelected: function(c) {
-                    SettingsData.set("tooltipSurfaceCustomColor", c.toString());
-                }
-                onResetRequested: function() {
-                    SettingsData.set("tooltipSurfaceColor", "default");
-                }
-            }
-
+        DButton {
+            text: "Panel shadows"
+            iconName: "layers"
+            onClicked: PopoutService.openSettingsWithTab("surface_shadows")
         }
-
     }
-
 
     component SectionHeader: StyledText {
         width: parent ? parent.width : 0

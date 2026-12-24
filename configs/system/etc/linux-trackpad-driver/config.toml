@@ -1,15 +1,15 @@
 # Default configuration for linux-trackpad-driver (v1 sectioned schema).
 #
 # Device tiers: L0 basic no-pressure (pointer speed + finger-count remapping);
-# L1 pressure no host buzz (+click/force/slide); L2 pressure+host buzz all
-# active (Apple proprietary today, ChromeOS standard planned). Only Apple
-# Magic Trackpad 2 implemented; others planned.
+# L1 pressure no host buzz (+click/force); L2 pressure+host buzz all
+# active (Apple proprietary today, ChromeOS standard planned). Implemented:
+# Apple Magic Trackpad 2, and built-in L0/L1/L2s touchpads through [touchpad].
 # [device] stands alone (independent of enhanced_clicks); [pointer]/[click]/
-# [haptics]/[force]/[slide]/[spoof] require enhanced_clicks=true (unsupported
-# stay saved+inactive). Omitted keys fall back to defaults. Device-specific
+# [haptics]/[force]/[slide]/[gesture]/[spoof] require enhanced_clicks=true
+# (unsupported stay saved+inactive). Omitted keys fall back to defaults. Device-specific
 # pressure values, not portable. Unknown keys error.
-# Apply: sudo systemctl restart linux-trackpad-driver (required for now; live
-# reload planned).
+# Saved changes apply live, no restart needed. Each user can override single
+# keys in ~/.config/linux-trackpad-driver/config.toml (not [device]).
 schema_version = 1
 log_level = "info"
 enhanced_clicks = true
@@ -22,6 +22,10 @@ polling_rate = 110
 [pointer]
 # Pointer speed percent, 1..1000, default 100 = 1:1.
 speed = 100
+# Smooth pointer, scroll and gesture motion between trackpad reports.
+# "auto" = twice the fastest monitor's refresh rate, only when that monitor is
+# faster than the trackpad. 0 = off. 60..500 = always this rate in Hz.
+output_rate_hz = "auto"
 
 [click]
 # Press threshold 1..255, default 30 (firmer alt 64). Lower = more sensitive.
@@ -43,6 +47,8 @@ quiet_click = false
 # force_haptic omitted = inherit haptic.
 force_haptic = 7
 force_quiet_click = false
+# One release pulse on full liftoff after a force press; false = two pulses
+# (force step-down, then liftoff).
 single_release_haptic = true
 
 [force]
@@ -70,6 +76,17 @@ slide_4 = "none"
 # Five-finger drag opt-in:
 slide_5 = { action = "super+left", stagger_ms = 50 }
 
+# Five-finger gestures: the action is pressed and released once per gesture.
+# "none" = not recognized. Examples: tap_5 = "ctrl+w", pinch_in_5 = "alt+f4".
+[gesture]
+tap_5 = "none"
+pinch_in_5 = { action = "super+c", stagger_ms = 50 }
+pinch_out_5 =  { action = "super+m", stagger_ms = 50 }
+# Longest tap 100..1000 ms, default 300.
+tap_time_ms = 300
+# Pinch travel 3..30 mm, default 4. Lower = more sensitive.
+pinch_distance_mm = 4
+
 # TOML-safe: parent first, then sparse subtables. Omitted = real count,
 # 0 = passthrough, 1..5 = virtual. Wire always virtual; false = real-count
 # actions (recommended), true = virtual (advanced).
@@ -81,3 +98,17 @@ actions_follow_spoof = false
 # 2 = 3
 # [spoof.force]
 # 1 = 1
+
+# Opt-in for a laptop's own touchpad, MacBooks included; docs/CONFIG.md explains it.
+# "" = off, "auto" = the only supported touchpad, else its exact name as
+# printed by `ltd doctor`.
+[touchpad]
+device = ""
+# Pressure clicks, in the pad's own units (no value fits every pad).
+# 0 = off: the physical click works as before.
+press_pressure = 0
+release_pressure = 0
+force_pressure = 0
+# Click feedback in percent, on pads whose haptics the driver controls (L2s).
+# Those also click at a default force when press_pressure = 0.
+haptic_strength = 90

@@ -62,8 +62,8 @@
       "positions": {}
     }
   },
-  "updaterNotifiedUnix": 1797570285,
-  "updaterNotifiedCount": 26,
+  "updaterNotifiedUnix": 1798111396,
+  "updaterNotifiedCount": 14,
   "terminalOverride": "kitty",
   "wallpaperTransition": "random",
   "wallpaperCyclingEnabled": true,
@@ -112,7 +112,7 @@
   },
   "activeConfigProfile": "profile_1795877189241_dljio06",
   "activeDisplayProfile": {
-    "niri": "auto_201b32"
+    "niri": "auto_5af6115"
   },
   "activeDisplayProfileModes": {},
   "lockScreenWidgetGridSettings": {
@@ -122,6 +122,7 @@
   },
   "islandFreePositions": {},
   "iconFoldersPresent": true,
+  "launcherLastQuery": "",
   "launcherQueryHistory": [],
   "showConfigReloadToast": false,
   "configVersion": 8

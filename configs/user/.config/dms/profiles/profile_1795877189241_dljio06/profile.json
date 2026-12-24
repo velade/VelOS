@@ -965,6 +965,7 @@
     "displayFontFamily": "PingFang TC",
     "textRenderType": 1,
     "textRenderQuality": 4,
+    "reduceMotion": true,
     "motionEffect": 2,
     "iconThemeDark": "dux-icons",
     "iconThemeLight": "Colloid-Light",
@@ -972,7 +973,7 @@
     "iconColorSource": "common",
     "iconFileStyle": "standard",
     "cursorSettings": {
-      "theme": "Bibata-Material-Ice-Blue",
+      "theme": "Bibata-Material-Beige",
       "size": 24,
       "niri": {
         "hideWhenTyping": true,
@@ -1240,7 +1241,7 @@
   "session": {
     "materialWallpapers": {},
     "materialWallpaperProfiles": {},
-    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/021.jpg",
+    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/009.jpg",
     "perMonitorWallpaper": false,
     "perModeWallpaper": false,
     "monitorWallpapers": {},
@@ -1447,9 +1448,6 @@
     },
     "dmsThemeSync": {
       "enabled": true,
-      "folderColorBaseThemeDark": "",
-      "folderColorBaseThemeLight": "",
-      "folderColorBaseTheme": "",
       "gtkThemeLight": "adw-gtk3",
       "gtkThemeDark": "adw-gtk3-dark",
       "qtSyncMode": "auto",
@@ -1490,9 +1488,7 @@
       "enabled": true,
       "keysReturned": true,
       "maxDevices": "12",
-      "glyphOverrides": {
-        "38:2A:8B:A6:E2:9D": "car"
-      },
+      "glyphOverrides": {},
       "hiddenDevices": {
         "F0:62:5A:45:99:07": "realme V11 5G",
         "5C:53:10:63:8E:92": "ECBLE583",
@@ -1506,9 +1502,7 @@
           "d": 20783
         }
       },
-      "favouriteDevices": {
-        "38:2A:8B:A6:E2:9D": true
-      },
+      "favouriteDevices": {},
       "labelCodec": true,
       "holeStyle": "blackhole",
       "chargeBeamStyle": "filament",
@@ -1523,7 +1517,7 @@
       "annotate": true,
       "stdout": false,
       "videoQuality": "ultra",
-      "captureMode": "interactive",
+      "captureMode": "monitor",
       "mediaMode": "photo",
       "isVideoMode": false,
       "showAdvancedSettings": true,
@@ -1537,7 +1531,8 @@
       "recPillScreenName": "DP-3",
       "recPillX": 1456,
       "recPillY": 80,
-      "photoCaptureMode": "interactive"
+      "photoCaptureMode": "interactive",
+      "annotateOnEditShortcut": false
     },
     "neteaseLyrics": {
       "enabled": true

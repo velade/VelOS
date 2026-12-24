@@ -24,6 +24,7 @@ from urllib.parse import urlparse
 
 
 MIHOMO_PARTY_CONFIG = os.path.expanduser("~/.config/mihomo-party/config.yaml")
+MIHOMO_CORE_CONFIG = os.path.expanduser("~/.config/mihomo-party/mihomo.yaml")
 DOMESTIC_PROBE_TARGETS = (
     ("223.5.5.5", 53),
     ("223.6.6.6", 53),
@@ -214,8 +215,8 @@ def load_mcp_settings():
     return enabled, port, token
 
 
-def call_clash_party_mcp(port, token, method, args, confirm=False):
-    """透過 Clash Party 內建 MCP HTTP 接口呼叫能力以同步 GUI 與托盤狀態。"""
+def _call_mcp_tool(port, token, tool_name, arguments=None):
+    """透過 Clash Party 2.0+ MCP HTTP 接口呼叫具名工具並檢查回傳錯誤。"""
     url = f"http://127.0.0.1:{port}/mcp"
     headers = {
         "Content-Type": "application/json",
@@ -228,7 +229,20 @@ def call_clash_party_mcp(port, token, method, args, confirm=False):
         req = urllib.request.Request(url, data=data, headers=headers, method="POST")
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with opener.open(req, timeout=5) as resp:
-            return resp.read().decode("utf-8", errors="ignore")
+            raw = resp.read().decode("utf-8", errors="ignore")
+        # 支援一般 JSON 與 SSE (data: {...}) 格式
+        if raw.lstrip().startswith("data:") or "\ndata:" in raw:
+            for line in raw.splitlines():
+                if line.startswith("data:"):
+                    raw = line[5:].strip()
+                    break
+        parsed = json.loads(raw) if raw.strip() else {}
+        if "error" in parsed:
+            raise RuntimeError(f"MCP error: {parsed['error']}")
+        result = parsed.get("result", {})
+        if isinstance(result, dict) and result.get("isError"):
+            raise RuntimeError(f"MCP tool {tool_name} failed: {result.get('content')}")
+        return result
 
     _post({
         "jsonrpc": "2.0",
@@ -237,7 +251,7 @@ def call_clash_party_mcp(port, token, method, args, confirm=False):
         "params": {
             "protocolVersion": "2024-11-05",
             "capabilities": {},
-            "clientInfo": {"name": "mihomo_auto_mode", "version": "1.0"},
+            "clientInfo": {"name": "mihomo_auto_mode", "version": "2.0"},
         },
     })
     return _post({
@@ -245,20 +259,98 @@ def call_clash_party_mcp(port, token, method, args, confirm=False):
         "id": 2,
         "method": "tools/call",
         "params": {
-            "name": "call",
-            "arguments": {"method": method, "args": args, "confirm": confirm},
+            "name": tool_name,
+            "arguments": arguments if arguments is not None else {},
         },
     })
 
 
+def read_mihomo_yaml_state(path=MIHOMO_CORE_CONFIG):
+    """讀取 ~/.config/mihomo-party/mihomo.yaml 中持久化的 mode 與 tun.enable。"""
+    mode = None
+    tun_enable = None
+    if not os.path.exists(path):
+        return mode, tun_enable
+    in_tun = False
+    try:
+        with open(path, "r", encoding="utf-8", errors="ignore") as f:
+            for raw_line in f:
+                stripped = raw_line.strip()
+                if not stripped or stripped.startswith("#"):
+                    continue
+                if not raw_line[0].isspace():
+                    in_tun = bool(re.match(r"^tun:\s*(#.*)?$", stripped))
+                    m_mode = re.match(r"^mode:\s*([A-Za-z0-9_-]+)", stripped)
+                    if m_mode:
+                        mode = m_mode.group(1).lower()
+                elif in_tun:
+                    m_en = re.match(r"^enable:\s*(true|false)\b", stripped, re.I)
+                    if m_en:
+                        tun_enable = m_en.group(1).lower() == "true"
+    except OSError:
+        pass
+    return mode, tun_enable
+
+
+def write_mihomo_yaml_state(target_mode, target_tun, path=MIHOMO_CORE_CONFIG):
+    """安全更新 mihomo.yaml 中的 mode 與 tun.enable（不影響 dns.enable / sniffer.enable）。"""
+    if not os.path.exists(path):
+        return False
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        lines = f.readlines()
+
+    out = []
+    in_tun = False
+    mode_written = False
+    tun_written = False
+    tun_str = "true" if target_tun else "false"
+
+    for raw_line in lines:
+        stripped = raw_line.strip()
+        if stripped and not stripped.startswith("#") and not raw_line[0].isspace():
+            if in_tun and not tun_written:
+                out.append(f"  enable: {tun_str}\n")
+                tun_written = True
+            in_tun = bool(re.match(r"^tun:\s*(#.*)?$", stripped))
+            m_mode = re.match(r"^(mode:\s*)([A-Za-z0-9_-]+)(.*)$", raw_line.rstrip("\r\n"))
+            if m_mode:
+                eol = "\r\n" if raw_line.endswith("\r\n") else ("\n" if raw_line.endswith("\n") else "")
+                out.append(f"{m_mode.group(1)}{target_mode}{m_mode.group(3)}{eol}")
+                mode_written = True
+                continue
+        elif in_tun and stripped and not stripped.startswith("#"):
+            m_en = re.match(r"^(\s+enable:\s*)(true|false)\b(.*)$", raw_line.rstrip("\r\n"), re.I)
+            if m_en:
+                eol = "\r\n" if raw_line.endswith("\r\n") else ("\n" if raw_line.endswith("\n") else "")
+                out.append(f"{m_en.group(1)}{tun_str}{m_en.group(3)}{eol}")
+                tun_written = True
+                continue
+        out.append(raw_line)
+
+    if in_tun and not tun_written:
+        out.append(f"  enable: {tun_str}\n")
+        tun_written = True
+    if not mode_written:
+        out.insert(0, f"mode: {target_mode}\n")
+    if not tun_written:
+        out.append(f"tun:\n  enable: {tun_str}\n")
+
+    tmp_path = f"{path}.tmp.{os.getpid()}"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        f.writelines(out)
+    os.replace(tmp_path, path)
+    return True
+
+
 def _find_mihomo_party_pids():
-    """找出目前使用者的 Clash Party (mihomo-party) 行程 PID。"""
+    """找出目前使用者的 Clash Party (mihomo-party) 行程 PID（區分主行程與子行程）。"""
     uid = os.getuid()
-    pids = []
+    main_pids = []
+    child_pids = []
     try:
         entries = os.listdir("/proc")
     except OSError:
-        return pids
+        return main_pids, child_pids
 
     for entry in entries:
         if not entry.isdigit():
@@ -271,25 +363,31 @@ def _find_mihomo_party_pids():
             if os.stat(proc_dir).st_uid != uid:
                 continue
             with open(f"{proc_dir}/cmdline", "rb") as f:
-                argv0 = f.read().split(b"\x00", 1)[0].decode("utf-8", errors="ignore")
+                args = [a.decode("utf-8", errors="ignore") for a in f.read().split(b"\x00") if a]
         except OSError:
             continue
-        if argv0 and os.path.basename(argv0).lower() == "mihomo-party":
-            pids.append(pid)
-    return pids
+        if args and os.path.basename(args[0]).lower() == "mihomo-party":
+            if any(a.startswith("--type=") for a in args[1:]):
+                child_pids.append(pid)
+            else:
+                main_pids.append(pid)
+    return main_pids, child_pids
 
 
 def restart_clash_party_externally():
-    """從外部優雅終止並重新啟動 Clash Party，確保托盤圖示與選單同步。"""
-    pids = _find_mihomo_party_pids()
-    for pid in pids:
+    """從外部優雅終止並重新啟動 Clash Party，確保核心、UI 與托盤圖示同步。"""
+    main_pids, child_pids = _find_mihomo_party_pids()
+    # 先僅向 Electron 主行程發送 SIGTERM，觸發 cleanupBeforeExit() 優雅關閉 root sidecar 核心
+    targets = main_pids if main_pids else child_pids
+    for pid in targets:
         try:
             os.kill(pid, signal.SIGTERM)
         except OSError:
             pass
 
+    all_pids = main_pids + child_pids
     deadline = time.monotonic() + 5.0
-    alive = [p for p in pids if os.path.exists(f"/proc/{p}")]
+    alive = [p for p in all_pids if os.path.exists(f"/proc/{p}")]
     while alive and time.monotonic() < deadline:
         time.sleep(0.1)
         alive = [p for p in alive if os.path.exists(f"/proc/{p}")]
@@ -352,23 +450,39 @@ def apply_auto_mode(wait_mihomo_s=15):
         reason = "網路已連接但無法直連 Google"
 
     patch_body = {"mode": target_mode, "tun": {"enable": target_tun}}
-    changed = (cur_mode != target_mode) or (cur_tun != target_tun)
+    disk_mode, disk_tun = read_mihomo_yaml_state()
+    changed = (
+        (cur_mode != target_mode)
+        or (cur_tun != target_tun)
+        or (disk_mode is not None and disk_mode != target_mode)
+        or (disk_tun is not None and disk_tun != target_tun)
+    )
 
-    # 1. 優先透過 Clash Party MCP 同步持久化設定與托盤/UI 狀態
+    # 1. 優先透過 Clash Party 2.0+ MCP 的 set_proxy_mode 切換模式（保留其 DNS/覆寫狀態處理）
     mcp_synced = False
+    yaml_synced = False
     relaunched = False
-    if mcp_enabled and mcp_token:
+    if mcp_enabled and mcp_token and (cur_mode != target_mode or disk_mode != target_mode):
         try:
-            call_clash_party_mcp(mcp_port, mcp_token, "patchControledMihomoConfig", [patch_body])
+            _call_mcp_tool(mcp_port, mcp_token, "set_proxy_mode", {"mode": target_mode})
             mcp_synced = True
         except Exception as e:
-            print(f"警告: 透過 Clash Party MCP 同步 UI 失敗 ({e})，將僅更新核心。", file=sys.stderr)
+            print(f"警告: 透過 Clash Party MCP set_proxy_mode 失敗 ({e})，將改寫設定檔。", file=sys.stderr)
+    elif mcp_enabled and mcp_token:
+        mcp_synced = True
 
-    # 2. 立即套用至運行中的 Mihomo 核心
+    # 2. 更新 mihomo.yaml 持久化設定（Clash Party 2.0+ MCP 已移除任意欄位寫入，tun.enable 需寫回設定檔）
+    if changed:
+        try:
+            yaml_synced = write_mihomo_yaml_state(target_mode, target_tun)
+        except Exception as e:
+            print(f"警告: 寫入 {MIHOMO_CORE_CONFIG} 失敗 ({e})。", file=sys.stderr)
+
+    # 3. 立即套用至運行中的 Mihomo 核心
     mihomo_request(sock_path, "PATCH", "/configs", patch_body)
 
-    # 3. 若狀態發生改變，從外部重啟 Clash Party 以刷新托盤選單與圖示
-    if changed and mcp_synced:
+    # 4. 若狀態發生改變，從外部重啟 Clash Party 使新設定於核心、GUI 與托盤選單完全同步
+    if changed and (mcp_synced or yaml_synced):
         try:
             restart_clash_party_externally()
             relaunched = True
@@ -376,11 +490,13 @@ def apply_auto_mode(wait_mihomo_s=15):
             print(f"警告: 外部重啟 Clash Party 失敗 ({e})。", file=sys.stderr)
 
     if relaunched:
-        sync_note = "已同步設定並重啟 Clash Party"
-    elif mcp_synced:
-        sync_note = "狀態未變，已同步 Clash Party UI"
+        sync_note = "已寫入設定並重啟 Clash Party"
+    elif not changed:
+        sync_note = "狀態未變"
+    elif mcp_synced or yaml_synced:
+        sync_note = "已更新設定"
     else:
-        sync_note = "僅更新核心（若需托盤同步請在 Clash Party 開啟 MCP）"
+        sync_note = "僅更新核心"
     print(f"{reason} -> 已設定 mode={target_mode}, tun={target_tun} (原: mode={cur_mode}, tun={cur_tun}) [{sync_note}]")
     return 0
 

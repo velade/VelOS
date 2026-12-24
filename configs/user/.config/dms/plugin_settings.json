@@ -72,9 +72,6 @@
   },
   "dmsThemeSync": {
     "enabled": true,
-    "folderColorBaseThemeDark": "",
-    "folderColorBaseThemeLight": "",
-    "folderColorBaseTheme": "",
     "gtkThemeLight": "adw-gtk3",
     "gtkThemeDark": "adw-gtk3-dark",
     "qtSyncMode": "auto",
@@ -133,7 +130,7 @@
     "annotate": true,
     "stdout": false,
     "videoQuality": "ultra",
-    "captureMode": "interactive",
+    "captureMode": "monitor",
     "mediaMode": "photo",
     "isVideoMode": false,
     "showAdvancedSettings": true,
@@ -147,7 +144,8 @@
     "recPillScreenName": "DP-3",
     "recPillX": 1456,
     "recPillY": 80,
-    "photoCaptureMode": "interactive"
+    "photoCaptureMode": "interactive",
+    "annotateOnEditShortcut": false
   },
   "neteaseLyrics": {
     "enabled": true

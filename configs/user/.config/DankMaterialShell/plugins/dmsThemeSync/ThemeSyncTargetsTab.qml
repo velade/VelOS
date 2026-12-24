@@ -25,6 +25,42 @@ Column {
         text: "Propagation targets"
     }
 
+    Column {
+        width: parent.width
+        spacing: Theme.spacingS
+        visible: typeof SettingsData.matugenBrowserProfiles !== "undefined" && Theme.matugenAvailable
+
+        DToggle {
+            width: parent.width
+            text: "Chromium browser colors"
+            description: "Dux needs administrator access to set a system policy. It locks the browser color picker in Chrome, Chromium, Brave, Edge and Helium."
+            checked: !!SettingsData.matugenChromiumPolicy
+            onToggled: value => SettingsData.set("matugenChromiumPolicy", value)
+        }
+
+        DToggle {
+            width: parent.width
+            text: "Firefox and Zen profiles"
+            description: "Dux enables userChrome and adds colors to Material Fox and Zen profiles. Restart the browser to apply."
+            checked: !!SettingsData.matugenBrowserProfiles
+            onToggled: value => SettingsData.set("matugenBrowserProfiles", value)
+        }
+
+        StyledText {
+            width: parent.width
+            text: "Dux manages its 25 built-in application templates (terminals, Discord clients such as Vencord/Vesktop/Equicord/BetterDiscord, Zed, VS Code, Neovim, Emacs, and Fcitx5) natively in App theming."
+            font.pixelSize: Theme.fontSizeSmall
+            color: Theme.surfaceVariantText
+            wrapMode: Text.WordWrap
+        }
+
+        DButton {
+            text: "Manage Dux app templates"
+            iconName: "tune"
+            onClicked: PopoutService.openSettingsWithTab("theme_apps")
+        }
+    }
+
     ToggleSetting {
         settingKey: "syncKde"
         label: "Synchronize KDE configuration"
@@ -43,7 +79,7 @@ Column {
     ToggleSetting {
         settingKey: "syncFlatpak"
         label: "Synchronize Flatpak applications"
-        description: "Sandboxed apps do not see every host theme file. Dark/light reaches them through the desktop portal. When on, the plugin exposes GTK 3 configuration and only the GTK 4 CSS color files—not GTK 4 settings.ini—plus theme directories, icons and the cursor. It removes the old GTK_THEME override: forcing that debugging variable can make GTK 4/libadwaita applications render with GTK 3 metrics, causing missing padding and overlapping controls."
+        description: "Sandboxed apps do not see host theme files by default. Dark/light and accent reach them through the desktop portal. When on, the plugin exposes GTK 3 configuration, clean GTK 4 CSS files (without settings.ini or GTK_THEME), KDE/Qt schemes (kdeglobals, color-schemes, Kvantum when active), Fontconfig aliases, icons and the cursor. Turning this off cleans ephemeral generated icon overrides so sandboxes do not break on later wallpaper changes."
         defaultValue: false
     }
 

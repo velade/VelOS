@@ -18,7 +18,6 @@ PluginSettings {
     property var installedFonts: [SettingsData.fontFamily || "sans-serif"]
     property var installedMonoFonts: [SettingsData.monoFontFamily || "monospace"]
     property var installedRegistryThemes: []
-    property bool showSurfaceRoles: false
     // Dux 2.0 added a third Material specification, "dms": the 2025 palette with
     // a raised accent chroma. Probing for settings/properties introduced in 2.0
     // keeps the panel loadable on 1.5/1.6, where offering "dms" would write a
@@ -105,36 +104,12 @@ PluginSettings {
         return o.label;
     })
     readonly property bool dms21: typeof SettingsData.interfaceStyle !== "undefined" || typeof SettingsData.density !== "undefined"
-    // Dux 2.2 ships its own icon-folder pipeline; while it is present, the
-    // plugin's folder-color overlay defers to it automatically.
+    // Probe features individually so older shells can load the same panel.
     readonly property bool dux22Icons: typeof SettingsData.iconFolderRecolor !== "undefined"
+    readonly property bool hasProfiles: typeof PopoutService.toggleProfilePicker === "function"
     readonly property bool dux22ColorAppIcons: !SettingsData.iconAppStyle || SettingsData.iconAppStyle === "color"
     readonly property bool dux22TiledAppIcons: dux22ColorAppIcons || SettingsData.iconAppStyle === "tinted"
     readonly property bool dux22TileStyled: dux22TiledAppIcons && (SettingsData.iconTileColor === "app" || (SettingsData.iconTileColor === "edge" && SettingsData.iconAppStyle === "tinted"))
-    readonly property bool interfaceStyleAvailable: typeof SettingsData.interfaceStyle !== "undefined"
-    readonly property bool densityAvailable: typeof SettingsData.density !== "undefined"
-    readonly property bool sectionDividerAvailable: typeof SettingsData.sectionDividerOpacity !== "undefined"
-    readonly property var densityOptions: [{
-        "label": "Spacious",
-        "value": "spacious"
-    }, {
-        "label": "Comfortable",
-        "value": "comfortable"
-    }, {
-        "label": "Compact",
-        "value": "compact"
-    }, {
-        "label": "Dense",
-        "value": "dense"
-    }]
-    readonly property var densityLabels: densityOptions.map(function(o) {
-        return o.label;
-    })
-    readonly property bool radiusAvailable: typeof SettingsData.radiusMode !== "undefined" && typeof SettingsData.fixedRadius !== "undefined"
-    readonly property bool fixedRadiusMode: radiusAvailable && SettingsData.radiusMode === "fixed"
-    readonly property bool screenCornersAvailable: typeof SettingsData.screenCornersEnabled !== "undefined" && typeof SettingsData.screenCornerRadius !== "undefined"
-    readonly property bool shellAccentAvailable: typeof SettingsData.containerSaturation !== "undefined" || typeof SettingsData.buttonColorMode !== "undefined" || typeof SettingsData.controlCenterTileColorMode !== "undefined"
-    readonly property bool surfaceRolesAvailable: typeof SettingsData.hostSurfaceColor !== "undefined" && typeof SettingsData.cardSurfaceColor !== "undefined"
     readonly property bool duxFontWeightAvailable: typeof SettingsData.fontWeight !== "undefined"
     readonly property bool duxFontScaleAvailable: typeof SettingsData.fontScale !== "undefined"
     // Dux 2.0 can write qt5ct/qt6ct/qtengine colour files itself, on every palette
@@ -149,8 +124,27 @@ PluginSettings {
         return name && name !== "System Default";
     })
     property var fallbackIconThemes: [SettingsData.iconTheme || "System Default"]
-    readonly property var installedIconThemes: root.mergeCurrentIntoList(hasDmsIconThemes ? SettingsData.availableIconThemes : fallbackIconThemes, SettingsData.iconTheme || "System Default")
-    property string iconThemeValue: SettingsData.iconTheme || "System Default"
+    readonly property var installedIconThemes: {
+        const names = (hasDmsIconThemes ? SettingsData.availableIconThemes : fallbackIconThemes).filter(name =>
+            !/-dms-[0-9a-f]{8}$/.test(name) && !name.endsWith("-DankFolders") && name !== "dux-icons");
+        if (iconPacks.generatorReady)
+            names.unshift("dux-icons");
+        if (iconThemePerMode)
+            names.push(iconThemeLight);
+        return mergeCurrentIntoList(names, iconThemeDark);
+    }
+    readonly property alias packs: iconPacks
+    property bool editLightIcons: SessionData.isLightMode
+    readonly property string editedIconTheme: iconThemePerMode && editLightIcons ? iconThemeLight : iconThemeDark
+
+    ThemeSyncIconPacks {
+        id: iconPacks
+
+        active: root.dux22Icons && root.currentTab === "icons" && root.visible
+        themeName: root.editedIconTheme
+        mode: (root.iconThemePerMode ? root.editLightIcons : SessionData.isLightMode) ? "light" : "dark"
+        generation: root.dux22Icons ? SettingsData.iconFolderState?.applied || "" : ""
+    }
     property string requestedIconTheme: ""
     property bool requestedIconThemeLight: false
     property string iconThemeSelectionStatus: ""
@@ -160,23 +154,11 @@ PluginSettings {
     // what Qt always builds in, so the dropdowns are usable if qtdiag is absent.
     property var availableQtPlatformThemes: ["preserve", "qtct"]
     property var availableQtStyles: ["preserve", "Fusion", "Windows"]
-    // Only Papirus ships the folder colour variants the accent sync needs. Once
-    // the overlay is applied, SettingsData.iconTheme is the overlay, so test the
-    // base theme rather than the applied one.
     readonly property bool iconThemePerMode: typeof SettingsData.iconThemePerMode !== "undefined" ? SettingsData.iconThemePerMode : false
     readonly property string iconThemeDark: typeof SettingsData.iconThemeDark !== "undefined" ? SettingsData.iconThemeDark : (SettingsData.iconTheme || "System Default")
     readonly property string iconThemeLight: typeof SettingsData.iconThemeLight !== "undefined" ? SettingsData.iconThemeLight : (SettingsData.iconTheme || "System Default")
-    readonly property bool pickedDuxIcons: dux22Icons && ((SettingsData.iconTheme || "") === "dux-icons" || (iconThemePerMode && (iconThemeDark === "dux-icons" || iconThemeLight === "dux-icons")))
-    readonly property bool iconThemeSupportsFolderColor: (SettingsData.iconTheme || "").replace(/-DankFolders$/, "").indexOf("Papirus") === 0
-    readonly property bool iconThemeDarkSupportsFolderColor: iconThemeDark.replace(/-DankFolders$/, "").indexOf("Papirus") === 0
-    readonly property bool iconThemeLightSupportsFolderColor: iconThemeLight.replace(/-DankFolders$/, "").indexOf("Papirus") === 0
-    readonly property var installedPapirusThemes: installedIconThemes.filter(function(name) {
-        return name.indexOf("Papirus") === 0 && !name.endsWith("-DankFolders");
-    })
-    readonly property bool papirusInstalled: installedPapirusThemes.length > 0
-    readonly property string preferredPapirusTheme: installedPapirusThemes.indexOf("Papirus-Dark") !== -1 ? "Papirus-Dark" : (installedPapirusThemes.indexOf("Papirus") !== -1 ? "Papirus" : (installedPapirusThemes[0] || ""))
-    readonly property bool anyIconModeSupportsFolderColor: iconThemePerMode ? (iconThemeDarkSupportsFolderColor || iconThemeLightSupportsFolderColor) : iconThemeSupportsFolderColor
-    readonly property string folderColorCapabilityReason: iconThemeSupportsFolderColor ? (iconThemePerMode ? "Ready in the current mode. Dark: " + iconThemeDark + "; light: " + iconThemeLight + "." : "ready") : (papirusInstalled ? "Papirus is installed, but the current " + (SessionData.isLightMode ? "light" : "dark") + " mode uses " + (SettingsData.iconTheme || "System Default") + "." : "Papirus is not installed.")
+    readonly property bool editingActiveMode: !iconThemePerMode || editLightIcons === SessionData.isLightMode
+    readonly property bool pickedDuxIcons: dux22Icons && editedIconTheme === "dux-icons"
     readonly property bool hasDmsCursorThemes: typeof SettingsData !== "undefined" && Array.isArray(SettingsData.availableCursorThemes) && SettingsData.availableCursorThemes.some(function(name) {
         return name && name !== "System Default";
     })
@@ -191,6 +173,7 @@ PluginSettings {
     // What the --probe-qt run found on this machine; drives the route
     // descriptions so the user picks between things that actually exist here.
     property string probeQt6ct: ""
+    property string probeQt6ctLoadable: ""
     property string probeKvantum: ""
     property string probeGtk: ""
     property string probePair: ""
@@ -436,50 +419,6 @@ PluginSettings {
         "value": "tertiary",
         "color": Theme.tertiary
     }]
-    readonly property var shellButtonColorOptions: [{
-        "label": "Primary",
-        "value": "primary"
-    }, {
-        "label": "Primary Container",
-        "value": "primaryContainer"
-    }, {
-        "label": "Secondary",
-        "value": "secondary"
-    }, {
-        "label": "Surface Variant",
-        "value": "surfaceVariant"
-    }]
-    readonly property var shellSurfaceColorOptions: [{
-        "label": "Default",
-        "value": "default"
-    }, {
-        "label": "Surface",
-        "value": "s"
-    }, {
-        "label": "Surface Container",
-        "value": "sc"
-    }, {
-        "label": "Surface High",
-        "value": "sch"
-    }, {
-        "label": "Surface Highest",
-        "value": "schh"
-    }, {
-        "label": "Inverse Surface",
-        "value": "inverseSurface"
-    }, {
-        "label": "Primary Container",
-        "value": "primaryContainer"
-    }, {
-        "label": "Secondary Container",
-        "value": "secondaryContainer"
-    }, {
-        "label": "Tertiary Container",
-        "value": "tertiaryContainer"
-    }, {
-        "label": "Custom",
-        "value": "custom"
-    }]
     readonly property var matugenSchemeLabels: matugenSchemeOptions.map(function(o) {
         return o.label;
     })
@@ -610,6 +549,8 @@ PluginSettings {
             const value = lines[i].slice(idx + 1).trim();
             if (key === "qt6ct")
                 probeQt6ct = value;
+            else if (key === "qt6ct-loadable")
+                probeQt6ctLoadable = value;
             else if (key === "kvantum")
                 probeKvantum = value;
             else if (key === "gtk")
@@ -782,13 +723,17 @@ PluginSettings {
 
     function selectIconTheme(value, lightMode) {
         const targetLight = lightMode === true;
+        editLightIcons = targetLight;
         const canonical = targetLight ? iconThemeLight : iconThemeDark;
+        if (value === "dux-icons" && !iconPacks.generatorReady) {
+            iconThemeSelectionStatus = "Install dux-icons and refresh the icon packs first.";
+            return;
+        }
         if (!value || value === canonical)
             return ;
 
         requestedIconTheme = value;
         requestedIconThemeLight = targetLight;
-        iconThemeValue = value;
         iconThemeSelectionStatus = "Applying " + value + "…";
         if (typeof SettingsData.setIconThemeForMode === "function")
             SettingsData.setIconThemeForMode(value, targetLight);
@@ -933,29 +878,28 @@ PluginSettings {
         onTriggered: {
             const canonical = root.requestedIconThemeLight ? root.iconThemeLight : root.iconThemeDark;
             if (canonical === root.requestedIconTheme) {
-                root.iconThemeValue = canonical;
                 root.iconThemeSelectionStatus = "";
                 return ;
             }
-            root.iconThemeValue = canonical;
             root.iconThemeSelectionStatus = "Dux kept " + canonical + " instead of " + root.requestedIconTheme + ".";
             ToastService.showError("Icon theme was not changed", root.iconThemeSelectionStatus);
         }
     }
 
-    Connections {
-        function onIconThemeChanged() {
-            root.iconThemeValue = SettingsData.iconTheme || "System Default";
+    function reloadAllTabToggles() {
+        const tabs = [appearanceTab, typographyTab, iconsTab, toolkitsTab, targetsTab, backupsTab];
+        for (let i = 0; i < tabs.length; i++) {
+            if (tabs[i] && typeof tabs[i].loadValue === "function")
+                tabs[i].loadValue();
         }
-
-        target: SettingsData
     }
 
     Connections {
         function onPluginDataChanged(changedPluginId) {
-            if (changedPluginId === root.pluginId)
+            if (changedPluginId === root.pluginId) {
                 root.reloadPluginValues();
-
+                root.reloadAllTabToggles();
+            }
         }
 
         target: root.pluginService
@@ -1103,36 +1047,42 @@ PluginSettings {
     }
 
     ThemeSyncAppearanceTab {
+        id: appearanceTab
         width: parent.width
         visible: root.currentTab === "appearance"
         root: root
     }
 
     ThemeSyncTypographyTab {
+        id: typographyTab
         width: parent.width
         visible: root.currentTab === "typography"
         root: root
     }
 
     ThemeSyncIconsCursorTab {
+        id: iconsTab
         width: parent.width
         visible: root.currentTab === "icons"
         root: root
     }
 
     ThemeSyncToolkitsTab {
+        id: toolkitsTab
         width: parent.width
         visible: root.currentTab === "toolkits"
         root: root
     }
 
     ThemeSyncTargetsTab {
+        id: targetsTab
         width: parent.width
         visible: root.currentTab === "targets"
         root: root
     }
 
     ThemeSyncBackupsTab {
+        id: backupsTab
         width: parent.width
         visible: root.currentTab === "sync"
         root: root

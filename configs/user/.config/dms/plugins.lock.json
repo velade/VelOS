@@ -27,7 +27,7 @@
     "dankKDEConnect": {
       "repo": "https://github.com/duxlabs-dev/dux-plugins",
       "path": "DankKDEConnect",
-      "commit": "8721d2b15303006a670d24ea4f92d50bf601260c"
+      "commit": "6c492c222574ce56b044efac94eae397d6e773ff"
     },
     "dankStickerSearch": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
@@ -45,12 +45,12 @@
     },
     "dmsThemeSync": {
       "repo": "https://github.com/arqueon/dms-theme-sync",
-      "commit": "381949b66781368d0f58d1cfe2631972a7821f82"
+      "commit": "e9445c1146996877fcce0629a875c0c9d616a95e"
     },
     "emojiPicker": {
       "repo": "https://github.com/hthienloc/dms-plugins",
       "path": "emojiPicker",
-      "commit": "aa909d79ad0dfe70c39a02d836aa96b32e483abc"
+      "commit": "cbac590a0ade1fac239972e829de9dd1c5ad4fd7"
     },
     "neteaseLyrics": {
       "repo": "https://github.com/mijiaoqvq/dms-netease-lyrics",
@@ -59,7 +59,7 @@
     "niriDS": {
       "repo": "https://github.com/hthienloc/dms-plugins",
       "path": "niriDS",
-      "commit": "aa909d79ad0dfe70c39a02d836aa96b32e483abc"
+      "commit": "cbac590a0ade1fac239972e829de9dd1c5ad4fd7"
     },
     "orbitBluetooth": {
       "repo": "https://github.com/lung595/orbitBluetooth",
@@ -67,7 +67,7 @@
     },
     "screenCaptureToolbar": {
       "repo": "https://github.com/JDKamalakar/DMS-ScreenCapture_Toolbar",
-      "commit": "3218832e1ad8e617e4e94b18af3f38c313b2d379"
+      "commit": "5ea5f3f17c75da33362f5c1fab198d9adba7bf8e"
     },
     "systemMonitor": {
       "repo": "https://github.com/chr314/dms-system-monitor",
