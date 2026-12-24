@@ -23,7 +23,7 @@ from PySide6.QtGui import QFont, QFontDatabase, QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 APP_DIR = Path(__file__).resolve().parent
-VELOS_RELEASE_API = "https://api.github.com/repos/velade/VelOS/releases/latest"
+VELOS_RELEASE_API = "https://api.github.com/repos/velade/VelOS/releases?per_page=30"
 VENTOY_RELEASE_API = "https://api.github.com/repos/ventoy/Ventoy/releases/latest"
 ARCH_ISO_URLS = [
     "https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso",
@@ -631,12 +631,32 @@ class LauncherBackend(QObject):
         try:
             req = urllib.request.Request(VELOS_RELEASE_API, headers={"User-Agent": "VelOS-Desktop-Launcher"})
             with urllib.request.urlopen(req, timeout=20) as resp:
-                rel = json.loads(resp.read().decode("utf-8"))
+                raw_data = json.loads(resp.read().decode("utf-8"))
         except Exception:
             if local_iso:
                 self.downloadProgress.emit(1.0, f"無法連線至 GitHub，改用本機映像：{local_iso.name}")
                 return local_iso
             raise
+
+        releases = raw_data if isinstance(raw_data, list) else [raw_data]
+        rel = None
+        for item in releases:
+            if not isinstance(item, dict) or item.get("draft") or item.get("prerelease"):
+                continue
+            item_assets = item.get("assets") or []
+            has_iso = any(
+                (a.get("name") or "").lower().endswith(".iso") or ".iso.7z." in (a.get("name") or "").lower()
+                for a in item_assets
+            )
+            if has_iso:
+                rel = item
+                break
+
+        if not rel:
+            if local_iso:
+                self.downloadProgress.emit(1.0, f"線上未找到含 ISO 的 Release，改用本機映像：{local_iso.name}")
+                return local_iso
+            raise RuntimeError("線上未找到包含 VelOS ISO 映像的 Release。")
 
         tag = rel.get("tag_name") or "latest"
         remote_ver = _parse_velos_version(tag)
