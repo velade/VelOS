@@ -10,6 +10,17 @@
 
 ---
 
+## [v2026.12.24-2138] - 2026-12-24（配置更新・ISO 無須更新）
+
+> [!NOTE]
+> 本次僅為**雲端配置更新（無附帶 ISO）**。VelOS 安裝精靈於安裝期間會自動從 `Stable` 分支拉取最新配置，**既有 ISO（`v2026.12.20-0920`）無須重新下載或更新**。
+
+### ✨ 配置更新
+- **同步 `niri` 最新腳本與圖示資源**：新增 `~/.config/niri/assets/{proxy-off.png,proxy-on.png}` 並更新 `mihomo_auto_mode.py`。
+- **同步系統與桌面配置**：更新 `linux-trackpad-driver/config.toml`、`DankMaterialShell` / `dms`、`fcitx5` 及 GTK/Qt 主題配色。
+
+---
+
 ## [v2026.12.20-0920] - 2026-12-20
 
 ### ✨ 功能與體驗調整

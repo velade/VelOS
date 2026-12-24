@@ -104,7 +104,27 @@ unsetproxy() {
     system_info "Off"
 }
 
-unsetproxy
+# 同步最新代理狀態至 VELOS_PROXY（環境變數不存在時視為 Off）
+_velos_proxy_env=""
+if [[ -r "${XDG_RUNTIME_DIR:-/run/user/$UID}/velos-proxy.env" && -r /run/velos-proxy.env ]]; then
+    if [[ "${XDG_RUNTIME_DIR:-/run/user/$UID}/velos-proxy.env" -nt /run/velos-proxy.env ]]; then
+        _velos_proxy_env="${XDG_RUNTIME_DIR:-/run/user/$UID}/velos-proxy.env"
+    else
+        _velos_proxy_env="/run/velos-proxy.env"
+    fi
+elif [[ -r "${XDG_RUNTIME_DIR:-/run/user/$UID}/velos-proxy.env" ]]; then
+    _velos_proxy_env="${XDG_RUNTIME_DIR:-/run/user/$UID}/velos-proxy.env"
+elif [[ -r /run/velos-proxy.env ]]; then
+    _velos_proxy_env="/run/velos-proxy.env"
+fi
+[[ -n "$_velos_proxy_env" ]] && source "$_velos_proxy_env"
+unset _velos_proxy_env
+
+if [[ "${VELOS_PROXY:-Off}" == "On" ]]; then
+    system_info "On"
+else
+    system_info "Off"
+fi
 
 # 備份配置檔案
 backupconfig() (

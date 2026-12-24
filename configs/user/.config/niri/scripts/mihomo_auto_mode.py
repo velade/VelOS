@@ -1,181 +1,205 @@
 #!/usr/bin/env python3
-"""根據網路連通性自動切換 Mihomo Party 核心模式與虛擬網卡 (TUN) 狀態。
+"""根據網路連通性自動控制 root 使用者下的 ShellCrash 狀態。
 
 邏輯：
 - 網路未連接：不做任何變更
-- 網路已連接但無法直連 Google：設為規則模式 (rule) + 開啟虛擬網卡 (tun.enable = true)
-- 網路已連接且可以直連 Google：設為直連模式 (direct) + 關閉虛擬網卡 (tun.enable = false)
+- 網路已連接但無法直連 Google：啟動 ShellCrash（若已在運行但非 rule 模式，則切回 rule 模式）
+- 網路已連接且可以直連 Google：停止 ShellCrash（透過 start.sh stop 清理 TUN 與防火牆規則，恢復純直連）
 """
 
 import argparse
-import http.client
+import concurrent.futures
+import fcntl
 import json
 import os
+import pwd
 import re
+import shutil
 import signal
 import socket
+import ssl
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
-import concurrent.futures
-from urllib.parse import urlparse
 
 
-MIHOMO_PARTY_CONFIG = os.path.expanduser("~/.config/mihomo-party/config.yaml")
-MIHOMO_CORE_CONFIG = os.path.expanduser("~/.config/mihomo-party/mihomo.yaml")
+SERVICE_UNIT_FILE = "/etc/systemd/system/shellcrash.service"
+ROOT_INSTALLED_SCRIPT = "/usr/local/libexec/vel-loader/mihomo_auto_mode.py"
+SYSTEM_PROXY_ENV_FILE = "/run/velos-proxy.env"
+DEFAULT_CRASH_DIRS = (
+    "/usr/share/ShellCrash",
+    "/etc/ShellCrash",
+    "/root/ShellCrash",
+)
 DOMESTIC_PROBE_TARGETS = (
     ("223.5.5.5", 53),
     ("223.6.6.6", 53),
     ("119.29.29.29", 53),
 )
 GOOGLE_PROBE_TARGETS = (
-    ("142.250.190.78", 443),
-    ("172.217.160.110", 443),
-    ("8.8.8.8", 443),
+    ("142.250.190.78", 443, "www.google.com"),
+    ("172.217.160.110", 443, "www.google.com"),
+    ("142.250.80.46", 443, "www.google.com"),
 )
 
 
-class UnixHTTPConnection(http.client.HTTPConnection):
-    def __init__(self, socket_path, timeout=5):
-        super().__init__("localhost", timeout=timeout)
-        self.socket_path = socket_path
-
-    def connect(self):
-        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        sock.settimeout(self.timeout)
-        sock.connect(self.socket_path)
-        self.sock = sock
-
-
-def find_mihomo_socket():
-    """從運行中的 mihomo 核心行程取得 -ext-ctl-unix socket 路徑。"""
-    try:
-        entries = os.listdir("/proc")
-    except OSError:
+def _extract_dir_from_unit(unit_path=SERVICE_UNIT_FILE):
+    if not os.path.isfile(unit_path):
         return None
-
-    candidates = []
-    for entry in entries:
-        if not entry.isdigit():
-            continue
-        try:
-            with open(f"/proc/{entry}/cmdline", "rb") as f:
-                args = [a.decode("utf-8", errors="ignore") for a in f.read().split(b"\x00") if a]
-        except OSError:
-            continue
-
-        if not args or "mihomo" not in os.path.basename(args[0]).lower():
-            continue
-        for i, arg in enumerate(args):
-            if arg == "-ext-ctl-unix" and i + 1 < len(args):
-                sock_path = args[i + 1]
-                if os.path.exists(sock_path):
-                    candidates.append((int(entry), sock_path))
-
-    # 優先回傳最新啟動的行程 socket
-    candidates.sort(reverse=True)
-    return candidates[0][1] if candidates else None
-
-
-def mihomo_request(sock_path, method, path, payload=None):
-    conn = UnixHTTPConnection(sock_path, timeout=5)
     try:
-        headers = {}
-        body = None
-        if payload is not None:
-            body = json.dumps(payload).encode("utf-8")
-            headers["Content-Type"] = "application/json"
-        conn.request(method, path, body=body, headers=headers)
-        resp = conn.getresponse()
-        raw = resp.read()
-        if resp.status >= 400:
-            raise RuntimeError(f"Mihomo API {method} {path} failed: {resp.status} {raw.decode('utf-8', 'ignore')}")
-        return json.loads(raw.decode("utf-8")) if raw else None
-    finally:
-        conn.close()
-
-
-def is_network_connected():
-    if not has_default_route():
-        return False
-    return check_any_tcp(DOMESTIC_PROBE_TARGETS, timeout=1.2)
-
-
-def _get_physical_bind_ip():
-    """取得非 TUN / 虛擬網卡的實體介面 IPv4 位址，用於繞過 TUN 探測。"""
-    virtual_prefixes = ("tun", "utun", "tap", "wg", "tailscale", "zt", "mihomo", "meta", "docker", "br-", "veth", "virbr")
-    try:
-        res = subprocess.run(
-            ["ip", "-4", "-o", "addr", "show", "scope", "global"],
-            capture_output=True,
-            text=True,
-            timeout=2,
-        )
-        for line in res.stdout.splitlines():
-            parts = line.split()
-            if len(parts) < 4:
-                continue
-            ifname = parts[1].lower()
-            if any(ifname.startswith(p) or p in ifname for p in virtual_prefixes):
-                continue
-            cidr = parts[3]
-            ip_addr = cidr.split("/", 1)[0]
-            if ip_addr:
-                return ip_addr
-    except Exception:
+        with open(unit_path, "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                stripped = line.strip()
+                if stripped.startswith(("ExecStartPre=", "ExecStart=")):
+                    m = re.search(r"(/[^ \t]+/ShellCrash)", stripped)
+                    if m and os.path.isfile(os.path.join(m.group(1), "start.sh")):
+                        return m.group(1)
+    except OSError:
         pass
     return None
 
 
-def _probe_tcp(host, port, timeout, bind_ip=None):
+def find_shellcrash_dir(override_dir=None):
+    """尋找包含 start.sh 的 ShellCrash 安裝目錄。"""
+    candidates = []
+    if override_dir:
+        candidates.append(override_dir)
+    env_dir = os.environ.get("CRASHDIR")
+    if env_dir:
+        candidates.append(env_dir)
+    unit_dir = _extract_dir_from_unit()
+    if unit_dir:
+        candidates.append(unit_dir)
+    candidates.extend(DEFAULT_CRASH_DIRS)
+
+    for path in candidates:
+        if path and os.path.isfile(os.path.join(path, "start.sh")):
+            return path
+    return None
+
+
+def _parse_int(val, default):
     try:
-        af = socket.AF_INET6 if ":" in host else socket.AF_INET
-        sock = socket.socket(af, socket.SOCK_STREAM)
-        sock.settimeout(timeout)
-        with sock:
-            if bind_ip and af == socket.AF_INET:
-                sock.bind((bind_ip, 0))
-            sock.connect((host, port))
+        return int(str(val).strip())
+    except (TypeError, ValueError):
+        return default
+
+
+def load_shellcrash_config(crash_dir):
+    """解析 <crash_dir>/configs/ShellCrash.cfg（不依賴 PyYAML）。"""
+    cfg_path = os.path.join(crash_dir, "configs", "ShellCrash.cfg")
+    raw = {}
+    if os.path.isfile(cfg_path):
+        try:
+            with open(cfg_path, "r", encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    stripped = line.strip()
+                    if not stripped or stripped.startswith("#") or "=" not in stripped:
+                        continue
+                    key, val = stripped.split("=", 1)
+                    key = key.strip()
+                    val = val.strip()
+                    if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+                        val = val[1:-1]
+                    raw[key] = val
+        except OSError:
+            pass
+
+    db_port = _parse_int(raw.get("db_port"), 9999)
+    redir_port = _parse_int(raw.get("redir_port"), 7892)
+    fwmark = _parse_int(raw.get("fwmark"), redir_port)
+    return {
+        "db_port": db_port,
+        "secret": raw.get("secret", ""),
+        "redir_port": redir_port,
+        "fwmark": fwmark,
+        "routing_mark": fwmark + 2,
+        "redir_mod": raw.get("redir_mod", "Tun"),
+    }
+
+
+def is_shellcrash_running():
+    """判斷 ShellCrash 服務或 CrashCore 核心是否正在運行。"""
+    try:
+        res = subprocess.run(
+            ["systemctl", "is-active", "--quiet", "shellcrash.service"],
+            timeout=2,
+        )
+        if res.returncode == 0:
             return True
+    except Exception:
+        pass
+
+    try:
+        entries = os.listdir("/proc")
     except OSError:
         return False
 
-
-def check_any_tcp(targets, timeout=1.5, bind_ip=None):
-    """並行探測多個 IP:Port，只要任一最快連通即立刻回傳 True。"""
-    if not targets:
-        return False
-    max_workers = len(targets)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futures = [pool.submit(_probe_tcp, host, port, timeout, bind_ip) for host, port in targets]
+    for entry in entries:
+        if not entry.isdigit():
+            continue
         try:
-            for fut in concurrent.futures.as_completed(futures, timeout=timeout + 0.2):
-                if fut.result():
+            with open(f"/proc/{entry}/comm", "r", encoding="utf-8", errors="ignore") as f:
+                if f.read().strip() == "CrashCore":
                     return True
-        except (concurrent.futures.TimeoutError, TimeoutError):
+        except OSError:
+            pass
+        try:
+            with open(f"/proc/{entry}/cmdline", "rb") as f:
+                argv0 = f.read().split(b"\x00", 1)[0].decode("utf-8", errors="ignore")
+            if argv0 and os.path.basename(argv0) == "CrashCore":
+                return True
+        except OSError:
             pass
     return False
 
 
-def can_reach_google_direct(sock_path, current_cfg):
-    """繞過 TUN 測試底層實體網路是否能直連 Google。"""
-    prev_mode = current_cfg.get("mode", "rule")
-    switched_temp = False
-    bind_ip = _get_physical_bind_ip()
-    try:
-        if prev_mode != "direct":
-            mihomo_request(sock_path, "PATCH", "/configs", {"mode": "direct"})
-            switched_temp = True
-            time.sleep(0.1)
-        return check_any_tcp(GOOGLE_PROBE_TARGETS, timeout=1.5, bind_ip=bind_ip)
-    finally:
-        if switched_temp:
-            try:
-                mihomo_request(sock_path, "PATCH", "/configs", {"mode": prev_mode})
-            except Exception:
-                pass
+def mihomo_http_request(db_port, secret, method, path, payload=None, timeout=3.0):
+    """透過 ShellCrash 暴露的 Mihomo HTTP 控制接口呼叫 API。"""
+    url = f"http://127.0.0.1:{db_port}{path}"
+    headers = {}
+    body = None
+    if secret:
+        headers["Authorization"] = f"Bearer {secret}"
+    if payload is not None:
+        body = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+
+    req = urllib.request.Request(url, data=body, headers=headers, method=method)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(req, timeout=timeout) as resp:
+        raw = resp.read()
+        return json.loads(raw.decode("utf-8")) if raw else None
+
+
+def run_shellcrash_action(crash_dir, action):
+    """以 root 身分執行 ShellCrash start.sh start|stop。"""
+    if os.geteuid() != 0:
+        raise PermissionError(
+            "需要 root 權限才能啟停 ShellCrash（請用 sudo 執行或在 VelLoader 設定視窗註冊為系統級腳本）"
+        )
+
+    start_sh = os.path.join(crash_dir, "start.sh")
+    env = os.environ.copy()
+    # ShellCrash 的 start.sh 會檢查 $USER == "root" 以決定是否走 systemctl 管理服務
+    env["USER"] = "root"
+    env["HOME"] = "/root"
+    env["CRASHDIR"] = crash_dir
+    env["PATH"] = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+    res = subprocess.run(
+        ["/bin/bash", start_sh, action],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if res.returncode != 0:
+        detail = (res.stderr or res.stdout or "").strip()
+        raise RuntimeError(f"ShellCrash start.sh {action} 失敗 (code {res.returncode}): {detail}")
 
 
 def has_default_route():
@@ -191,332 +215,850 @@ def has_default_route():
         return False
 
 
-def load_mcp_settings():
-    """從 Clash Party config.yaml 讀取 MCP 設定（不依賴 PyYAML）。"""
-    if not os.path.exists(MIHOMO_PARTY_CONFIG):
-        return False, 28765, ""
-    enabled = False
-    port = 28765
-    token = ""
-    try:
-        with open(MIHOMO_PARTY_CONFIG, "r", encoding="utf-8", errors="ignore") as f:
-            for line in f:
-                m_en = re.match(r"^mcpEnabled:\s*(true|false)\s*$", line.strip(), re.I)
-                if m_en:
-                    enabled = m_en.group(1).lower() == "true"
-                m_port = re.match(r"^mcpPort:\s*(\d+)\s*$", line.strip())
-                if m_port:
-                    port = int(m_port.group(1))
-                m_tok = re.match(r"^mcpToken:\s*['\"]?([^'\"\s]+)['\"]?\s*$", line.strip())
-                if m_tok:
-                    token = m_tok.group(1)
-    except OSError:
-        pass
-    return enabled, port, token
-
-
-def _call_mcp_tool(port, token, tool_name, arguments=None):
-    """透過 Clash Party 2.0+ MCP HTTP 接口呼叫具名工具並檢查回傳錯誤。"""
-    url = f"http://127.0.0.1:{port}/mcp"
-    headers = {
-        "Content-Type": "application/json",
-        "Accept": "application/json, text/event-stream",
-        "Authorization": f"Bearer {token}",
-    }
-
-    def _post(payload_dict):
-        data = json.dumps(payload_dict).encode("utf-8")
-        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        with opener.open(req, timeout=5) as resp:
-            raw = resp.read().decode("utf-8", errors="ignore")
-        # 支援一般 JSON 與 SSE (data: {...}) 格式
-        if raw.lstrip().startswith("data:") or "\ndata:" in raw:
-            for line in raw.splitlines():
-                if line.startswith("data:"):
-                    raw = line[5:].strip()
-                    break
-        parsed = json.loads(raw) if raw.strip() else {}
-        if "error" in parsed:
-            raise RuntimeError(f"MCP error: {parsed['error']}")
-        result = parsed.get("result", {})
-        if isinstance(result, dict) and result.get("isError"):
-            raise RuntimeError(f"MCP tool {tool_name} failed: {result.get('content')}")
-        return result
-
-    _post({
-        "jsonrpc": "2.0",
-        "id": 1,
-        "method": "initialize",
-        "params": {
-            "protocolVersion": "2024-11-05",
-            "capabilities": {},
-            "clientInfo": {"name": "mihomo_auto_mode", "version": "2.0"},
-        },
-    })
-    return _post({
-        "jsonrpc": "2.0",
-        "id": 2,
-        "method": "tools/call",
-        "params": {
-            "name": tool_name,
-            "arguments": arguments if arguments is not None else {},
-        },
-    })
-
-
-def read_mihomo_yaml_state(path=MIHOMO_CORE_CONFIG):
-    """讀取 ~/.config/mihomo-party/mihomo.yaml 中持久化的 mode 與 tun.enable。"""
-    mode = None
-    tun_enable = None
-    if not os.path.exists(path):
-        return mode, tun_enable
-    in_tun = False
-    try:
-        with open(path, "r", encoding="utf-8", errors="ignore") as f:
-            for raw_line in f:
-                stripped = raw_line.strip()
-                if not stripped or stripped.startswith("#"):
-                    continue
-                if not raw_line[0].isspace():
-                    in_tun = bool(re.match(r"^tun:\s*(#.*)?$", stripped))
-                    m_mode = re.match(r"^mode:\s*([A-Za-z0-9_-]+)", stripped)
-                    if m_mode:
-                        mode = m_mode.group(1).lower()
-                elif in_tun:
-                    m_en = re.match(r"^enable:\s*(true|false)\b", stripped, re.I)
-                    if m_en:
-                        tun_enable = m_en.group(1).lower() == "true"
-    except OSError:
-        pass
-    return mode, tun_enable
-
-
-def write_mihomo_yaml_state(target_mode, target_tun, path=MIHOMO_CORE_CONFIG):
-    """安全更新 mihomo.yaml 中的 mode 與 tun.enable（不影響 dns.enable / sniffer.enable）。"""
-    if not os.path.exists(path):
-        return False
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        lines = f.readlines()
-
-    out = []
-    in_tun = False
-    mode_written = False
-    tun_written = False
-    tun_str = "true" if target_tun else "false"
-
-    for raw_line in lines:
-        stripped = raw_line.strip()
-        if stripped and not stripped.startswith("#") and not raw_line[0].isspace():
-            if in_tun and not tun_written:
-                out.append(f"  enable: {tun_str}\n")
-                tun_written = True
-            in_tun = bool(re.match(r"^tun:\s*(#.*)?$", stripped))
-            m_mode = re.match(r"^(mode:\s*)([A-Za-z0-9_-]+)(.*)$", raw_line.rstrip("\r\n"))
-            if m_mode:
-                eol = "\r\n" if raw_line.endswith("\r\n") else ("\n" if raw_line.endswith("\n") else "")
-                out.append(f"{m_mode.group(1)}{target_mode}{m_mode.group(3)}{eol}")
-                mode_written = True
-                continue
-        elif in_tun and stripped and not stripped.startswith("#"):
-            m_en = re.match(r"^(\s+enable:\s*)(true|false)\b(.*)$", raw_line.rstrip("\r\n"), re.I)
-            if m_en:
-                eol = "\r\n" if raw_line.endswith("\r\n") else ("\n" if raw_line.endswith("\n") else "")
-                out.append(f"{m_en.group(1)}{tun_str}{m_en.group(3)}{eol}")
-                tun_written = True
-                continue
-        out.append(raw_line)
-
-    if in_tun and not tun_written:
-        out.append(f"  enable: {tun_str}\n")
-        tun_written = True
-    if not mode_written:
-        out.insert(0, f"mode: {target_mode}\n")
-    if not tun_written:
-        out.append(f"tun:\n  enable: {tun_str}\n")
-
-    tmp_path = f"{path}.tmp.{os.getpid()}"
-    with open(tmp_path, "w", encoding="utf-8") as f:
-        f.writelines(out)
-    os.replace(tmp_path, path)
-    return True
-
-
-def _find_mihomo_party_pids():
-    """找出目前使用者的 Clash Party (mihomo-party) 行程 PID（區分主行程與子行程）。"""
-    uid = os.getuid()
-    main_pids = []
-    child_pids = []
-    try:
-        entries = os.listdir("/proc")
-    except OSError:
-        return main_pids, child_pids
-
-    for entry in entries:
-        if not entry.isdigit():
-            continue
-        pid = int(entry)
-        if pid == os.getpid():
-            continue
-        proc_dir = f"/proc/{pid}"
-        try:
-            if os.stat(proc_dir).st_uid != uid:
-                continue
-            with open(f"{proc_dir}/cmdline", "rb") as f:
-                args = [a.decode("utf-8", errors="ignore") for a in f.read().split(b"\x00") if a]
-        except OSError:
-            continue
-        if args and os.path.basename(args[0]).lower() == "mihomo-party":
-            if any(a.startswith("--type=") for a in args[1:]):
-                child_pids.append(pid)
-            else:
-                main_pids.append(pid)
-    return main_pids, child_pids
-
-
-def restart_clash_party_externally():
-    """從外部優雅終止並重新啟動 Clash Party，確保核心、UI 與托盤圖示同步。"""
-    main_pids, child_pids = _find_mihomo_party_pids()
-    # 先僅向 Electron 主行程發送 SIGTERM，觸發 cleanupBeforeExit() 優雅關閉 root sidecar 核心
-    targets = main_pids if main_pids else child_pids
-    for pid in targets:
-        try:
-            os.kill(pid, signal.SIGTERM)
-        except OSError:
-            pass
-
-    all_pids = main_pids + child_pids
-    deadline = time.monotonic() + 5.0
-    alive = [p for p in all_pids if os.path.exists(f"/proc/{p}")]
-    while alive and time.monotonic() < deadline:
-        time.sleep(0.1)
-        alive = [p for p in alive if os.path.exists(f"/proc/{p}")]
-
-    if alive:
-        for pid in alive:
-            try:
-                os.kill(pid, signal.SIGKILL)
-            except OSError:
-                pass
-        time.sleep(0.3)
-
-    subprocess.Popen(
-        ["mihomo-party"],
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        start_new_session=True,
+def _get_physical_bind_ip():
+    """取得非 TUN / 虛擬網卡的實體介面 IPv4 位址，用於輔助繞過 TUN 探測。"""
+    virtual_prefixes = (
+        "tun",
+        "utun",
+        "tap",
+        "wg",
+        "tailscale",
+        "zt",
+        "mihomo",
+        "meta",
+        "docker",
+        "br-",
+        "veth",
+        "virbr",
     )
-
-
-def _is_tcp_open(host, port):
     try:
-        with socket.create_connection((host, port), timeout=0.5):
+        res = subprocess.run(
+            ["ip", "-4", "-o", "addr", "show", "scope", "global"],
+            capture_output=True,
+            text=True,
+            timeout=2,
+        )
+        for line in res.stdout.splitlines():
+            parts = line.split()
+            if len(parts) < 4:
+                continue
+            ifname = parts[1].lower()
+            if any(ifname.startswith(p) or p in ifname for p in virtual_prefixes):
+                continue
+            ip_addr = parts[3].split("/", 1)[0]
+            if ip_addr:
+                return ip_addr
+    except Exception:
+        pass
+    return None
+
+
+def _probe_tcp(host, port, timeout, bind_ip=None, fwmark=None):
+    try:
+        af = socket.AF_INET6 if ":" in host else socket.AF_INET
+        sock = socket.socket(af, socket.SOCK_STREAM)
+        sock.settimeout(timeout)
+        with sock:
+            if fwmark is not None and os.geteuid() == 0:
+                try:
+                    so_mark = getattr(socket, "SO_MARK", 36)
+                    sock.setsockopt(socket.SOL_SOCKET, so_mark, int(fwmark))
+                except OSError:
+                    pass
+            if bind_ip and af == socket.AF_INET:
+                try:
+                    sock.bind((bind_ip, 0))
+                except OSError:
+                    pass
+            sock.connect((host, port))
             return True
     except OSError:
         return False
 
 
-def apply_auto_mode(wait_mihomo_s=15):
-    mcp_enabled, mcp_port, mcp_token = load_mcp_settings()
-    deadline = time.monotonic() + wait_mihomo_s
-    sock_path = find_mihomo_socket()
-    while time.monotonic() < deadline:
-        mcp_ready = (not mcp_enabled) or _is_tcp_open("127.0.0.1", mcp_port)
-        if sock_path and mcp_ready:
-            break
-        time.sleep(0.5)
-        if not sock_path:
-            sock_path = find_mihomo_socket()
+def check_any_tcp(targets, timeout=1.5, bind_ip=None, fwmark=None):
+    """並行探測多個 IP:Port，只要任一最快連通即立刻回傳 True。"""
+    if not targets:
+        return False
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=len(targets))
+    futures = [
+        pool.submit(_probe_tcp, host, port, timeout, bind_ip, fwmark)
+        for host, port in targets
+    ]
+    try:
+        for fut in concurrent.futures.as_completed(futures, timeout=timeout + 0.2):
+            try:
+                if fut.result():
+                    return True
+            except Exception:
+                pass
+    except (concurrent.futures.TimeoutError, TimeoutError):
+        pass
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+    return False
 
-    if not sock_path:
-        print("找不到運行中的 mihomo 核心控制 socket，跳過。", file=sys.stderr)
+
+def _probe_tls(host, port, sni_host, timeout=1.8, bind_ip=None, fwmark=None):
+    """直接對指定 IP:port 建立 TCP 連線並完成 TLS + SNI 握手（不走 DNS，避免 utun 本地假 SYN-ACK）。"""
+    ctx = ssl.create_default_context()
+    try:
+        af = socket.AF_INET6 if ":" in host else socket.AF_INET
+        sock = socket.socket(af, socket.SOCK_STREAM)
+        sock.settimeout(timeout)
+        with sock:
+            if fwmark is not None and os.geteuid() == 0:
+                try:
+                    so_mark = getattr(socket, "SO_MARK", 36)
+                    sock.setsockopt(socket.SOL_SOCKET, so_mark, int(fwmark))
+                except OSError:
+                    pass
+            if bind_ip and af == socket.AF_INET:
+                try:
+                    sock.bind((bind_ip, 0))
+                except OSError:
+                    pass
+            sock.connect((host, port))
+            with ctx.wrap_socket(sock, server_hostname=sni_host):
+                return True
+    except (OSError, ssl.SSLError):
+        return False
+
+
+def check_any_tls(targets, timeout=1.8, bind_ip=None, fwmark=None):
+    """並行探測多個 (IP, Port, SNI)，只要任一最快完成 TLS 握手即立刻回傳 True。"""
+    if not targets:
+        return False
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=len(targets))
+    futures = [
+        pool.submit(_probe_tls, host, port, sni_host, timeout, bind_ip, fwmark)
+        for host, port, sni_host in targets
+    ]
+    try:
+        for fut in concurrent.futures.as_completed(futures, timeout=timeout + 0.3):
+            try:
+                if fut.result():
+                    return True
+            except Exception:
+                pass
+    except (concurrent.futures.TimeoutError, TimeoutError):
+        pass
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+    return False
+
+
+def is_network_connected(routing_mark=None):
+    if not has_default_route():
+        return False
+    return check_any_tcp(DOMESTIC_PROBE_TARGETS, timeout=1.2, fwmark=routing_mark)
+
+
+def can_reach_google_direct(sc_running, cfg):
+    """繞過 ShellCrash 代理與防火牆規則測試底層實體網路是否能直連 Google。"""
+    bind_ip = _get_physical_bind_ip()
+    if os.geteuid() == 0:
+        # root 可直接設置 SO_MARK = routing_mark，精準繞過 table inet shellcrash / iptables
+        return check_any_tls(
+            GOOGLE_PROBE_TARGETS,
+            timeout=1.8,
+            bind_ip=bind_ip,
+            fwmark=cfg["routing_mark"],
+        )
+
+    prev_mode = None
+    switched_temp = False
+    try:
+        if sc_running:
+            try:
+                cur_cfg = mihomo_http_request(cfg["db_port"], cfg["secret"], "GET", "/configs")
+                prev_mode = cur_cfg.get("mode") if isinstance(cur_cfg, dict) else None
+                if prev_mode and prev_mode.lower() != "direct":
+                    mihomo_http_request(
+                        cfg["db_port"],
+                        cfg["secret"],
+                        "PATCH",
+                        "/configs",
+                        {"mode": "direct"},
+                    )
+                    switched_temp = True
+                    time.sleep(0.1)
+            except Exception:
+                pass
+        return check_any_tls(GOOGLE_PROBE_TARGETS, timeout=1.8, bind_ip=bind_ip)
+    finally:
+        if switched_temp and prev_mode:
+            try:
+                mihomo_http_request(
+                    cfg["db_port"],
+                    cfg["secret"],
+                    "PATCH",
+                    "/configs",
+                    {"mode": prev_mode},
+                )
+            except Exception:
+                pass
+
+
+def _wait_api_and_ensure_rule(cfg, timeout_s=5.0):
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        try:
+            cur_cfg = mihomo_http_request(cfg["db_port"], cfg["secret"], "GET", "/configs", timeout=1.5)
+            cur_mode = cur_cfg.get("mode") if isinstance(cur_cfg, dict) else None
+            if cur_mode and cur_mode.lower() != "rule":
+                mihomo_http_request(
+                    cfg["db_port"],
+                    cfg["secret"],
+                    "PATCH",
+                    "/configs",
+                    {"mode": "rule"},
+                    timeout=2.0,
+                )
+            return True
+        except Exception:
+            time.sleep(0.3)
+    return False
+
+
+def get_user_proxy_env_file(uid=None):
+    if uid is None:
+        xdg = os.environ.get("XDG_RUNTIME_DIR")
+        if xdg:
+            return os.path.join(xdg, "velos-proxy.env")
+        uid = os.getuid()
+    return f"/run/user/{uid}/velos-proxy.env"
+
+
+def _write_env_file_atomic(path, state):
+    parent = os.path.dirname(path)
+    if not parent or not os.path.isdir(parent):
+        return False
+    tmp_path = f"{path}.tmp.{os.getpid()}"
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            f.write(f'export VELOS_PROXY="{state}"\n')
+        os.chmod(tmp_path, 0o644)
+        os.replace(tmp_path, path)
+        return True
+    except OSError:
+        try:
+            if os.path.exists(tmp_path):
+                os.unlink(tmp_path)
+        except OSError:
+            pass
+        return False
+
+
+def get_effective_proxy_state(cfg):
+    """回傳 (state, running, mode)，其中 state 為 'On' 或 'Off'。"""
+    running = is_shellcrash_running()
+    if not running:
+        return "Off", False, None
+    mode = None
+    try:
+        cur_cfg = mihomo_http_request(cfg["db_port"], cfg["secret"], "GET", "/configs", timeout=1.2)
+        if isinstance(cur_cfg, dict):
+            mode = cur_cfg.get("mode")
+    except Exception:
+        mode = None
+    if mode and mode.lower() == "direct":
+        return "Off", True, mode
+    return "On", True, mode
+
+
+def sync_velos_proxy_env(state, update_session_env=True):
+    """同步代理狀態至 VELOS_PROXY 環境變數與狀態檔。"""
+    norm = "On" if str(state).lower() == "on" else "Off"
+    os.environ["VELOS_PROXY"] = norm
+    if os.geteuid() == 0:
+        _write_env_file_atomic(SYSTEM_PROXY_ENV_FILE, norm)
+        return norm
+
+    _write_env_file_atomic(get_user_proxy_env_file(), norm)
+    if update_session_env:
+        if shutil.which("systemctl"):
+            try:
+                subprocess.run(
+                    ["systemctl", "--user", "set-environment", f"VELOS_PROXY={norm}"],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=2,
+                )
+            except Exception:
+                pass
+        if shutil.which("dbus-update-activation-environment"):
+            try:
+                subprocess.run(
+                    ["dbus-update-activation-environment", "--systemd", f"VELOS_PROXY={norm}"],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=2,
+                )
+            except Exception:
+                pass
+    return norm
+
+
+def _find_desktop_user():
+    """找出目前登入的桌面使用者 (uid, gid, username, home)。"""
+    if os.geteuid() != 0:
+        pw = pwd.getpwuid(os.getuid())
+        return pw.pw_uid, pw.pw_gid, pw.pw_name, pw.pw_dir
+
+    sudo_user = os.environ.get("SUDO_USER")
+    if sudo_user and sudo_user != "root":
+        try:
+            pw = pwd.getpwnam(sudo_user)
+            if os.path.exists(f"/run/user/{pw.pw_uid}/bus"):
+                return pw.pw_uid, pw.pw_gid, pw.pw_name, pw.pw_dir
+        except KeyError:
+            pass
+
+    if os.path.isdir("/run/user"):
+        for entry in sorted(os.listdir("/run/user")):
+            if not entry.isdigit():
+                continue
+            uid = int(entry)
+            if uid < 1000:
+                continue
+            if os.path.exists(f"/run/user/{uid}/bus"):
+                try:
+                    pw = pwd.getpwuid(uid)
+                    return pw.pw_uid, pw.pw_gid, pw.pw_name, pw.pw_dir
+                except KeyError:
+                    continue
+    return None
+
+
+def _is_tray_locked(uid):
+    lock_path = f"/run/user/{uid}/velos-proxy-tray.lock"
+    if not os.path.exists(lock_path):
+        return False
+    fd = None
+    try:
+        fd = os.open(lock_path, os.O_RDONLY)
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        return False
+    except BlockingIOError:
+        return True
+    except OSError:
+        return False
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+
+
+def _find_wayland_display(runtime_dir):
+    if os.geteuid() != 0 and os.environ.get("WAYLAND_DISPLAY"):
+        return os.environ["WAYLAND_DISPLAY"]
+    try:
+        for entry in sorted(os.listdir(runtime_dir)):
+            if re.match(r"^wayland-\d+$", entry):
+                return entry
+    except OSError:
+        pass
+    return ""
+
+
+def ensure_tray_running(crash_dir_override=None):
+    """確保系統托盤常駐程式於桌面使用者會話中單實例運行。"""
+    target = _find_desktop_user()
+    if not target:
+        return False
+    uid, gid, username, home = target
+    runtime_dir = f"/run/user/{uid}"
+    if not os.path.exists(os.path.join(runtime_dir, "bus")):
+        return False
+    if _is_tray_locked(uid):
+        return True
+
+    user_script = os.path.join(home, ".config", "niri", "scripts", "mihomo_auto_mode.py")
+    script_path = user_script if os.path.isfile(user_script) else os.path.abspath(__file__)
+    cmd = ["/usr/bin/python3", script_path, "--tray"]
+    if crash_dir_override:
+        cmd.extend(["--crash-dir", crash_dir_override])
+
+    env = {
+        "HOME": home,
+        "USER": username,
+        "LOGNAME": username,
+        "XDG_RUNTIME_DIR": runtime_dir,
+        "DBUS_SESSION_BUS_ADDRESS": f"unix:path={runtime_dir}/bus",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    }
+    wl = _find_wayland_display(runtime_dir)
+    if wl:
+        env["WAYLAND_DISPLAY"] = wl
+    if os.environ.get("DISPLAY"):
+        env["DISPLAY"] = os.environ["DISPLAY"]
+    elif os.path.exists("/tmp/.X11-unix/X0"):
+        env["DISPLAY"] = ":0"
+
+    kwargs = {
+        "env": env,
+        "stdin": subprocess.DEVNULL,
+        "stdout": subprocess.DEVNULL,
+        "stderr": subprocess.DEVNULL,
+        "start_new_session": True,
+    }
+    if os.geteuid() == 0:
+        def _drop_privs():
+            os.initgroups(username, gid)
+            os.setgid(gid)
+            os.setuid(uid)
+
+        kwargs["preexec_fn"] = _drop_privs
+
+    try:
+        subprocess.Popen(cmd, **kwargs)
+        return True
+    except OSError:
+        return False
+
+
+def run_privileged_self(args):
+    """以 root 權限呼叫本腳本子命令（優先 sudo -n 系統級副本，失敗則回退 pkexec）。"""
+    if os.geteuid() == 0:
+        return subprocess.run(
+            ["/usr/bin/python3", os.path.abspath(__file__), *args],
+            capture_output=True,
+            text=True,
+            timeout=40,
+        )
+
+    if os.path.isfile(ROOT_INSTALLED_SCRIPT) and os.access(ROOT_INSTALLED_SCRIPT, os.X_OK):
+        res = subprocess.run(
+            ["sudo", "-n", ROOT_INSTALLED_SCRIPT, *args],
+            capture_output=True,
+            text=True,
+            timeout=40,
+        )
+        if res.returncode == 0:
+            return res
+
+    if shutil.which("pkexec"):
+        return subprocess.run(
+            ["pkexec", "/usr/bin/python3", os.path.abspath(__file__), *args],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+
+    raise PermissionError("需要 root 權限（sudo -n 不可用且找不到 pkexec）")
+
+
+def handle_manual_action(action, crash_dir_override=None):
+    """執行手動 start / stop / toggle 操作並同步 VELOS_PROXY。"""
+    crash_dir = find_shellcrash_dir(crash_dir_override)
+    if not crash_dir:
+        print("找不到 ShellCrash 安裝目錄（未找到 start.sh）。", file=sys.stderr)
         return 1
 
-    if not is_network_connected():
-        print("網路未連接，維持目前 Mihomo 狀態。")
+    cfg = load_shellcrash_config(crash_dir)
+    if action == "toggle":
+        state, _, _ = get_effective_proxy_state(cfg)
+        action = "stop" if state == "On" else "start"
+
+    if action == "start":
+        running = is_shellcrash_running()
+        if not running:
+            try:
+                run_shellcrash_action(crash_dir, "start")
+            except PermissionError as e:
+                print(str(e), file=sys.stderr)
+                return 1
+            _wait_api_and_ensure_rule(cfg, timeout_s=5.0)
+            sync_velos_proxy_env("On")
+            print("已啟動 ShellCrash（規則模式 + TUN）[VELOS_PROXY=On]")
+        else:
+            try:
+                cur_cfg = mihomo_http_request(cfg["db_port"], cfg["secret"], "GET", "/configs")
+                cur_mode = cur_cfg.get("mode") if isinstance(cur_cfg, dict) else None
+                if cur_mode and cur_mode.lower() != "rule":
+                    mihomo_http_request(cfg["db_port"], cfg["secret"], "PATCH", "/configs", {"mode": "rule"})
+            except Exception:
+                pass
+            sync_velos_proxy_env("On")
+            print("ShellCrash 已在運行並確認為 rule 模式 [VELOS_PROXY=On]")
         return 0
 
-    cfg = mihomo_request(sock_path, "GET", "/configs")
-    cur_mode = cfg.get("mode")
-    cur_tun = bool(cfg.get("tun", {}).get("enable", False))
+    if action == "stop":
+        if is_shellcrash_running():
+            try:
+                run_shellcrash_action(crash_dir, "stop")
+            except PermissionError as e:
+                print(str(e), file=sys.stderr)
+                return 1
+            sync_velos_proxy_env("Off")
+            print("已停止 ShellCrash（已恢復直連）[VELOS_PROXY=Off]")
+        else:
+            sync_velos_proxy_env("Off")
+            print("ShellCrash 已處於停止狀態 [VELOS_PROXY=Off]")
+        return 0
 
-    google_ok = can_reach_google_direct(sock_path, cfg)
+    print(f"未知操作: {action}", file=sys.stderr)
+    return 1
+
+
+def _find_tray_icons():
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        os.path.expanduser("~/.config/niri/assets"),
+        os.path.join(os.path.dirname(script_dir), "assets"),
+    ]
+    for base in candidates:
+        on_path = os.path.join(base, "proxy-on.png")
+        off_path = os.path.join(base, "proxy-off.png")
+        if os.path.isfile(on_path) and os.path.isfile(off_path):
+            return on_path, off_path
+    return None, None
+
+
+def run_tray(crash_dir_override=None):
+    """啟動 PySide6 + D-Bus 系統托盤常駐程式，點擊切換並即時監聽外部狀態變更。"""
+    if os.geteuid() == 0:
+        print("托盤程式不可直接以 root 身分運行，請在桌面使用者會話中執行。", file=sys.stderr)
+        return 1
+
+    runtime_dir = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+    os.makedirs(runtime_dir, exist_ok=True)
+    lock_path = os.path.join(runtime_dir, "velos-proxy-tray.lock")
+    lock_fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        os.close(lock_fd)
+        print("托盤已在運行中。")
+        return 0
+
+    from PySide6.QtCore import QObject, QTimer, Signal
+    from PySide6.QtGui import QAction, QIcon
+    from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
+
+    crash_dir = find_shellcrash_dir(crash_dir_override)
+    if not crash_dir:
+        os.close(lock_fd)
+        print("找不到 ShellCrash 安裝目錄。", file=sys.stderr)
+        return 1
+    cfg = load_shellcrash_config(crash_dir)
+    on_icon_path, off_icon_path = _find_tray_icons()
+
+    app = QApplication(["velos-proxy-tray"])
+    app.setQuitOnLastWindowClosed(False)
+
+    icon_on = QIcon(on_icon_path) if on_icon_path else QIcon.fromTheme("network-vpn")
+    icon_off = QIcon(off_icon_path) if off_icon_path else QIcon.fromTheme("network-offline")
+
+    class TrayBridge(QObject):
+        refresh_requested = Signal()
+        action_finished = Signal(bool, str)
+
+    bridge = TrayBridge()
+    tray = QSystemTrayIcon(icon_off, app)
+    menu = QMenu()
+
+    status_action = QAction("ShellCrash 代理：檢測中...", menu)
+    status_action.setEnabled(False)
+    toggle_action = QAction("切換代理狀態", menu)
+    auto_action = QAction("自動檢測並切換", menu)
+    panel_action = QAction("打開控制面板 (Zashboard)", menu)
+    quit_action = QAction("退出托盤", menu)
+
+    menu.addAction(status_action)
+    menu.addSeparator()
+    menu.addAction(toggle_action)
+    menu.addAction(auto_action)
+    menu.addAction(panel_action)
+    menu.addSeparator()
+    menu.addAction(quit_action)
+    tray.setContextMenu(menu)
+
+    state_box = {"last_state": None, "last_mode": None, "last_running": None, "busy": False}
+
+    def update_ui(state, running, mode):
+        is_on = state == "On"
+        tray.setIcon(icon_on if is_on else icon_off)
+        mode_text = mode if mode else ("rule" if is_on else "直連")
+        if running and is_on:
+            label = f"ShellCrash 代理：開啟 ({mode_text})"
+        elif running and not is_on:
+            label = "ShellCrash 代理：關閉 (direct)"
+        else:
+            label = "ShellCrash 代理：關閉 (直連)"
+        status_action.setText(label)
+        tray.setToolTip(f"{label}\n點擊切換狀態")
+        toggle_action.setText("關閉代理 (直連)" if is_on else "開啟代理 (規則模式)")
+        panel_action.setEnabled(running)
+
+    def refresh_state(force_sync=False):
+        nonlocal cfg
+        cfg = load_shellcrash_config(crash_dir)
+        state, running, mode = get_effective_proxy_state(cfg)
+        changed = (
+            force_sync
+            or state != state_box["last_state"]
+            or running != state_box["last_running"]
+            or mode != state_box["last_mode"]
+        )
+        if changed:
+            state_box["last_state"] = state
+            state_box["last_running"] = running
+            state_box["last_mode"] = mode
+            update_ui(state, running, mode)
+            sync_velos_proxy_env(state, update_session_env=True)
+
+    def run_bg_action(cmd_args):
+        if state_box["busy"]:
+            return
+        state_box["busy"] = True
+        toggle_action.setEnabled(False)
+        auto_action.setEnabled(False)
+        tray.setToolTip("ShellCrash 代理：切換中...")
+
+        def _worker():
+            try:
+                res = run_privileged_self(cmd_args)
+                ok = res.returncode == 0
+                msg = (res.stdout if ok else (res.stderr or res.stdout)).strip()
+            except Exception as e:
+                ok = False
+                msg = str(e)
+            bridge.action_finished.emit(ok, msg)
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def on_action_finished(ok, msg):
+        state_box["busy"] = False
+        toggle_action.setEnabled(True)
+        auto_action.setEnabled(True)
+        refresh_state(force_sync=True)
+        if not ok and msg:
+            tray.showMessage("ShellCrash 切換失敗", msg, QSystemTrayIcon.MessageIcon.Warning, 4000)
+
+    def on_toggle():
+        if state_box["busy"]:
+            return
+        cur_state, _, _ = get_effective_proxy_state(cfg)
+        run_bg_action(["--stop"] if cur_state == "On" else ["--start"])
+
+    def on_auto():
+        run_bg_action(["--once"])
+
+    def on_open_panel():
+        url = f"http://127.0.0.1:{cfg['db_port']}/ui"
+        if shutil.which("xdg-open"):
+            subprocess.Popen(
+                ["xdg-open", url],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+
+    def on_activated(reason):
+        if reason == QSystemTrayIcon.ActivationReason.Trigger:
+            on_toggle()
+
+    bridge.refresh_requested.connect(lambda: refresh_state(force_sync=False))
+    bridge.action_finished.connect(on_action_finished)
+    toggle_action.triggered.connect(on_toggle)
+    auto_action.triggered.connect(on_auto)
+    panel_action.triggered.connect(on_open_panel)
+    quit_action.triggered.connect(app.quit)
+    tray.activated.connect(on_activated)
+
+    # 監聽 systemd 系統級 shellcrash.service 狀態變更，即時刷新托盤與 VELOS_PROXY
+    def _dbus_listener():
+        try:
+            import dbus
+            from dbus.mainloop.glib import DBusGMainLoop
+            from gi.repository import GLib
+
+            DBusGMainLoop(set_as_default=True)
+            bus = dbus.SystemBus()
+            unit_path = "/org/freedesktop/systemd1/unit/shellcrash_2eservice"
+
+            def _on_props_changed(*_args, **_kwargs):
+                bridge.refresh_requested.emit()
+
+            def _on_job_removed(_job_id, _job_path, unit_name, _result):
+                if str(unit_name) == "shellcrash.service":
+                    bridge.refresh_requested.emit()
+
+            bus.add_signal_receiver(
+                _on_props_changed,
+                signal_name="PropertiesChanged",
+                dbus_interface="org.freedesktop.DBus.Properties",
+                path=unit_path,
+            )
+            bus.add_signal_receiver(
+                _on_job_removed,
+                signal_name="JobRemoved",
+                dbus_interface="org.freedesktop.systemd1.Manager",
+                path="/org/freedesktop/systemd1",
+            )
+            GLib.MainLoop().run()
+        except Exception:
+            pass
+
+    threading.Thread(target=_dbus_listener, daemon=True).start()
+
+    # 輕量輪詢：補捉直接操作 CrashCore / Zashboard 切換 mode 等非 systemd 事件
+    poll_timer = QTimer(app)
+    poll_timer.setInterval(1500)
+    poll_timer.timeout.connect(lambda: refresh_state(force_sync=False))
+    poll_timer.start()
+
+    def _sig_handler(*_args):
+        app.quit()
+
+    signal.signal(signal.SIGINT, _sig_handler)
+    signal.signal(signal.SIGTERM, _sig_handler)
+
+    refresh_state(force_sync=True)
+    tray.show()
+    try:
+        return app.exec()
+    finally:
+        tray.hide()
+        try:
+            fcntl.flock(lock_fd, fcntl.LOCK_UN)
+        except OSError:
+            pass
+        os.close(lock_fd)
+
+
+def apply_auto_mode(dry_run=False, crash_dir_override=None):
+    crash_dir = find_shellcrash_dir(crash_dir_override)
+    if not crash_dir:
+        print("找不到 ShellCrash 安裝目錄（未找到 start.sh），跳過。", file=sys.stderr)
+        return 1
+
+    cfg = load_shellcrash_config(crash_dir)
+    if not is_network_connected(routing_mark=cfg["routing_mark"]):
+        state, _, _ = get_effective_proxy_state(cfg)
+        if not dry_run:
+            sync_velos_proxy_env(state)
+        print("網路未連接，維持目前 ShellCrash 狀態。")
+        return 0
+
+    running = is_shellcrash_running()
+    cur_mode = None
+    if running:
+        try:
+            cur_cfg = mihomo_http_request(cfg["db_port"], cfg["secret"], "GET", "/configs")
+            if isinstance(cur_cfg, dict):
+                cur_mode = cur_cfg.get("mode")
+        except Exception:
+            cur_mode = None
+
+    google_ok = can_reach_google_direct(running, cfg)
+
     if google_ok:
-        target_mode, target_tun = "direct", False
-        reason = "可直連 Google"
+        if running:
+            if dry_run:
+                print("[dry-run] 可直連 Google -> 將停止 ShellCrash（清理 TUN 與防火牆規則，恢復直連）")
+                return 0
+            try:
+                run_shellcrash_action(crash_dir, "stop")
+            except PermissionError as e:
+                print(str(e), file=sys.stderr)
+                return 1
+            sync_velos_proxy_env("Off")
+            print("可直連 Google -> 已停止 ShellCrash（清理 TUN 與防火牆規則，恢復直連）[VELOS_PROXY=Off]")
+        else:
+            if not dry_run:
+                sync_velos_proxy_env("Off")
+            print("可直連 Google -> ShellCrash 已處於停止狀態（直連）[狀態未變, VELOS_PROXY=Off]")
+        return 0
+
+    # 網路已連接但無法直連 Google
+    if not running:
+        if dry_run:
+            print("[dry-run] 網路已連接但無法直連 Google -> 將啟動 ShellCrash（規則模式 + TUN）")
+            return 0
+        try:
+            run_shellcrash_action(crash_dir, "start")
+        except PermissionError as e:
+            print(str(e), file=sys.stderr)
+            return 1
+        _wait_api_and_ensure_rule(cfg, timeout_s=5.0)
+        sync_velos_proxy_env("On")
+        print("網路已連接但無法直連 Google -> 已啟動 ShellCrash（規則模式 + TUN）[VELOS_PROXY=On]")
+    elif cur_mode and cur_mode.lower() != "rule":
+        if dry_run:
+            print(f"[dry-run] 網路已連接但無法直連 Google -> 將把 ShellCrash 由 {cur_mode} 切回 rule 模式")
+            return 0
+        mihomo_http_request(cfg["db_port"], cfg["secret"], "PATCH", "/configs", {"mode": "rule"})
+        sync_velos_proxy_env("On")
+        print(f"網路已連接但無法直連 Google -> 已將 ShellCrash 切回 rule 模式 (原: mode={cur_mode}) [VELOS_PROXY=On]")
     else:
-        target_mode, target_tun = "rule", True
-        reason = "網路已連接但無法直連 Google"
-
-    patch_body = {"mode": target_mode, "tun": {"enable": target_tun}}
-    disk_mode, disk_tun = read_mihomo_yaml_state()
-    changed = (
-        (cur_mode != target_mode)
-        or (cur_tun != target_tun)
-        or (disk_mode is not None and disk_mode != target_mode)
-        or (disk_tun is not None and disk_tun != target_tun)
-    )
-
-    # 1. 優先透過 Clash Party 2.0+ MCP 的 set_proxy_mode 切換模式（保留其 DNS/覆寫狀態處理）
-    mcp_synced = False
-    yaml_synced = False
-    relaunched = False
-    if mcp_enabled and mcp_token and (cur_mode != target_mode or disk_mode != target_mode):
-        try:
-            _call_mcp_tool(mcp_port, mcp_token, "set_proxy_mode", {"mode": target_mode})
-            mcp_synced = True
-        except Exception as e:
-            print(f"警告: 透過 Clash Party MCP set_proxy_mode 失敗 ({e})，將改寫設定檔。", file=sys.stderr)
-    elif mcp_enabled and mcp_token:
-        mcp_synced = True
-
-    # 2. 更新 mihomo.yaml 持久化設定（Clash Party 2.0+ MCP 已移除任意欄位寫入，tun.enable 需寫回設定檔）
-    if changed:
-        try:
-            yaml_synced = write_mihomo_yaml_state(target_mode, target_tun)
-        except Exception as e:
-            print(f"警告: 寫入 {MIHOMO_CORE_CONFIG} 失敗 ({e})。", file=sys.stderr)
-
-    # 3. 立即套用至運行中的 Mihomo 核心
-    mihomo_request(sock_path, "PATCH", "/configs", patch_body)
-
-    # 4. 若狀態發生改變，從外部重啟 Clash Party 使新設定於核心、GUI 與托盤選單完全同步
-    if changed and (mcp_synced or yaml_synced):
-        try:
-            restart_clash_party_externally()
-            relaunched = True
-        except Exception as e:
-            print(f"警告: 外部重啟 Clash Party 失敗 ({e})。", file=sys.stderr)
-
-    if relaunched:
-        sync_note = "已寫入設定並重啟 Clash Party"
-    elif not changed:
-        sync_note = "狀態未變"
-    elif mcp_synced or yaml_synced:
-        sync_note = "已更新設定"
-    else:
-        sync_note = "僅更新核心"
-    print(f"{reason} -> 已設定 mode={target_mode}, tun={target_tun} (原: mode={cur_mode}, tun={cur_tun}) [{sync_note}]")
+        if not dry_run:
+            sync_velos_proxy_env("On")
+        mode_note = cur_mode if cur_mode else "未知"
+        print(f"網路已連接但無法直連 Google -> ShellCrash 已在運行（mode={mode_note}）[狀態未變, VELOS_PROXY=On]")
     return 0
 
 
 def main():
-    parser = argparse.ArgumentParser(description="自動切換 Mihomo Party 模式與虛擬網卡")
-    parser.add_argument("--wait-mihomo", type=float, default=15.0, help="等待 mihomo socket 就緒的秒數（預設 15）")
+    parser = argparse.ArgumentParser(description="根據網路連通性自動啟停 root 下的 ShellCrash 並提供系統托盤")
+    parser.add_argument("--tray", action="store_true", help="啟動系統托盤常駐圖示")
+    parser.add_argument("--once", action="store_true", help="僅執行一次自動檢測並結束（不啟動托盤）")
+    parser.add_argument("--no-tray", action="store_true", help="自動檢測後不啟動系統托盤")
+    parser.add_argument("--start", action="store_true", help="手動啟動 ShellCrash（rule + TUN）")
+    parser.add_argument("--stop", action="store_true", help="手動停止 ShellCrash（直連）")
+    parser.add_argument("--toggle", action="store_true", help="手動切換 ShellCrash 開關狀態")
+    parser.add_argument("--status", action="store_true", help="顯示並同步目前 VELOS_PROXY 狀態")
     parser.add_argument("--watch", action="store_true", help="持續監聽網路狀態變化並自動切換")
     parser.add_argument("--interval", type=float, default=30.0, help="--watch 模式下的檢查間隔秒數（預設 30）")
+    parser.add_argument("--dry-run", action="store_true", help="僅檢測並輸出預期操作，不實際啟停 ShellCrash")
+    parser.add_argument("--crash-dir", default=None, help="手動指定 ShellCrash 安裝目錄")
+    parser.add_argument("--wait-mihomo", type=float, default=None, help="相容保留參數（ShellCrash 模式下忽略）")
     args = parser.parse_args()
 
-    if not args.watch:
-        return apply_auto_mode(wait_mihomo_s=args.wait_mihomo)
+    if args.tray:
+        return run_tray(crash_dir_override=args.crash_dir)
 
-    while True:
-        try:
-            apply_auto_mode(wait_mihomo_s=args.wait_mihomo)
-        except Exception as e:
-            print(f"檢查失敗: {e}", file=sys.stderr)
-        time.sleep(args.interval)
+    if args.status:
+        crash_dir = find_shellcrash_dir(args.crash_dir)
+        if not crash_dir:
+            print("VELOS_PROXY=Off (找不到 ShellCrash 目錄)")
+            return 1
+        cfg = load_shellcrash_config(crash_dir)
+        state, running, mode = get_effective_proxy_state(cfg)
+        sync_velos_proxy_env(state)
+        print(f"VELOS_PROXY={state} (running={running}, mode={mode or 'none'})")
+        return 0
+
+    if args.start:
+        return handle_manual_action("start", crash_dir_override=args.crash_dir)
+    if args.stop:
+        return handle_manual_action("stop", crash_dir_override=args.crash_dir)
+    if args.toggle:
+        return handle_manual_action("toggle", crash_dir_override=args.crash_dir)
+
+    if args.watch:
+        while True:
+            try:
+                apply_auto_mode(dry_run=args.dry_run, crash_dir_override=args.crash_dir)
+            except Exception as e:
+                print(f"檢查失敗: {e}", file=sys.stderr)
+            time.sleep(args.interval)
+
+    if args.dry_run or args.once or args.no_tray:
+        return apply_auto_mode(dry_run=args.dry_run, crash_dir_override=args.crash_dir)
+
+    rc = apply_auto_mode(dry_run=False, crash_dir_override=args.crash_dir)
+    if rc != 0 and os.geteuid() != 0 and os.path.isfile(ROOT_INSTALLED_SCRIPT) and os.access(ROOT_INSTALLED_SCRIPT, os.X_OK):
+        res = subprocess.run(["sudo", "-n", ROOT_INSTALLED_SCRIPT, "--once"])
+        rc = res.returncode
+    ensure_tray_running(crash_dir_override=args.crash_dir)
+    return rc
 
 
 if __name__ == "__main__":
