@@ -1,0 +1,3 @@
+USER:.config/vinput/config.json
+USER:.config/fcitx5/conf/vinput.conf
+USER:.local/share/vinput/providers

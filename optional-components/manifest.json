@@ -246,6 +246,33 @@
       }
     },
     {
+      "id": "voice_input",
+      "expanded": false,
+      "selectable": true,
+      "name": {
+        "zh_TW": "語音輸入",
+        "zh_CN": "语音输入",
+        "en_US": "Voice Input",
+        "ja_JP": "音声入力",
+        "ko_KR": "음성 입력",
+        "de_DE": "Spracheingabe",
+        "fr_FR": "Saisie vocale",
+        "es_ES": "Entrada de voz",
+        "ru_RU": "Голосовой ввод"
+      },
+      "desc": {
+        "zh_TW": "安裝 Fcitx5-vInput 語音輸入插件與預設配置（含串流辨識 provider、VAD 參數與離線備援模型下載）。",
+        "zh_CN": "安装 Fcitx5-vInput 语音输入插件与默认配置（含流式识别 provider、VAD 参数与离线备用模型下载）。",
+        "en_US": "Install Fcitx5-vInput voice input addon with pre-configured streaming provider, VAD settings, and offline fallback model download.",
+        "ja_JP": "Fcitx5-vInput 音声入力アドオンと既定設定（ストリーミング provider・VAD・オフライン予備モデル）をインストールします。",
+        "ko_KR": "Fcitx5-vInput 음성 입력 애드온 및 기본 설정(스트리밍 provider, VAD, 오프라인 예비 모델)을 설치합니다.",
+        "de_DE": "Installiert das Fcitx5-vInput-Spracheingabe-Addon mit vorkonfiguriertem Streaming-Provider, VAD-Einstellungen und Offline-Fallback-Modell.",
+        "fr_FR": "Installe le greffon vocal Fcitx5-vInput avec fournisseur de streaming préconfiguré, paramètres VAD et modèle hors ligne de secours.",
+        "es_ES": "Instala el complemento de voz Fcitx5-vInput con proveedor de streaming preconfigurado, ajustes VAD y modelo sin conexión de respaldo.",
+        "ru_RU": "Устанавливает дополнение голосового ввода Fcitx5-vInput с преднастроенным потоковым провайдером, параметрами VAD и офлайн-моделью."
+      }
+    },
+    {
       "id": "replace",
       "expanded": false,
       "name": {
@@ -1844,6 +1871,40 @@
       ],
       "aur": [],
       "script": "",
+      "preset": true
+    },
+    {
+      "id": "fcitx5-vinput",
+      "category": "voice_input",
+      "default": false,
+      "name": {
+        "zh_TW": "Fcitx5-vInput 語音輸入",
+        "zh_CN": "Fcitx5-vInput 语音输入",
+        "en_US": "Fcitx5-vInput Voice Input",
+        "ja_JP": "Fcitx5-vInput 音声入力",
+        "ko_KR": "Fcitx5-vInput 음성 입력",
+        "de_DE": "Fcitx5-vInput Spracheingabe",
+        "fr_FR": "Fcitx5-vInput Saisie vocale",
+        "es_ES": "Fcitx5-vInput Entrada de voz",
+        "ru_RU": "Fcitx5-vInput Голосовой ввод"
+      },
+      "desc": {
+        "zh_TW": "基於 Fcitx5 的語音輸入插件，已帶入按住觸發（Hold）、VAD 參數、訊飛輸入法串流 provider 與服務自啟動，並於安裝時嘗試下載 Sherpa-ONNX 中英離線備援模型。",
+        "zh_CN": "基于 Fcitx5 的语音输入插件，已带入按住触发（Hold）、VAD 参数、讯飞输入法流式 provider 与服务自启动，并在安装时尝试下载 Sherpa-ONNX 中英离线备用模型。",
+        "en_US": "Fcitx5 voice input addon pre-configured with Hold trigger mode, VAD parameters, iFlytek streaming provider, autostart daemon, and optional offline Sherpa-ONNX Zh-En fallback model.",
+        "ja_JP": "Fcitx5 音声入力アドオン。Hold トリガー、VAD 設定、iFlytek ストリーミング provider、自動起動、Sherpa-ONNX 中英オフラインモデル取得を含みます。",
+        "ko_KR": "Fcitx5 음성 입력 애드온. Hold 트리거, VAD 설정, iFlytek 스트리밍 provider, 자동 시작 및 Sherpa-ONNX 중영 오프라인 모델 다운로드를 포함합니다.",
+        "de_DE": "Fcitx5-Spracheingabe-Addon mit Hold-Auslöser, VAD-Parametern, iFlytek-Streaming-Provider, Autostart-Daemon und optionalem Sherpa-ONNX-Offline-Modell.",
+        "fr_FR": "Greffon vocal Fcitx5 préconfiguré avec déclenchement Hold, paramètres VAD, fournisseur iFlytek en streaming, démarrage automatique et modèle hors ligne Sherpa-ONNX.",
+        "es_ES": "Complemento de voz Fcitx5 preconfigurado con modo Hold, parámetros VAD, proveedor streaming iFlytek, inicio automático y modelo sin conexión Sherpa-ONNX.",
+        "ru_RU": "Дополнение голосового ввода Fcitx5 с режимом Hold, параметрами VAD, потоковым провайдером iFlytek, автозапуском и офлайн-моделью Sherpa-ONNX."
+      },
+      "replace_packages": [],
+      "packages": [],
+      "aur": [
+        "fcitx5-vinput-bin"
+      ],
+      "script": "fcitx5-vinput/install.sh",
       "preset": true
     },
     {
