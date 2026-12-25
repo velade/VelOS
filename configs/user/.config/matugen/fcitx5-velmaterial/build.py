@@ -107,16 +107,20 @@ with open(f"{THEME_DIR}/highlight.svg", "w", encoding="utf-8") as f:
 p_margin = int(panel_rx)
 
 _SECTION_RE = re.compile(r"^\s*\[([^\]]+)\]\s*(?:#.*)?$")
-_KV_RE = re.compile(r"^(\s*([A-Za-z0-9_.-]+)\s*=\s*)([^#\r\n]*?)(\s*(?:#.*)?)$")
+_KV_RE = re.compile(r"^(\s*([A-Za-z0-9_.-]+)\s*=\s*)(.*)$")
 
 def change_conf(content: str, key: str, value: str, section: str | None = None) -> str:
-    """修改設定內容中指定 key 的值，保留註解與排版，返回完整字串。"""
+    """修改設定內容中指定 key 的值，保留註解行與排版，返回完整字串。"""
     current_section = ""
     new_lines: list[str] = []
 
     for line in content.splitlines(keepends=True):
         body = line.rstrip("\r\n")
         ending = line[len(body) :]
+
+        if body.lstrip().startswith("#"):
+            new_lines.append(line)
+            continue
 
         sec_match = _SECTION_RE.match(body)
         if sec_match:
@@ -126,10 +130,10 @@ def change_conf(content: str, key: str, value: str, section: str | None = None) 
 
         kv_match = _KV_RE.match(body)
         if kv_match:
-            prefix, found_key, _, trailing_comment = kv_match.groups()
+            prefix, found_key, _ = kv_match.groups()
             section_ok = section is None or current_section == section
             if section_ok and found_key == key:
-                line = f"{prefix}{value}{trailing_comment}{ending}"
+                line = f"{prefix}{value}{ending}"
 
         new_lines.append(line)
 
@@ -212,5 +216,17 @@ else:
     with open(theme_path, "w", encoding="utf-8") as f:
         f.write(theme_conf)
 
-subprocess.run(["fcitx5-remote", "-r"], check=False)
+res = subprocess.run(
+    [
+        "busctl", "--user", "call",
+        "org.fcitx.Fcitx5", "/controller",
+        "org.fcitx.Fcitx.Controller1", "ReloadAddonConfig",
+        "s", "classicui",
+    ],
+    check=False,
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+)
+if res.returncode != 0:
+    subprocess.run(["fcitx5-remote", "-r"], check=False)
 
