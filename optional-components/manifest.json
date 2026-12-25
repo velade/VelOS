@@ -57,33 +57,6 @@
       }
     },
     {
-      "id": "win_runtime_cat",
-      "selectable": true,
-      "expanded": false,
-      "name": {
-        "zh_TW": "Windows 軟體執行環境（Faugus / Wine）",
-        "zh_CN": "Windows 软件运行环境（Faugus / Wine）",
-        "en_US": "Windows App Runtime (Faugus / Wine)",
-        "ja_JP": "Windows App Runtime (Faugus / Wine)",
-        "ko_KR": "Windows App Runtime (Faugus / Wine)",
-        "de_DE": "Windows App Runtime (Faugus / Wine)",
-        "fr_FR": "Windows App Runtime (Faugus / Wine)",
-        "es_ES": "Windows App Runtime (Faugus / Wine)",
-        "ru_RU": "Windows App Runtime (Faugus / Wine)"
-      },
-      "desc": {
-        "zh_TW": "包含 Faugus Launcher、Wine/Proton 與 32 位元圖形依賴。注意：受限於 Wine 相容性，部分 Windows 軟體、反作弊或驅動級程式可能無法執行。",
-        "zh_CN": "包含 Faugus Launcher、Wine/Proton 与 32 位图形依赖。注意：受限于 Wine 兼容性，部分 Windows 软件、反作弊或驱动级程序可能无法运行。",
-        "en_US": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
-        "ja_JP": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
-        "ko_KR": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
-        "de_DE": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
-        "fr_FR": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
-        "es_ES": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
-        "ru_RU": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work."
-      }
-    },
-    {
       "id": "wechat_cat",
       "selectable": true,
       "expanded": false,
@@ -135,6 +108,33 @@
         "fr_FR": "For office users: includes CUPS printing support and WPS Office (auto locale).",
         "es_ES": "For office users: includes CUPS printing support and WPS Office (auto locale).",
         "ru_RU": "For office users: includes CUPS printing support and WPS Office (auto locale)."
+      }
+    },
+    {
+      "id": "win_runtime_cat",
+      "selectable": true,
+      "expanded": false,
+      "name": {
+        "zh_TW": "Windows 軟體執行環境（Faugus / Wine）",
+        "zh_CN": "Windows 软件运行环境（Faugus / Wine）",
+        "en_US": "Windows App Runtime (Faugus / Wine)",
+        "ja_JP": "Windows App Runtime (Faugus / Wine)",
+        "ko_KR": "Windows App Runtime (Faugus / Wine)",
+        "de_DE": "Windows App Runtime (Faugus / Wine)",
+        "fr_FR": "Windows App Runtime (Faugus / Wine)",
+        "es_ES": "Windows App Runtime (Faugus / Wine)",
+        "ru_RU": "Windows App Runtime (Faugus / Wine)"
+      },
+      "desc": {
+        "zh_TW": "包含 Faugus Launcher、Wine/Proton 與 32 位元圖形依賴。注意：受限於 Wine 相容性，部分 Windows 軟體、反作弊或驅動級程式可能無法執行。",
+        "zh_CN": "包含 Faugus Launcher、Wine/Proton 与 32 位图形依赖。注意：受限于 Wine 兼容性，部分 Windows 软件、反作弊或驱动级程序可能无法运行。",
+        "en_US": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "ja_JP": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "ko_KR": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "de_DE": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "fr_FR": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "es_ES": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work.",
+        "ru_RU": "Includes Faugus Launcher, Wine/Proton & 32-bit runtime. Note: Due to Wine limitations, some Windows apps, kernel anti-cheat or drivers may not work."
       }
     },
     {
