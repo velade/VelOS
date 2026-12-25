@@ -54,6 +54,15 @@ Der Einstieg ist einfach und intuitiv: Nach dem Start öffnet sich direkt der gr
 
 ---
 
+## Download-Empfehlung
+
+Da auf GitHub Releases häufig **Funktions- und Konfigurations-Updates veröffentlicht werden, für die weder die ISO noch das Ersteller-Tool aktualisiert werden müssen**, ist die direkte Suche in der Release-Liste unübersichtlich.
+
+**Wir empfehlen den Download über die offizielle Website**: [**https://velos.velhlkj.org**](https://velos.velhlkj.org)  
+(Die Website filtert reine Konfigurations-Releases automatisch heraus und verlinkt stets direkt auf das neueste **Ersteller-Tool** und **ISO-Image**.)
+
+---
+
 ## Desktop- & Funktionsvorschau
 
 ### Abgestimmte Milchglas-Optik & horizontales Endlos-Scrolling

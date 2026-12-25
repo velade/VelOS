@@ -54,6 +54,15 @@ Booting into VelOS is simple and intuitive: there are no tedious pre-install ste
 
 ---
 
+## Download Recommendation
+
+Because VelOS GitHub Releases frequently publish **feature and configuration updates that do not require updating the ISO or Desktop Installer**, browsing the Releases list directly can be inconvenient.
+
+**We recommend downloading from the official website**: [**https://velos.velhlkj.org**](https://velos.velhlkj.org)  
+(The website automatically filters out config-only releases and always links directly to the latest **Desktop Installer** and **ISO image**.)
+
+---
+
 ## Desktop & Feature Preview
 
 ### Refined Frosted-Glass Desktop & Infinite Horizontal Scrolling

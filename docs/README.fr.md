@@ -54,6 +54,15 @@ Le démarrage est simple et intuitif : l'environnement live ouvre directement l'
 
 ---
 
+## Recommandation de téléchargement
+
+Comme les GitHub Releases de VelOS publient souvent des **mises à jour de fonctionnalités et de configuration ne nécessitant pas de mettre à jour l'ISO ni l'outil de création**, parcourir directement la liste des Releases n'est pas très pratique.
+
+**Nous vous recommandons de télécharger depuis le site officiel** : [**https://velos.velhlkj.org**](https://velos.velhlkj.org)  
+(Le site filtre automatiquement les versions sans image et propose toujours des liens directs vers la dernière version de l'**outil de création** et de l'**ISO**.)
+
+---
+
 ## Aperçu du bureau et des fonctionnalités
 
 ### Bureau en verre dépoli & défilement horizontal infini

@@ -54,6 +54,15 @@ El arranque es sencillo e intuitivo: al iniciar, se abre directamente el instala
 
 ---
 
+## Recomendación de descarga
+
+Dado que GitHub Releases de VelOS publica con frecuencia **actualizaciones de funciones y configuración que no requieren actualizar la ISO ni la herramienta de creación**, buscar archivos directamente en la lista de Releases resulta incómodo.
+
+**Recomendamos descargar desde el sitio web oficial**: [**https://velos.velhlkj.org**](https://velos.velhlkj.org)  
+(El sitio web filtra automáticamente las versiones sin imagen y siempre ofrece enlaces directos a la última **herramienta de creación** y la **imagen ISO**.)
+
+---
+
 ## Vista previa del escritorio y funciones
 
 ### Cristal esmerilado y desplazamiento horizontal infinito
