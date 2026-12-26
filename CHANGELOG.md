@@ -8,6 +8,9 @@
 
 ## [Unreleased]（下一版本累積更新）
 
+### ✨ 功能與體驗調整
+- **替換觸控板驅動套件為 `linux-trackpad-driver-app`**：`packages/core/aur.txt` 由 `linux-trackpad-driver-git` 改為 `linux-trackpad-driver-app`（自動依賴 `linux-trackpad-driver>=0.1.7` 並附帶圖形化設定介面 **Trackpad Studio**，一般使用者無須再手動編輯設定檔）；Wiki 說明已同步更新。
+
 ---
 
 ## [v2026.12.24-2138] - 2026-12-24（配置更新・ISO 無須更新）
