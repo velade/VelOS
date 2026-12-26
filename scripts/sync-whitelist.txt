@@ -58,6 +58,7 @@ USER:.cache/dms/dms-colors.json
 USER:.local/share/gearlever
 USER:.var/app/it.mijorus.gearlever/config
 USER:.local/share/applications
+USER:.local/share/kxmlgui5/gwenview
 
 # === 開機動畫 (Plymouth) 與自訂 mkinitcpio Hook ===
 SYS:etc/mkinitcpio.conf

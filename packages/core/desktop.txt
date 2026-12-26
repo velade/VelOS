@@ -73,6 +73,7 @@ qt6-multimedia-ffmpeg
 celluloid
 shotwell
 gwenview
+qt6-imageformats
 gpu-screen-recorder
 slurp
 wl-clipboard

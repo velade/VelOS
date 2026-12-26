@@ -3,12 +3,18 @@ MenuBar=Disabled
 [General]
 JPEGQuality=100
 LastUsedVersion=210800
+SideBarPage=folders
 
 [ImageView]
 AnimationMethod=DocumentView::GLAnimation
+ThumbnailSplitterSizes=1287,266
 
 [MainWindow]
 MenuBar=Disabled
 
 [SideBar]
-InformationSplitterSizes=232,237
+InformationSplitterSizes=235,240
+SideBarSplitterSizes=200,1623
+
+[ThumbnailView]
+ThumbnailSize=198
