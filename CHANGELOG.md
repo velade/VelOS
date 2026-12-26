@@ -8,8 +8,21 @@
 
 ## [Unreleased]（下一版本累積更新）
 
+---
+
+## [v2026.12.27-0159] - 2026-12-27（關鍵依賴修復與累積更新・ISO 無須更新）
+
+> [!NOTE]
+> 本次僅為**雲端套件清單與配置更新（無附帶 ISO）**。VelOS 安裝精靈於安裝期間會自動從 `Stable` 分支拉取最新套件與配置，**既有 ISO 與桌面製作工具無須重新下載或更新**。
+
+### 🛠️ 關鍵依賴修復
+- **補回缺失的核心依賴 `quickshell`（嚴重修復）**：於 `packages/core/desktop.txt` 明確加入 `quickshell`（`extra/quickshell`）。因 `VelLoader`、`VelSplash` 與 **VelLoader啟動設定** 等腳本皆依賴 `qs` 執行，先前缺少此明確依賴會導致 Splash 與啟動項目配置介面無法正常啟動。
+
 ### ✨ 功能與體驗調整
 - **替換觸控板驅動套件為 `linux-trackpad-driver-app`**：`packages/core/aur.txt` 由 `linux-trackpad-driver-git` 改為 `linux-trackpad-driver-app`（自動依賴 `linux-trackpad-driver>=0.1.7` 並附帶圖形化設定介面 **Trackpad Studio**，一般使用者無須再手動編輯設定檔）；Wiki 說明已同步更新。
+
+### 📜 授權、商標與致謝
+- 新增官方原文 **Apache License 2.0**（`LICENSE`）、商標與品牌保護政策（`TRADEMARKS.md`）與致謝名單（`THANKS.md`），並同步更新全部 9 國語言 README。
 
 ---
 
