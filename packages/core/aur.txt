@@ -35,4 +35,4 @@ google-chrome
 scrcpy-launcher
 pamac-all
 twindesk-fullkvm-bin
-linux-trackpad-driver-git
+linux-trackpad-driver-app
