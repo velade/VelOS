@@ -1,0 +1,14 @@
+MenuBar=Disabled
+
+[General]
+JPEGQuality=100
+LastUsedVersion=210800
+
+[ImageView]
+AnimationMethod=DocumentView::GLAnimation
+
+[MainWindow]
+MenuBar=Disabled
+
+[SideBar]
+InformationSplitterSizes=232,237

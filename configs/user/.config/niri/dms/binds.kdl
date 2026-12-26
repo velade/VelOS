@@ -5,19 +5,19 @@ binds {
     Mod+P allow-inhibiting=false hotkey-overlay-title="Display Menu" { spawn "dms" "ipc" "call" "niriDS" "open"; }
     Mod+S repeat=false cooldown-ms=100 allow-inhibiting=false hotkey-overlay-title="Spotlight Bar: Toggle" { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
     Mod+Shift+E hotkey-overlay-title="Open Emoji Panel" { spawn "dms" "ipc" "call" "emojiPicker" "toggle"; }
-    Mod+Shift+P repeat=false allow-when-locked=true allow-inhibiting=false hotkey-overlay-title="Power Menu: Toggle" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+Shift+P allow-when-locked=true allow-inhibiting=false hotkey-overlay-title="Power Menu: Toggle" repeat=false { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Mod+Shift+Slash repeat=false hotkey-overlay-title="Keybinds Cheatsheet: Toggle" { spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"; }
     Mod+V hotkey-overlay-title="Clipboard: Toggle" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
     Mod+space repeat=false cooldown-ms=100 allow-inhibiting=false hotkey-overlay-title="Spotlight Bar: Toggle" { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
-    Print hotkey-overlay-title="ScreenCapture" repeat=false { spawn "dms" "ipc" "call" "screenCaptureToolbar" "toggle"; }
+    Print repeat=false hotkey-overlay-title="ScreenCapture" { spawn "dms" "ipc" "call" "screenCaptureToolbar" "toggle"; }
     XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Volume Down (5%)" { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
     XF86AudioMute allow-when-locked=true hotkey-overlay-title="Volume Mute Toggle" { spawn "dms" "ipc" "call" "audio" "mute"; }
     XF86AudioNext repeat=false hotkey-overlay-title="Media: Next Track" { spawn "dms" "ipc" "call" "mpris" "next"; }
-    XF86AudioPlay hotkey-overlay-title="Media: Play/Pause" repeat=false { spawn "dms" "ipc" "call" "mpris" "playPause"; }
-    XF86AudioPrev repeat=false hotkey-overlay-title="Media: Previous Track" { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86AudioPlay repeat=false hotkey-overlay-title="Media: Play/Pause" { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioPrev hotkey-overlay-title="Media: Previous Track" repeat=false { spawn "dms" "ipc" "call" "mpris" "previous"; }
     XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Volume Up (5%)" { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
-    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness Down (5%)" { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
-    XF86MonBrightnessUp hotkey-overlay-title="Brightness Up (5%)" allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+    XF86MonBrightnessDown hotkey-overlay-title="Brightness Down (5%)" allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
+    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness Up (5%)" { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
     Mod+Shift+Down repeat=false hotkey-overlay-title="Move to Workspace Down" { move-column-to-workspace-down; }
     Mod+Shift+Up repeat=false hotkey-overlay-title="Move to Workspace Up" { move-column-to-workspace-up; }
     Shift+Mod+WheelScrollDown hotkey-overlay-title="Focus Workspace Down" { focus-workspace-down; }
@@ -31,7 +31,7 @@ binds {
     Mod+Shift+Left hotkey-overlay-title="Move Left" { move-column-left; }
     Mod+Shift+Right hotkey-overlay-title="Move Right" { move-column-right; }
     Mod+TouchpadScrollLeft cooldown-ms=10 hotkey-overlay-title="Column Width +1%" { set-column-width "+1%"; }
-    Mod+TouchpadScrollRight hotkey-overlay-title="Column Width -1%" cooldown-ms=10 { set-column-width "-1%"; }
+    Mod+TouchpadScrollRight cooldown-ms=10 hotkey-overlay-title="Column Width -1%" { set-column-width "-1%"; }
     Mod+Up hotkey-overlay-title="Focus Up" { focus-window-up; }
     Mod+W repeat=false hotkey-overlay-title="Toggle Floating" { toggle-window-floating; }
     Mod+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="Focus Right" { focus-column-right; }

@@ -1,10 +1,10 @@
 var:
-  last_build_time: 1798118675
+  last_build_time: 1798257929
   option:
     full_shape: false
     simplification: true
   previously_selected_schema: bopomo_onionplus
   schema_access_time:
-    bopomo_onionplus: 1797617140
+    bopomo_onionplus: 1798230551
     bopomofo_tw: 1792766684
     terra_bopomofo: 1792766672

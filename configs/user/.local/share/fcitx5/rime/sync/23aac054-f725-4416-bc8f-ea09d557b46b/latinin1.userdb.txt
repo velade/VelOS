@@ -2,6 +2,7 @@
 #@/db_name	latinin1
 #@/db_type	userdb
 #@/rime_version	1.17.0
-#@/tick	1
+#@/tick	2
 #@/user_id	23aac054-f725-4416-bc8f-ea09d557b46b
-r/ u/ 	ru	c=1 d=1 t=1
+r/ u/ 	ru	c=1 d=1 t=2
+u/ 	u	c=1 d=1 t=2

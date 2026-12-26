@@ -72,6 +72,7 @@ qt6-multimedia-ffmpeg
 # 基礎影音檢視與螢幕錄製 / 截圖核心依賴
 celluloid
 shotwell
+gwenview
 gpu-screen-recorder
 slurp
 wl-clipboard

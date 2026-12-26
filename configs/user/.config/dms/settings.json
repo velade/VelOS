@@ -213,7 +213,7 @@
   "launcherStyle": "full",
   "networkPreference": "ethernet",
   "cursorSettings": {
-    "theme": "Bibata-Material-Soft-Blue",
+    "theme": "Bibata-Material-Sunset",
     "size": 24,
     "niri": {
       "hideWhenTyping": true,
@@ -1215,8 +1215,8 @@
     {
       "enabled": true,
       "field": "appName",
-      "pattern": "dankmail",
-      "matchType": "contains",
+      "pattern": "vinput",
+      "matchType": "exact",
       "action": "ignore",
       "urgency": "default",
       "bypassDnd": false,
@@ -1390,5 +1390,6 @@
   "lockScreenBlurStrength": 80,
   "lockScreenPowerOffMonitorsOnLock": true,
   "greeterFollowLockScreen": true,
-  "focusRingEnabled": true
+  "focusRingEnabled": true,
+  "matugenChromiumPolicy": true
 }

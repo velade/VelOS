@@ -14,8 +14,7 @@ schema_version = 1
 log_level = "info"
 enhanced_clicks = true
 
-# Apple USB only. Requested Hz 16..110, default 110 (capped device maximum,
-# ~110 Hz, 99 F2 X with X = 0x23 = 35, 3850/35 ~= 110; higher unverified).
+# Apple USB only. Reports per second, 16..110. 110 is the most it can do.
 [device]
 polling_rate = 110
 
@@ -23,8 +22,8 @@ polling_rate = 110
 # Pointer speed percent, 1..1000, default 100 = 1:1.
 speed = 100
 # Smooth pointer, scroll and gesture motion between trackpad reports.
-# "auto" = twice the fastest monitor's refresh rate, only when that monitor is
-# faster than the trackpad. 0 = off. 60..500 = always this rate in Hz.
+# "auto" = twice the fastest monitor's refresh rate. 0 = off, about one report
+# (10 ms) less delay. 60..500 = always this rate in Hz.
 output_rate_hz = "auto"
 
 [click]
@@ -41,14 +40,15 @@ click_5 = "none"
 # click_4 = { action = "super+right", stagger_ms = 0 }
 
 [haptics]
-# Strength 0..255 (0 = silent), dgit push -u origin feat/single-release-hapticefault 2.
+# Strength 0..255 (0 = silent), default 2.
 haptic = 5
 quiet_click = false
-# force_haptic omitted = inherit haptic.
+# Strength of the force level 0..255, or "click" (default) = same as haptic.
 force_haptic = 7
 force_quiet_click = false
-# One release pulse on full liftoff after a force press; false = two pulses
-# (force step-down, then liftoff).
+# Lifting off a force press in one go gives one release pulse, when the force
+# action ends; a second one follows only if you stay at the click level before
+# lifting. false = always two pulses.
 single_release_haptic = true
 
 [force]
@@ -81,7 +81,7 @@ slide_5 = { action = "super+left", stagger_ms = 50 }
 [gesture]
 tap_5 = "none"
 pinch_in_5 = { action = "super+c", stagger_ms = 50 }
-pinch_out_5 =  { action = "super+m", stagger_ms = 50 }
+pinch_out_5 = { action = "super+m", stagger_ms = 50 }
 # Longest tap 100..1000 ms, default 300.
 tap_time_ms = 300
 # Pinch travel 3..30 mm, default 4. Lower = more sensitive.
@@ -112,3 +112,10 @@ force_pressure = 0
 # Click feedback in percent, on pads whose haptics the driver controls (L2s).
 # Those also click at a default force when press_pressure = 0.
 haptic_strength = 90
+
+# Settings for one trackpad, on top of the ones above. `ltd doctor` prints the
+# ids and names; docs/CONFIG.md explains which section wins.
+# [[trackpad]]
+# id = ["USB serial", "Bluetooth address"]
+# pointer.speed = 80
+# click.click_3 = "super+left"

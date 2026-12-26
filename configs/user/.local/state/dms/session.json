@@ -62,8 +62,7 @@
       "positions": {}
     }
   },
-  "updaterNotifiedUnix": 1798111396,
-  "updaterNotifiedCount": 14,
+  "updaterNotifiedUnix": 1798231078,
   "terminalOverride": "kitty",
   "wallpaperTransition": "random",
   "wallpaperCyclingEnabled": true,
@@ -95,14 +94,19 @@
   ],
   "recentColors": [],
   "recentWallpapers": [
+    "/home/__VELOS_USER__/Pictures/Wallpapers/002.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/011.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/021.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/005.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/012.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/015.jpg",
     "/home/__VELOS_USER__/Pictures/Wallpapers/019.jpeg",
     "/home/__VELOS_USER__/Pictures/Wallpapers/040.jpg",
-    "/home/__VELOS_USER__/Pictures/Wallpapers/002.jpg",
     "/home/__VELOS_USER__/Pictures/Wallpapers/014.jpg"
   ],
   "showThirdPartyPlugins": true,
   "pluginBrowserInstalledFirst": true,
-  "lastPlayerIdentity": "Chrome",
+  "lastPlayerIdentity": "Celluloid",
   "notepadLastMode": "popout",
   "niriOutputSettings": {
     "HDMI-A-1": {
@@ -122,7 +126,6 @@
   },
   "islandFreePositions": {},
   "iconFoldersPresent": true,
-  "launcherLastQuery": "",
   "launcherQueryHistory": [],
   "showConfigReloadToast": false,
   "configVersion": 8

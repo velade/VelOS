@@ -41,6 +41,7 @@
     "blurredWallpaperLayer": true,
     "terminalsAlwaysDark": true,
     "matugenTemplateFcitx5": false,
+    "matugenChromiumPolicy": true,
     "matugenTemplateNeovim": true,
     "radiusStrength": 64,
     "screenCornersEnabled": true,
@@ -973,7 +974,7 @@
     "iconColorSource": "common",
     "iconFileStyle": "standard",
     "cursorSettings": {
-      "theme": "Bibata-Material-Soft-Blue",
+      "theme": "Bibata-Material-Sunset",
       "size": 24,
       "niri": {
         "hideWhenTyping": true,
@@ -1114,8 +1115,8 @@
       {
         "enabled": true,
         "field": "appName",
-        "pattern": "dankmail",
-        "matchType": "contains",
+        "pattern": "vinput",
+        "matchType": "exact",
         "action": "ignore",
         "urgency": "default",
         "bypassDnd": false,
@@ -1241,7 +1242,7 @@
   "session": {
     "materialWallpapers": {},
     "materialWallpaperProfiles": {},
-    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/001.jpg",
+    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/011.jpg",
     "perMonitorWallpaper": false,
     "perModeWallpaper": false,
     "monitorWallpapers": {},

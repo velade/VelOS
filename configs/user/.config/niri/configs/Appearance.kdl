@@ -148,7 +148,7 @@ window-rule {
 
     // 常見流媒體客戶端與看圖軟件
     match app-id=r#"(?i)(spotify|netease-cloud-music|yesplaymusic|qqmusic)"#
-    match app-id=r#"(?i)(imv|swayimg|feh|loupe|eog|viewnior)"#
+    match app-id=r#"(?i)(imv|swayimg|gwenview|feh|loupe|eog|viewnior)"#
 
     // 直播與視頻錄製工具
     match app-id=r#"(?i)(obs|com\.obsproject\.Studio)"#
