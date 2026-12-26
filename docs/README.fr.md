@@ -196,3 +196,11 @@ La méthode la **plus rapide et sans effort** pour installer ou emporter VelOS :
 - **Mettre à jour le dépôt local** : `./scripts/build-test-repo.sh` (`--clean` pour tout reconstruire)
 - **Test complet QEMU** : `./scripts/test-vm.sh` (options : `--no-config-sync`, `--no-repo-update`, `--no-clean`, `--keep-disk`, `--no-build`, `--windowed`, `--boot`, `--with-usb`, `--usb-size <SIZE>`, `--boot-usb`)
 - **Construire l'ISO finale** : `sudo ./iso-builder/build-iso.sh --release`
+
+---
+
+## Licence, marques et remerciements
+
+- **Licence open source** : le code et les configurations de ce dépôt sont publiés sous **[Apache License 2.0](../LICENSE)** (comme Android AOSP, les droits de marque sont explicitement exclus).
+- **Protection des marques** : consultez **[TRADEMARKS.md](../TRADEMARKS.md)** — « VelOS », « VelAtlas », « VelLoader », « VELHLKJ » et les logos officiels ne peuvent pas être utilisés pour nommer des forks modifiés sans autorisation.
+- **Remerciements** : consultez **[THANKS.md](../THANKS.md)** pour les projets open source sur lesquels repose VelOS.

@@ -293,3 +293,11 @@ sudo ./iso-builder/build-iso.sh --offline
 # 正式離線安裝版
 sudo ./iso-builder/build-iso.sh --release --offline
 ```
+
+---
+
+## 授權條款、商標與致謝
+
+- **開源授權**：本倉庫程式碼與配置以 **[Apache License 2.0](LICENSE)** 授權釋出（排除商標權授權）。
+- **商標與品牌保護**：請參閱 **[TRADEMARKS.md](TRADEMARKS.md)**——「VelOS」、「VelAtlas」、「VelLoader」、「VELHLKJ / 化龍科技」及官方標誌受商標政策保護，未經授權不得用於修改版／分支產品命名。
+- **致謝名單**：請參閱 **[THANKS.md](THANKS.md)**，感謝所有支撐 VelOS 的上游開源專案與貢獻者。

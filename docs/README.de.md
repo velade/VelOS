@@ -211,3 +211,11 @@ VelOS_ISO/
 - **Lokales Test-Repo aktualisieren**: `./scripts/build-test-repo.sh` (`--clean` für kompletten Neuaufbau)
 - **QEMU-Volltest**: `./scripts/test-vm.sh` (Optionen: `--no-config-sync`, `--no-repo-update`, `--no-clean`, `--keep-disk`, `--no-build`, `--windowed`, `--boot`, `--with-usb`, `--usb-size <SIZE>`, `--boot-usb`)
 - **Release-ISO bauen**: `sudo ./iso-builder/build-iso.sh --release`
+
+---
+
+## Lizenz, Markenrechte & Danksagungen
+
+- **Open-Source-Lizenz**: Code und Konfigurationen in diesem Repository stehen unter der **[Apache License 2.0](../LICENSE)** (wie bei Android AOSP werden Markenrechte ausdrücklich ausgeschlossen).
+- **Marken- & Namensschutz**: Siehe **[TRADEMARKS.md](../TRADEMARKS.md)** – „VelOS“, „VelAtlas“, „VelLoader“, „VELHLKJ“ sowie offizielle Logos dürfen ohne Genehmigung nicht für modifizierte Forks verwendet werden.
+- **Danksagungen**: Siehe **[THANKS.md](../THANKS.md)** für alle unterstützenden Open-Source-Projekte.

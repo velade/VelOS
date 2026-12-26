@@ -255,3 +255,11 @@ Arch Linux / VelOS 환경에서 다음 패키지를 설치하세요:
 ```bash
 sudo ./iso-builder/build-iso.sh --release
 ```
+
+---
+
+## 라이선스, 상표 및 감사
+
+- **오픈소스 라이선스**: 이 저장소의 코드 및 설정 파일은 **[Apache License 2.0](../LICENSE)** 으로 배포됩니다(Android AOSP 와 동일하게 상표권은 명시적으로 제외됩니다).
+- **상표 및 브랜드 보호**: **[TRADEMARKS.md](../TRADEMARKS.md)** 를 참고하세요. "VelOS", "VelAtlas", "VelLoader", "VELHLKJ" 및 공식 로고는 허가 없이 수정본/포크 제품 이름에 사용할 수 없습니다.
+- **감사 목록**: VelOS 를 뒷받침하는 업스트림 오픈소스 프로젝트는 **[THANKS.md](../THANKS.md)** 에서 확인할 수 있습니다.

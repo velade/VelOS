@@ -256,3 +256,11 @@ Arch Linux / VelOS 環境に以下を導入してください：
 ```bash
 sudo ./iso-builder/build-iso.sh --release
 ```
+
+---
+
+## ライセンス・商標・謝辞
+
+- **オープンソースライセンス**：本リポジトリのコードおよび設定ファイルは **[Apache License 2.0](../LICENSE)** の下で公開されています（Android AOSP と同様、商標権は明示的に除外されます）。
+- **商標・ブランド保護**：**[TRADEMARKS.md](../TRADEMARKS.md)** をご覧ください。「VelOS」「VelAtlas」「VelLoader」「VELHLKJ」および公式ロゴは、許可なく改変版・フォーク製品の名称に使用することはできません。
+- **謝辞**：VelOS を支える上流オープンソースプロジェクトの一覧は **[THANKS.md](../THANKS.md)** をご覧ください。

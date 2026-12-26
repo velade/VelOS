@@ -276,3 +276,11 @@ VelOS_ISO/
 ```bash
 sudo ./iso-builder/build-iso.sh --release
 ```
+
+---
+
+## 授权条款、商标与致谢
+
+- **开源授权**：本仓库代码与配置以 **[Apache License 2.0](../LICENSE)** 授权发布（与 Android AOSP 相同，明确排除商标权授权）。
+- **商标与品牌保护**：请参阅 **[TRADEMARKS.md](../TRADEMARKS.md)**——「VelOS」、「VelAtlas」、「VelLoader」、「VELHLKJ / 化龙科技」及官方标志受商标政策保护，未经授权不得用于修改版／分支产品命名。
+- **致谢名单**：请参阅 **[THANKS.md](../THANKS.md)**，感谢所有支撑 VelOS 的上游开源项目与贡献者。

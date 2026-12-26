@@ -267,3 +267,11 @@ Release mode excludes `local-repo/` and fetches all packages fresh from mirrors 
 ```bash
 sudo ./iso-builder/build-iso.sh --release
 ```
+
+---
+
+## License, Trademarks & Acknowledgments
+
+- **Open Source License**: Code and configuration files in this repository are licensed under **[Apache License 2.0](../LICENSE)** (same model as Android AOSP — explicitly excluding trademark rights).
+- **Trademarks & Brand Protection**: See **[TRADEMARKS.md](../TRADEMARKS.md)** — "VelOS", "VelAtlas", "VelLoader", "VELHLKJ", and official logos are protected and may not be used to name modified forks or redistributed images without permission.
+- **Acknowledgments**: See **[THANKS.md](../THANKS.md)** for the upstream open-source projects and contributors powering VelOS.
