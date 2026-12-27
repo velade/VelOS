@@ -48,6 +48,14 @@ ffmpegthumbnailer
 pavucontrol
 kimageformats
 jxrlib
+imath
+karchive
+libavif
+libheif
+libjxl
+libraw
+openjpeg2
+openexr
 nwg-look
 imagemagick
 gst-plugins-ugly
