@@ -47,6 +47,7 @@ tumbler
 ffmpegthumbnailer
 pavucontrol
 kimageformats
+jxrlib
 nwg-look
 imagemagick
 gst-plugins-ugly

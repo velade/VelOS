@@ -10,6 +10,7 @@
 
 ### 🛠️ 問題修復
 - **補齊系統與桌面腳本依賴**：於 `packages/core/desktop.txt` 明確加入 `xorg-xhost`、`zenity`、`pyside6`、`python-dbus` 與 `python-gobject`，確保 `VelLoader` 初始化、`VelLoader啟動設定` 檔案選擇對話框及 `mihomo_auto_mode.py --tray` 托盤模式皆開箱可用，啟用時無須手動補裝依賴。
+- **補齊 JXR 圖片格式解碼依賴**：於 `packages/core/desktop.txt` 加入 `jxrlib`（`kimageformats` 原本已在清單中），讓 Gwenview 預設支援 `.jxr` HDR 圖片格式。
 
 ---
 
