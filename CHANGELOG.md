@@ -8,9 +8,6 @@
 
 ## [Unreleased]（下一版本累積更新）
 
-### 🛠️ 問題修復
-- **補齊 `kimageformats` 完整圖片格式解碼依賴**：於 `packages/core/desktop.txt` 加入 `jxrlib`、`imath`、`karchive`、`libavif`、`libheif`、`libjxl`、`libraw`、`openjpeg2` 與 `openexr`（`kimageformats` 原本已在清單中），讓 Gwenview 與 Qt 6 應用預設支援 JXR、AVIF、HEIF、JXL、EXR、RAW、JPEG 2000 與 Krita/OpenRaster 等格式。
-
 ---
 
 ## [v2026.12.27-0217] - 2026-12-27（修復缺失依賴・ISO 無須更新）
