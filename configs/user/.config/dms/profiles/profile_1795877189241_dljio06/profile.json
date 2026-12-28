@@ -966,7 +966,7 @@
     "displayFontFamily": "PingFang TC",
     "textRenderType": 1,
     "textRenderQuality": 4,
-    "reduceMotion": true,
+    "reduceMotion": false,
     "motionEffect": 2,
     "iconThemeDark": "dux-icons",
     "iconThemeLight": "Colloid-Light",

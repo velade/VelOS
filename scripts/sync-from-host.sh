@@ -143,6 +143,41 @@ if command -v dconf >/dev/null 2>&1 && dconf dump /it/mijorus/gearlever/ | grep 
     dconf dump /it/mijorus/gearlever/ | sed "s|/home/$USER|/home/__VELOS_USER__|g" > "$REPO_ROOT/configs/user/.config/velos-dconf/gearlever.ini"
 fi
 
+# 3.5. 強制保持 DMS 的 reduceMotion 為關閉（無論本機當下是否被意外開啟）
+for dms_json in \
+    "$REPO_ROOT/configs/user/.config/DankMaterialShell/settings.json" \
+    "$REPO_ROOT/configs/user/.config/dms/settings.json" \
+    "$REPO_ROOT/configs/user/.config/DankMaterialShell/profiles/"*/profile.json \
+    "$REPO_ROOT/configs/user/.config/dms/profiles/"*/profile.json; do
+    [[ -f "$dms_json" ]] || continue
+    python3 - "$dms_json" << 'PYEOF'
+import json, sys
+from pathlib import Path
+
+p = Path(sys.argv[1])
+data = json.loads(p.read_text(encoding="utf-8"))
+changed = False
+
+def force_off(obj):
+    global changed
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "reduceMotion" and v is not False:
+                obj[k] = False
+                changed = True
+            elif isinstance(v, (dict, list)):
+                force_off(v)
+    elif isinstance(obj, list):
+        for item in obj:
+            force_off(item)
+
+force_off(data)
+if changed:
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[淨化] 已強制關閉 reduceMotion: {p.name}")
+PYEOF
+done
+
 # 4. 泛化路徑、軟連結目標與 bookmarks.json 動態模板化
 ZSHRC_CFG="$REPO_ROOT/configs/user/.zshrc"
 if [[ -f "$ZSHRC_CFG" ]]; then
