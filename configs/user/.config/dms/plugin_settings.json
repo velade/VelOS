@@ -138,7 +138,7 @@
     "swapCaptureKeys": false,
     "showNotify": false,
     "showPointer": true,
-    "showRecPill": true,
+    "showRecPill": false,
     "freezeScreen": false,
     "timerInOptions": false,
     "recPillScreenName": "DP-3",

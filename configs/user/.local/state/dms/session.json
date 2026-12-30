@@ -62,7 +62,8 @@
       "positions": {}
     }
   },
-  "updaterNotifiedUnix": 1798231078,
+  "updaterNotifiedUnix": 1798586969,
+  "updaterNotifiedCount": 26,
   "terminalOverride": "kitty",
   "wallpaperTransition": "random",
   "wallpaperCyclingEnabled": true,
@@ -94,19 +95,20 @@
   ],
   "recentColors": [],
   "recentWallpapers": [
+    "/home/__VELOS_USER__/Pictures/Wallpapers/013.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/025.png",
     "/home/__VELOS_USER__/Pictures/Wallpapers/002.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/default.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/009.jpg",
+    "/home/__VELOS_USER__/Pictures/Wallpapers/005.jpg",
     "/home/__VELOS_USER__/Pictures/Wallpapers/011.jpg",
     "/home/__VELOS_USER__/Pictures/Wallpapers/021.jpg",
-    "/home/__VELOS_USER__/Pictures/Wallpapers/005.jpg",
     "/home/__VELOS_USER__/Pictures/Wallpapers/012.jpg",
-    "/home/__VELOS_USER__/Pictures/Wallpapers/015.jpg",
-    "/home/__VELOS_USER__/Pictures/Wallpapers/019.jpeg",
-    "/home/__VELOS_USER__/Pictures/Wallpapers/040.jpg",
-    "/home/__VELOS_USER__/Pictures/Wallpapers/014.jpg"
+    "/home/__VELOS_USER__/Pictures/Wallpapers/015.jpg"
   ],
   "showThirdPartyPlugins": true,
   "pluginBrowserInstalledFirst": true,
-  "lastPlayerIdentity": "Celluloid",
+  "lastPlayerIdentity": "Chrome",
   "notepadLastMode": "popout",
   "niriOutputSettings": {
     "HDMI-A-1": {
@@ -126,6 +128,7 @@
   },
   "islandFreePositions": {},
   "iconFoldersPresent": true,
+  "launcherLastQuery": "",
   "launcherQueryHistory": [],
   "showConfigReloadToast": false,
   "configVersion": 8

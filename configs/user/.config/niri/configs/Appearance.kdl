@@ -163,9 +163,27 @@ window-rule {
     }
 }
 
-// TWinDesk popup
+// TWinDesk
 window-rule {
     match app-id=r#"(?i)(twindesk)"# is-floating=true
+    opacity 1.0
+    draw-border-with-background false
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+    shadow {
+        off
+    }
+    background-effect {
+        blur false
+    }
+}
+window-rule {
+    match title="TwinDesk drop edge"
+    open-floating true
     opacity 1.0
     draw-border-with-background false
     focus-ring {

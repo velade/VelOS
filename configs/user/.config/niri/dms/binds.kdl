@@ -5,18 +5,18 @@ binds {
     Mod+P allow-inhibiting=false hotkey-overlay-title="Display Menu" { spawn "dms" "ipc" "call" "niriDS" "open"; }
     Mod+S repeat=false cooldown-ms=100 allow-inhibiting=false hotkey-overlay-title="Spotlight Bar: Toggle" { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
     Mod+Shift+E hotkey-overlay-title="Open Emoji Panel" { spawn "dms" "ipc" "call" "emojiPicker" "toggle"; }
-    Mod+Shift+P allow-when-locked=true allow-inhibiting=false hotkey-overlay-title="Power Menu: Toggle" repeat=false { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+Shift+P hotkey-overlay-title="Power Menu: Toggle" repeat=false allow-when-locked=true allow-inhibiting=false { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Mod+Shift+Slash repeat=false hotkey-overlay-title="Keybinds Cheatsheet: Toggle" { spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"; }
     Mod+V hotkey-overlay-title="Clipboard: Toggle" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
-    Mod+space repeat=false cooldown-ms=100 allow-inhibiting=false hotkey-overlay-title="Spotlight Bar: Toggle" { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
+    Mod+space cooldown-ms=100 allow-inhibiting=false hotkey-overlay-title="Spotlight Bar: Toggle" repeat=false { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
     Print repeat=false hotkey-overlay-title="ScreenCapture" { spawn "dms" "ipc" "call" "screenCaptureToolbar" "toggle"; }
     XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Volume Down (5%)" { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
     XF86AudioMute allow-when-locked=true hotkey-overlay-title="Volume Mute Toggle" { spawn "dms" "ipc" "call" "audio" "mute"; }
-    XF86AudioNext repeat=false hotkey-overlay-title="Media: Next Track" { spawn "dms" "ipc" "call" "mpris" "next"; }
+    XF86AudioNext hotkey-overlay-title="Media: Next Track" repeat=false { spawn "dms" "ipc" "call" "mpris" "next"; }
     XF86AudioPlay repeat=false hotkey-overlay-title="Media: Play/Pause" { spawn "dms" "ipc" "call" "mpris" "playPause"; }
-    XF86AudioPrev hotkey-overlay-title="Media: Previous Track" repeat=false { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86AudioPrev repeat=false hotkey-overlay-title="Media: Previous Track" { spawn "dms" "ipc" "call" "mpris" "previous"; }
     XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Volume Up (5%)" { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
-    XF86MonBrightnessDown hotkey-overlay-title="Brightness Down (5%)" allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness Down (5%)" { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
     XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness Up (5%)" { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
     Mod+Shift+Down repeat=false hotkey-overlay-title="Move to Workspace Down" { move-column-to-workspace-down; }
     Mod+Shift+Up repeat=false hotkey-overlay-title="Move to Workspace Up" { move-column-to-workspace-up; }
@@ -38,7 +38,10 @@ binds {
     Mod+WheelScrollUp cooldown-ms=150 hotkey-overlay-title="Focus Left" { focus-column-left; }
     Mod+B repeat=false hotkey-overlay-title="Open Browser" { spawn "default-browser"; }
     Mod+Escape hotkey-overlay-title="    [DEBUG] 強制關閉 VelLoader/Splash" { spawn "pkill" "-9" "-f" "VelLoader|vel_loader|VelSplash"; }
-    Mod+Q repeat=false hotkey-overlay-title="Open Gemini" { spawn "default-browser" "--app=https://gemini.google.com"; }
+    Mod+Q hotkey-overlay-title="Open Gemini" repeat=false { spawn "default-browser" "--app=https://gemini.google.com"; }
     Mod+R repeat=false hotkey-overlay-title="Open Terminal" { spawn "sh" "-c" "$TERM"; }
-    Mod+Y repeat=false hotkey-overlay-title="Open Yazi" { spawn "sh" "-c" "$TERM yazi"; }
+    Mod+Y hotkey-overlay-title="Open Yazi" repeat=false { spawn "sh" "-c" "$TERM yazi"; }
+    Mod hotkey-overlay-title="Toggle Overview" {
+        release { toggle-overview; }
+    }
 }

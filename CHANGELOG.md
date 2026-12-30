@@ -8,6 +8,10 @@
 
 ## [Unreleased]（下一版本累積更新）
 
+### ✨ 功能與體驗調整
+- **新增單按 `Super`（`Mod`）切換總覽快捷鍵**：於 `configs/user/.config/niri/dms/binds.kdl` 新增 `Mod`（放開觸發 `toggle-overview`），並同步更新 Wiki 快捷鍵說明。
+- **同步最新本機配置**：更新 `niri`（含 `TwinDesk drop edge` 視窗規則、`niri-overview-spotlight` 圖層規則與配色）、`DMS`（自動維持 `reduceMotion=false`）、GTK/Qt 主題與可選組件配置。
+
 ---
 
 ## [v2026.12.27-0217] - 2026-12-27（修復缺失依賴・ISO 無須更新）

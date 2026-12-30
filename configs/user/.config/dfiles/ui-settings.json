@@ -28,6 +28,8 @@
     "fontSource": "system",
     "fontWeight": 400,
     "gtkBookmarksOffered": true,
+    "hiddenContextMenuItems": [
+    ],
     "hiddenLast": true,
     "language": "",
     "listTyping": "jump",

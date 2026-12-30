@@ -966,7 +966,6 @@
     "displayFontFamily": "PingFang TC",
     "textRenderType": 1,
     "textRenderQuality": 4,
-    "reduceMotion": false,
     "motionEffect": 2,
     "iconThemeDark": "dux-icons",
     "iconThemeLight": "Colloid-Light",
@@ -974,7 +973,7 @@
     "iconColorSource": "common",
     "iconFileStyle": "standard",
     "cursorSettings": {
-      "theme": "Bibata-Material-Sunset",
+      "theme": "Bibata-Material-Deep-Blue",
       "size": 24,
       "niri": {
         "hideWhenTyping": true,
@@ -1242,7 +1241,7 @@
   "session": {
     "materialWallpapers": {},
     "materialWallpaperProfiles": {},
-    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/011.jpg",
+    "wallpaperPath": "/home/__VELOS_USER__/Pictures/Wallpapers/017.jpg",
     "perMonitorWallpaper": false,
     "perModeWallpaper": false,
     "monitorWallpapers": {},
@@ -1526,7 +1525,7 @@
       "swapCaptureKeys": false,
       "showNotify": false,
       "showPointer": true,
-      "showRecPill": true,
+      "showRecPill": false,
       "freezeScreen": false,
       "timerInOptions": false,
       "recPillScreenName": "DP-3",
