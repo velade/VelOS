@@ -64,7 +64,7 @@ force_3 = "none"
 force_4 = "none"
 force_5 = "none"
 # cut (default) releases click keys first; continuous joins force keys.
-transition_mode = "continuous"
+transition_mode = "cut"
 # step (default) = easing off a force press goes back to the held click;
 # all = it ends the click too, always with one release pulse.
 release_mode = "all"

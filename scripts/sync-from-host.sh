@@ -178,6 +178,68 @@ if changed:
 PYEOF
 done
 
+# 3.6. 淨化 TwinDesk (MacShare) settings.json 中的個人配對裝置 ID 與藍牙 MAC
+TWINDESK_CFG="$REPO_ROOT/configs/user/.config/MacShare/settings.json"
+if [[ -f "$TWINDESK_CFG" ]]; then
+    python3 - "$TWINDESK_CFG" << 'PYEOF'
+import json, sys
+from pathlib import Path
+
+p = Path(sys.argv[1])
+data = json.loads(p.read_text(encoding="utf-8"))
+if isinstance(data.get("kvm"), dict):
+    data["kvm"]["linkedBy"] = {}
+data["pairSync"] = {}
+if isinstance(data.get("drive"), dict):
+    data["drive"]["phones"] = []
+if isinstance(data.get("hub"), dict):
+    data["hub"]["btDevices"] = {}
+if isinstance(data.get("rezume"), dict):
+    data["rezume"]["fileApps"] = {}
+p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print("[淨化] 已清除 TwinDesk 個人配對裝置與藍牙 MAC: .config/MacShare/settings.json")
+PYEOF
+fi
+
+# 3.7. 淨化 Gear Lever gearlever.conf，僅保留 [DEFAULT] 與 TwinDesk 的動態更新配置
+GL_CONF="$REPO_ROOT/configs/user/.var/app/it.mijorus.gearlever/config/gearlever.conf"
+if [[ -f "$GL_CONF" ]]; then
+    python3 - "$GL_CONF" << 'PYEOF'
+import configparser, sys
+from pathlib import Path
+
+p = Path(sys.argv[1])
+cfg = configparser.ConfigParser(interpolation=None)
+cfg.optionxform = str
+cfg.read(p, encoding="utf-8")
+
+keep_prefixes = set()
+for sec in cfg.sections():
+    if sec.startswith("app.") and not sec.endswith(".update_manager"):
+        if cfg.get(sec, "name", fallback="").strip().lower() == "twindesk":
+            keep_prefixes.add(sec)
+
+out = configparser.ConfigParser(interpolation=None)
+out.optionxform = str
+for k, v in cfg.defaults().items():
+    out["DEFAULT"][k] = v
+for sec in cfg.sections():
+    if sec in keep_prefixes or any(sec == f"{pref}.update_manager" for pref in keep_prefixes):
+        new_sec = sec
+        for pref in keep_prefixes:
+            if sec == pref:
+                new_sec = "app.__TWINDESK_APP_ID__"
+            elif sec == f"{pref}.update_manager":
+                new_sec = "app.__TWINDESK_APP_ID__.update_manager"
+        out[new_sec] = dict(cfg.items(sec, raw=True))
+        out[new_sec].pop("fetch-updates-in-background", None)
+
+with p.open("w", encoding="utf-8") as f:
+    out.write(f)
+print("[淨化] 已保留 Gear Lever 中的 TwinDesk 自動更新配置: gearlever.conf")
+PYEOF
+fi
+
 # 4. 泛化路徑、軟連結目標與 bookmarks.json 動態模板化
 ZSHRC_CFG="$REPO_ROOT/configs/user/.zshrc"
 if [[ -f "$ZSHRC_CFG" ]]; then

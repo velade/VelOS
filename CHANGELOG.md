@@ -10,6 +10,23 @@
 
 ---
 
+## [v2027.01.03-0227] - 2027-01-03（TwinDesk 換回 AppImage 與配置同步・ISO 無須更新）
+
+> [!NOTE]
+> 本次僅為**雲端套件清單、安裝腳本與配置更新（無附帶 ISO）**。VelOS 安裝精靈於安裝期間會自動從 `Stable` 分支拉取最新配置，**既有 ISO 與桌面製作工具無須重新下載或更新**。
+
+### 🛠️ 重要變更與修復
+- **TwinDesk 改回使用 Gear Lever 管理官方 AppImage**：因 AUR 上的 `twindesk-fullkvm-bin` 更新不夠及時，經常會拉取到無效或過期版本導致更新錯誤，因此移除該 AUR 套件並換回直接從官方 GitHub Release 拉取最新 `TwinDesk-FullKVM-*-x86_64.AppImage`，以確保更新及時與穩定。
+  - 補齊官方要求的執行環境依賴：`gtk3`、`webkit2gtk-4.1`（`packages/core/desktop.txt`）。
+  - 安裝腳本 `06-post-install.sh` 自動下載最新版本至 `~/Applications/ManagedAppimages/twindesk.appimage`（支援 `GITHUB_MIRROR` 並附直連 fallback），並建立 `/usr/local/bin/twindesk` 包裝腳本以相容 `VelLoader`。
+  - 內建 Gear Lever 動態更新設定檔（`gearlever.conf`），安裝與 OEM 初始化（`05-user-config.sh` / `velos-user-init`）時會依實際使用者名稱自動計算並替換 MD5 `app.<id>`，開箱即支援在 Gear Lever 內檢查與更新。
+  - 同步已淨化的 TwinDesk 系統與使用者預設設定（`/etc/twindesk/fullkvm.json`、`~/.config/MacShare/settings.json`），並加入桌面項目與圖示；同步腳本 `sync-from-host.sh` 新增自動淨化與泛化邏輯。
+
+### ✨ 配置更新
+- **同步 `linux-trackpad-driver` 系統預設配置**：更新 `/etc/linux-trackpad-driver/config.toml`（`transition_mode = "cut"`），並於 `sync-whitelist.txt` 明確排除使用者級 `~/.config/linux-trackpad-driver/`，保留由最終使用者自行產生。
+
+---
+
 ## [v2026.12.30-1612] - 2026-12-30（配置更新・ISO 無須更新）
 
 ### ✨ 功能與體驗調整

@@ -34,5 +34,4 @@ upd72020x-fw
 google-chrome
 scrcpy-launcher
 pamac-all
-twindesk-fullkvm-bin
 linux-trackpad-driver-app

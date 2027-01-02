@@ -1,0 +1,603 @@
+{
+  "rev": 12,
+  "kvm": {
+    "jumps": {},
+    "mouse": true,
+    "keyboard": true,
+    "driveOther": true,
+    "beDriven": true,
+    "resistancePx": 0,
+    "crossCooldownMs": 250,
+    "arrivalGuardMs": 500,
+    "arrivalGuardPx": 8,
+    "crossingModifier": "",
+    "stayFullscreen": false,
+    "portalsOn": false,
+    "portalsByPeer": {},
+    "pcSide": "left",
+    "along": 32,
+    "speed": 1,
+    "reverseScroll": true,
+    "linked": false,
+    "linkedBy": {},
+    "gestures": true,
+    "shakeHome": true,
+    "crossAnim": true,
+    "syncPads": false,
+    "hotkeySwitch": false,
+    "ble": true,
+    "stopFlicks": false
+  },
+  "keys": {
+    "swapCtrlCmd": true,
+    "hotkey": "AltRight",
+    "lockKeys": "Scrolllock",
+    "emergencyKeys": "Control+Alt+Command+Escape",
+    "modMap": {
+      "on": false,
+      "keys": {}
+    },
+    "presets": null
+  },
+  "app": {
+    "hud": true,
+    "keepAwake": true,
+    "keepAwakeAlways": false,
+    "inputProtocol": "udp",
+    "tcpPort": 0,
+    "udpPort": 0,
+    "onePort": false,
+    "keepPinging": true,
+    "proximityLock": false,
+    "localApi": false,
+    "lockTogether": false,
+    "hideFromShares": false,
+    "proximityLockAway": false
+  },
+  "updates": {
+    "auto": false,
+    "remind": true,
+    "notified": "4.0.3",
+    "skipped": "",
+    "install": true
+  },
+  "clipboard": {
+    "enabled": true,
+    "send": true,
+    "receive": true,
+    "images": true,
+    "mode": "instant",
+    "skipConcealed": true,
+    "maxKB": 256,
+    "historySize": 20,
+    "historyPaused": false,
+    "historyToTop": true,
+    "queue": true,
+    "queueLatest": false
+  },
+  "monitor": {
+    "volume": 1,
+    "mute": false,
+    "pacing": "smooth",
+    "framegen": false,
+    "bar": "top",
+    "webrtc": false
+  },
+  "remote": {
+    "allow": true,
+    "pad": false,
+    "padKind": "xbox"
+  },
+  "web": {
+    "on": false,
+    "port": 47870,
+    "screen": true,
+    "control": true,
+    "camera": true,
+    "mic": true,
+    "pad": false,
+    "airplay": false,
+    "airplayMusic": true,
+    "airplaySound": true,
+    "airplayFull": false
+  },
+  "rezume": {
+    "on": true,
+    "hotkey": "",
+    "send": true,
+    "receive": true,
+    "web": true,
+    "docs": true,
+    "apps": true,
+    "mirror": true,
+    "push": false,
+    "notify": false,
+    "taskbar": false,
+    "tray": true,
+    "tab": true,
+    "video": true,
+    "windows": false,
+    "newWindows": true,
+    "newFiles": true,
+    "live": false,
+    "windowApps": {},
+    "fileApps": {},
+    "with": null
+  },
+  "camera": {
+    "on": true,
+    "share": false,
+    "virtual": true,
+    "rotate": 0,
+    "device": ""
+  },
+  "audio": {
+    "receive": false,
+    "volume": 1,
+    "send": false,
+    "muteLocal": false,
+    "routes": {},
+    "buffer": 0,
+    "sync": false,
+    "ownMode": "system",
+    "ownOuts": [],
+    "phoneMedia": true,
+    "mediaTray": false,
+    "phoneBt": false,
+    "micSend": false,
+    "micReceive": false,
+    "micDevice": "",
+    "micOut": "",
+    "micFollow": false,
+    "micFollowMs": 2000,
+    "phoneBtDevice": ""
+  },
+  "terminal": {
+    "enabled": false,
+    "allowMac": false,
+    "installedKey": "",
+    "installedKeys": {}
+  },
+  "files": {
+    "dropToMac": true,
+    "shelf": true,
+    "flickOpen": true,
+    "clipReceived": false,
+    "outboxHours": 24,
+    "shareOn": false,
+    "shareFolder": "/home/__VELOS_USER__/Public",
+    "mountMac": false,
+    "mountFrom": "all",
+    "acceptFromMac": true,
+    "edgeDrag": true,
+    "flickThrow": true,
+    "flick": "glow",
+    "dragShow": true,
+    "dragStyle": "glow",
+    "shortcuts": true,
+    "copyKeys": "Control+Alt+C",
+    "pasteKeys": "Control+Alt+V",
+    "plain": false,
+    "receivedFolder": "/home/__VELOS_USER__/Pictures"
+  },
+  "notifs": {
+    "send": false,
+    "receive": true,
+    "hideText": false,
+    "batteryAlerts": true,
+    "disconnectAlerts": false,
+    "muted": [],
+    "style": "system",
+    "look": "card",
+    "at": "",
+    "otpCopy": true,
+    "takeAll": false,
+    "followDnd": false,
+    "quiet": {
+      "on": false,
+      "from": "22:00",
+      "to": "07:00"
+    },
+    "phoneApps": {},
+    "fromApps": {}
+  },
+  "ancs": {
+    "notif": false,
+    "call": false,
+    "media": false,
+    "battery": false,
+    "talk": true,
+    "ring": true,
+    "mic": "",
+    "out": "",
+    "book": false,
+    "mode": "app",
+    "off": false,
+    "dev": null
+  },
+  "pcScreen": {
+    "monitor": "",
+    "mbps": 30,
+    "maxHeight": 0,
+    "fps": 0,
+    "soundKbps": 0,
+    "extendSize": "mac",
+    "sound": true,
+    "input": true,
+    "codec": "h265",
+    "webrtc": false,
+    "colors": "",
+    "multitouch": true,
+    "remote": true,
+    "stopOnDrop": false
+  },
+  "pairSync": {},
+  "drop": {
+    "on": true,
+    "blocked": {}
+  },
+  "fullkvm": {
+    "unlock": true,
+    "unlockAsk": false,
+    "unlockPhones": true,
+    "unlockComputers": true
+  },
+  "wake": {
+    "peers": {}
+  },
+  "pcApps": {
+    "allow": false,
+    "moveWindows": false,
+    "moveKey": "ControlRight",
+    "hidden": []
+  },
+  "phone": {
+    "sound": true,
+    "bitrateMbps": 24,
+    "maxSize": 0,
+    "wallpaper": true,
+    "input": "adb",
+    "inputPicked": false,
+    "mirror": "auto",
+    "soundVia": "auto",
+    "panel": true,
+    "enterSends": true,
+    "enterAll": false,
+    "uhid": false,
+    "arrowSwipe": false,
+    "adbHold": true,
+    "hopWake": true,
+    "hover": true,
+    "direct": true,
+    "engine": "own",
+    "fps": 60,
+    "lowLatency": false,
+    "manageApps": []
+  },
+  "net": {
+    "ble": true,
+    "blePc": true,
+    "bleWifiOff": true,
+    "bleSteady": false,
+    "autoPhone": true,
+    "hotspots": {},
+    "tailscale": true,
+    "bleInput": false,
+    "fallback": true,
+    "keepDevice": false,
+    "relay": {
+      "addr": "",
+      "key": ""
+    },
+    "keepWifi": true,
+    "iface": ""
+  },
+  "mount": {
+    "on": true
+  },
+  "drive": {
+    "on": false,
+    "folder": "",
+    "devices": "all",
+    "folders": [
+      {
+        "id": "a638b7e4deb477c8",
+        "name": "Public",
+        "path": "/home/__VELOS_USER__/Public",
+        "devices": "all"
+      }
+    ],
+    "declined": [],
+    "phones": []
+  },
+  "hub": {
+    "calls": true,
+    "messages": true,
+    "media": true,
+    "files": true,
+    "callAudio": true,
+    "btDevices": {},
+    "callVia": "auto",
+    "callRing": true,
+    "callPause": false,
+    "shareMount": false,
+    "shareServe": false,
+    "shareFolder": "",
+    "tether": false,
+    "phoneNet": false
+  },
+  "macApps": {
+    "on": false
+  },
+  "setup": {
+    "skipped": [],
+    "done": true
+  },
+  "ui": {
+    "tab": "general",
+    "overview": {
+      "media": true,
+      "qs": true,
+      "notifs": true,
+      "apps": true,
+      "clipboard": true,
+      "files": true
+    },
+    "chats": true,
+    "language": "zh-TW",
+    "style": "glass",
+    "theme": "system",
+    "accent": "",
+    "themeAccent": "",
+    "backdrop": "",
+    "tray": "plain",
+    "logo": "",
+    "brand": "bar"
+  },
+  "windows": {
+    "main": {
+      "x": 0,
+      "y": 0,
+      "width": 1824,
+      "height": 1654
+    }
+  },
+  "modules": {
+    "off": [],
+    "was": []
+  },
+  "deckOff": false,
+  "deck": {
+    "v": 2,
+    "swipe": {
+      "pages": true,
+      "spaces": true
+    },
+    "orient": "portrait",
+    "look": {
+      "style": "glass",
+      "text": 1,
+      "gap": 10,
+      "radius": 22,
+      "bg": "#101826",
+      "dim": 35,
+      "alpha": 0,
+      "blur": 30
+    },
+    "spaces": [
+      {
+        "id": "deck",
+        "name": "Deck",
+        "kind": "tiles",
+        "pages": [
+          {
+            "id": "main",
+            "name": "Main",
+            "cols": 4,
+            "rows": 7,
+            "fit": "portrait",
+            "tiles": [
+              {
+                "id": "play",
+                "x": 1,
+                "y": 0,
+                "w": 2,
+                "h": 1,
+                "label": "Play or pause",
+                "icon": "",
+                "color": "#2c2c2e",
+                "action": {
+                  "k": "media",
+                  "what": "playpause"
+                }
+              },
+              {
+                "id": "prev",
+                "x": 0,
+                "y": 0,
+                "w": 1,
+                "h": 1,
+                "label": "Previous",
+                "icon": "",
+                "color": "#2c2c2e",
+                "action": {
+                  "k": "media",
+                  "what": "prev"
+                }
+              },
+              {
+                "id": "next",
+                "x": 3,
+                "y": 0,
+                "w": 1,
+                "h": 1,
+                "label": "Next",
+                "icon": "",
+                "color": "#2c2c2e",
+                "action": {
+                  "k": "media",
+                  "what": "next"
+                }
+              },
+              {
+                "id": "vol",
+                "x": 0,
+                "y": 2,
+                "w": 1,
+                "h": 2,
+                "label": "Volume",
+                "icon": "",
+                "color": "#2c2c2e",
+                "action": {
+                  "k": "slider",
+                  "what": "volume",
+                  "display": ""
+                }
+              },
+              {
+                "id": "bright",
+                "x": 1,
+                "y": 2,
+                "w": 1,
+                "h": 2,
+                "label": "Brightness",
+                "icon": "",
+                "color": "#2c2c2e",
+                "action": {
+                  "k": "slider",
+                  "what": "bright",
+                  "display": ""
+                }
+              },
+              {
+                "id": "mute",
+                "x": 2,
+                "y": 2,
+                "w": 1,
+                "h": 1,
+                "label": "Mute",
+                "icon": "",
+                "color": "#ff3b30",
+                "action": {
+                  "k": "volume",
+                  "what": "toggle",
+                  "level": 50,
+                  "step": 6
+                }
+              },
+              {
+                "id": "mic",
+                "x": 3,
+                "y": 2,
+                "w": 1,
+                "h": 1,
+                "label": "Microphone",
+                "icon": "",
+                "color": "#ff9f0a",
+                "action": {
+                  "k": "mic",
+                  "what": "toggle"
+                }
+              },
+              {
+                "id": "shot",
+                "x": 2,
+                "y": 3,
+                "w": 1,
+                "h": 1,
+                "label": "Screenshot",
+                "icon": "",
+                "color": "#5e5ce6",
+                "action": {
+                  "k": "sys",
+                  "what": "shotarea"
+                }
+              },
+              {
+                "id": "lock",
+                "x": 0,
+                "y": 1,
+                "w": 1,
+                "h": 1,
+                "label": "Lock",
+                "icon": "",
+                "color": "#2c2c2e",
+                "action": {
+                  "k": "sys",
+                  "what": "lock"
+                }
+              },
+              {
+                "id": "copy",
+                "x": 2,
+                "y": 1,
+                "w": 1,
+                "h": 1,
+                "label": "Copy",
+                "icon": "",
+                "color": "#30b94d",
+                "action": {
+                  "k": "clip",
+                  "what": "copy"
+                }
+              },
+              {
+                "id": "paste",
+                "x": 3,
+                "y": 1,
+                "w": 1,
+                "h": 1,
+                "label": "Paste",
+                "icon": "",
+                "color": "#30b94d",
+                "action": {
+                  "k": "clip",
+                  "what": "paste"
+                }
+              },
+              {
+                "id": "desk",
+                "x": 1,
+                "y": 1,
+                "w": 1,
+                "h": 1,
+                "label": "Desktop",
+                "icon": "",
+                "color": "#0a84ff",
+                "action": {
+                  "k": "sys",
+                  "what": "desktop"
+                }
+              },
+              {
+                "id": "keys",
+                "x": 3,
+                "y": 3,
+                "w": 1,
+                "h": 1,
+                "label": "Shortcuts",
+                "icon": "keyboard",
+                "color": "#bf5af2",
+                "action": {
+                  "k": "nav",
+                  "what": "page",
+                  "to": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "deckObs": null,
+  "pads": {
+    "on": false,
+    "share": false,
+    "pad": "",
+    "to": [],
+    "receive": false,
+    "from": "",
+    "kind": "xbox"
+  }
+}

@@ -9,7 +9,9 @@ polkit-gnome
 gnome-keyring
 seahorse
 gtk-layer-shell
+gtk3
 gtk4-layer-shell
+webkit2gtk-4.1
 layer-shell-qt
 quickshell
 xorg-xhost

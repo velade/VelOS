@@ -47,6 +47,9 @@ SYS:etc/systemd/system/user.slice.d/memory-min.conf
 SYS:etc/systemd/system/user@.service.d/memory-min.conf
 SYS:etc/greetd/
 SYS:etc/linux-trackpad-driver/config.toml
+# 注意：使用者級 ~/.config/linux-trackpad-driver/ 不同步，預設統一由 /etc/linux-trackpad-driver/config.toml 提供，留給最終使用者自行產生
+SYS:etc/twindesk/fullkvm.json
+USER:.config/MacShare/settings.json
 # === 補齊 DMS 擴展、Dux Dock 與 Gear Lever 配置 ===
 USER:.config/DankMaterialShell
 USER:.config/dux

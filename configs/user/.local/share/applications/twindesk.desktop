@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=TwinDesk
+Comment=TwinDesk for Linux: share mouse, keyboard, clipboard, files, sound and screens with a Mac, a PC or another Linux computer.
+Icon=/home/__VELOS_USER__/Applications/ManagedAppimages/.icons/twindesk
+TryExec=/home/__VELOS_USER__/Applications/ManagedAppimages/twindesk.appimage
+Exec=env DESKTOPINTEGRATION=1 /home/__VELOS_USER__/Applications/ManagedAppimages/twindesk.appimage --no-sandbox %U
+Terminal=false
+MimeType=x-scheme-handler/sms;x-scheme-handler/tel;
+Categories=Utility;
+Keywords=KVM;mouse;keyboard;clipboard;screen;share;
+StartupWMClass=TwinDesk
+X-AppImage-Name=TwinDesk

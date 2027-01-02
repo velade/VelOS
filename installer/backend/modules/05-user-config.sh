@@ -45,6 +45,13 @@ PYEOF
         find "$USER_HOME" -type f \( -name "*.conf" -o -name "*.json" -o -name "*.jsonc" -o -name "*.kdl" -o -name "*.toml" -o -name "*.zsh*" -o -name "*.ini" -o -name "*.sh" -o -name "*.qml" -o -name "*.desktop" -o -name "*.theme" -o -name "keyfile" \) \
             -exec sed -i -E "s|__VELOS_USER__|${USERNAME}|g; s|/home/[^/]+/|/home/${USERNAME}/|g" {} + 2>/dev/null || true
 
+        # 依目標使用者家目錄路徑動態計算 Gear Lever TwinDesk app ID（md5("/home/<user>/Applications/ManagedAppimages/twindesk.appimage")）
+        GL_CONF="$USER_HOME/.var/app/it.mijorus.gearlever/config/gearlever.conf"
+        if [[ -f "$GL_CONF" ]]; then
+            TD_APP_ID=$(printf '%s' "/home/${USERNAME}/Applications/ManagedAppimages/twindesk.appimage" | md5sum | awk '{print $1}')
+            sed -i "s|__TWINDESK_APP_ID__|${TD_APP_ID}|g" "$GL_CONF"
+        fi
+
         python3 - "$USER_HOME" "$USERNAME" << 'PYEOF'
 import os, re, sys
 from pathlib import Path

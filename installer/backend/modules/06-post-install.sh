@@ -141,6 +141,54 @@ if [[ -x "$TARGET_MOUNT/usr/bin/flatpak" ]]; then
     arch-chroot "$TARGET_MOUNT" dbus-run-session flatpak remote-modify --system flathub --url="https://dl.flathub.org/repo/" 2>/dev/null || true
 fi
 
+# 透過 Gear Lever 管理方式下載最新 TwinDesk FullKVM AppImage（取代 AUR twindesk-fullkvm-bin）
+report_progress 93 "正在下載最新版 TwinDesk AppImage..."
+TD_API_URL="https://api.github.com/repos/InukaAsith/TwinDesk/releases/latest"
+TD_DIRECT_URL=$(curl -fsSL --connect-timeout 15 --max-time 25 -H "User-Agent: VelOS-Installer" "$TD_API_URL" 2>/dev/null \
+    | jq -r '.assets[]? | select(.name | test("^TwinDesk-FullKVM-.*-x86_64\\.AppImage$")) | .browser_download_url' \
+    | head -n1 || true)
+if [[ -n "$TD_DIRECT_URL" ]]; then
+    SKEL_AI_DIR="$TARGET_MOUNT/etc/skel/Applications/ManagedAppimages"
+    mkdir -p "$SKEL_AI_DIR"
+    TD_TARGET="$SKEL_AI_DIR/twindesk.appimage"
+    TD_MIRROR_URL="$TD_DIRECT_URL"
+    if [[ -n "${GITHUB_MIRROR:-}" ]]; then
+        TD_MIRROR_URL="${GITHUB_MIRROR%/}/${TD_DIRECT_URL}"
+    fi
+    td_ok="false"
+    for td_u in "$TD_MIRROR_URL" "$TD_DIRECT_URL"; do
+        if curl -fL --connect-timeout 15 --speed-time 25 --speed-limit 1024 "$td_u" -o "$TD_TARGET"; then
+            td_ok="true"
+            break
+        fi
+    done
+    if [[ "$td_ok" == "true" ]]; then
+        chmod 755 "$TD_TARGET"
+        if [[ "$INSTALL_MODE" != "oem" && -n "${USERNAME:-}" && -d "$TARGET_MOUNT/home/${USERNAME}" ]]; then
+            USER_AI_DIR="$TARGET_MOUNT/home/${USERNAME}/Applications/ManagedAppimages"
+            mkdir -p "$USER_AI_DIR"
+            cp -a "$TD_TARGET" "$USER_AI_DIR/twindesk.appimage"
+            arch-chroot "$TARGET_MOUNT" chown "${USERNAME}:${USERNAME}" "/home/${USERNAME}/Applications/ManagedAppimages/twindesk.appimage" 2>/dev/null || true
+        fi
+    else
+        rm -f "$TD_TARGET"
+        echo "[警告] TwinDesk AppImage 下載失敗，請進入系統後自行以 Gear Lever 安裝。"
+    fi
+else
+    echo "[警告] 無法取得 TwinDesk 最新 Release 資訊，請進入系統後自行以 Gear Lever 安裝。"
+fi
+
+# 提供 twindesk 指令包裝腳本，相容 VelLoader 預設啟動項
+cat > "$TARGET_MOUNT/usr/local/bin/twindesk" << 'EOF'
+#!/usr/bin/env bash
+APP="$HOME/Applications/ManagedAppimages/twindesk.appimage"
+if [[ -x "$APP" ]]; then
+    exec env DESKTOPINTEGRATION=1 "$APP" --no-sandbox "$@"
+fi
+exit 0
+EOF
+chmod 755 "$TARGET_MOUNT/usr/local/bin/twindesk"
+
 # 舊架構 NVIDIA 顯卡（Maxwell/Pascal/Volta -> 580xx，Kepler -> 470xx）自動安裝對應 AUR 專版驅動；若失敗則退回開源 nouveau
 if [[ "$INSTALL_MODE" != "usb_ventoy" && "$INSTALL_MODE" != "vtoy_image" ]]; then
     source "$INSTALLER_DIR/backend/lib/hardware.sh"
