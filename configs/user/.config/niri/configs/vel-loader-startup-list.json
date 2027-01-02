@@ -103,7 +103,7 @@
         {
           "name": "twindesk",
           "command": [
-            "twindesk"
+            "~/Applications/ManagedAppimages/twindesk.appimage"
           ],
           "wait": "window",
           "silent": true,
